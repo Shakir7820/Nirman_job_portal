@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nirman Portal | Hire Workers</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root{
+    --bg:#050b14;
+    --header:#07111f;
+    --panel:#0b1828;
+    --card:#0d1b2c;
+    --card2:#102238;
+    --border:#213b58;
+    --border-soft:#1a314a;
+    --orange:#ff7100;
+    --orange-light:#ff8a1f;
+    --white:#ffffff;
+    --text:#edf4fb;
+    --muted:#7693b4;
+    --muted-light:#9db2c9;
+    --green:#00e38a;
+    --green-bg:#06291f;
+    --red:#ff5b63;
+    --shadow:0 16px 40px rgba(0,0,0,.28);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    font-family:"Poppins",sans-serif;
+    color:var(--text);
+    background:
+        radial-gradient(circle at 50% -15%,rgba(255,113,0,.07),transparent 32%),
+        var(--bg);
+}
+
+/* =========================
+   HEADER
+========================= */
+.header{
+    height:104px;
+    padding:0 clamp(28px,4vw,52px);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:var(--header);
+    border-bottom:1px solid #20334a;
+}
+
+.brand{
+    text-decoration:none;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+}
+
+.logo{
+    color:var(--orange);
+    font-size:34px;
+    line-height:1;
+    font-weight:800;
+    letter-spacing:-1.5px;
+}
+
+.logo-sub{
+    margin-top:9px;
+    color:#91a9c4;
+    font-size:11px;
+    font-weight:500;
+    letter-spacing:3px;
+}
+
+.top-right{
+    display:flex;
+    align-items:center;
+    gap:13px;
+}
+
+.back-btn,
+.dashboard-btn{
+    height:48px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:0 19px;
+    border-radius:11px;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:700;
+    transition:.25s ease;
+}
+
+.back-btn{
+    color:#fff;
+    background:#0b1b2d;
+    border:1px solid var(--border);
+}
+
+.back-btn:hover{
+    border-color:#3a5876;
+    background:#10243a;
+}
+
+.dashboard-btn{
+    color:#fff;
+    background:linear-gradient(135deg,var(--orange),var(--orange-light));
+    border:1px solid var(--orange);
+    box-shadow:0 7px 20px rgba(255,113,0,.18);
+}
+
+.dashboard-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 26px rgba(255,113,0,.28);
+}
+
+/* =========================
+   PAGE
+========================= */
+.wrap{
+    width:min(1165px,calc(100% - 36px));
+    margin:0 auto;
+    padding:47px 0 65px;
+}
+
+.page-head{
+    margin-bottom:28px;
+}
+
+.page-title{
+    font-size:36px;
+    line-height:1.15;
+    font-weight:800;
+    letter-spacing:-1.2px;
+}
+
+.page-title .accent{
+    color:var(--orange);
+}
+
+.page-subtitle{
+    margin-top:10px;
+    color:#7291b1;
+    font-size:14px;
+    font-weight:400;
+}
+
+/* =========================
+   SEARCH
+========================= */
+.search-panel{
+    padding:17px;
+    margin-bottom:34px;
+    border:1px solid var(--border);
+    border-radius:17px;
+    background:rgba(11,24,40,.72);
+    box-shadow:var(--shadow);
+}
+
+.search{
+    height:60px;
+    display:flex;
+    align-items:center;
+    border:1px solid #27445f;
+    border-radius:12px;
+    background:#071423;
+    overflow:hidden;
+    transition:.25s ease;
+}
+
+.search:focus-within{
+    border-color:#5b6f86;
+    box-shadow:0 0 0 3px rgba(255,113,0,.08);
+}
+
+.search-icon{
+    margin-left:21px;
+    color:#7da0c3;
+    font-size:18px;
+}
+
+.search input{
+    flex:1;
+    height:100%;
+    min-width:0;
+    padding:0 14px;
+    outline:none;
+    border:0;
+    background:transparent;
+    color:#fff;
+    font-family:"Poppins",sans-serif;
+    font-size:14px;
+}
+
+.search input::placeholder{
+    color:#6685a7;
+}
+
+.search button{
+    height:44px;
+    margin-right:8px;
+    padding:0 23px;
+    border:0;
+    border-radius:10px;
+    color:#fff;
+    background:linear-gradient(135deg,var(--orange),var(--orange-light));
+    font-family:"Poppins",sans-serif;
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.25s ease;
+}
+
+.search button:hover{
+    transform:translateY(-1px);
+    filter:brightness(1.08);
+}
+
+/* =========================
+   SECTION BAR
+========================= */
+.section-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:18px;
+}
+
+.section-title{
+    font-size:20px;
+    font-weight:800;
+}
+
+.section-title span{
+    color:var(--orange);
+}
+
+.available{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:9px 15px;
+    border:1px solid #14533f;
+    border-radius:999px;
+    background:#06281f;
+    color:var(--green);
+    font-size:11px;
+    font-weight:600;
+}
+
+.available-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 9px rgba(0,227,138,.7);
+}
+
+/* =========================
+   NO RESULTS
+========================= */
+.no-results{
+    display:none;
+    padding:55px 0;
+    text-align:center;
+    color:#7592af;
+    font-size:14px;
+}
+
+.no-results i{
+    color:var(--orange);
+    font-size:28px;
+}
+
+/* =========================
+   WORKER GRID
+========================= */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:25px;
+}
+
+.wcard{
+    position:relative;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    border:1px solid var(--border);
+    border-radius:16px;
+    background:linear-gradient(180deg,#0d1b2c 0%,#0a1726 100%);
+    box-shadow:0 13px 32px rgba(0,0,0,.20);
+    opacity:0;
+    animation:rise .55s ease forwards;
+    transition:.25s ease;
+}
+
+.wcard:hover{
+    transform:translateY(-5px);
+    border-color:#315171;
+    box-shadow:0 20px 42px rgba(0,0,0,.34);
+}
+
+.wcard::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    height:3px;
+    background:var(--orange);
+}
+
+@keyframes rise{
+    from{
+        opacity:0;
+        transform:translateY(24px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.grid .wcard:nth-child(1){animation-delay:.05s}
+.grid .wcard:nth-child(2){animation-delay:.10s}
+.grid .wcard:nth-child(3){animation-delay:.15s}
+.grid .wcard:nth-child(4){animation-delay:.20s}
+.grid .wcard:nth-child(5){animation-delay:.25s}
+.grid .wcard:nth-child(6){animation-delay:.30s}
+.grid .wcard:nth-child(n+7){animation-delay:.35s}
+
+.wcard-main{
+    flex:1;
+    padding:25px 25px 18px;
+}
+
+.wcard-top{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    min-width:0;
+}
+
+.photo-wrap{
+    position:relative;
+    flex-shrink:0;
+}
+
+.wcard-photo{
+    width:68px;
+    height:68px;
+    display:block;
+    object-fit:cover;
+    border-radius:13px;
+    border:1px solid #2b4661;
+    background:#13253a;
+}
+
+.online-dot{
+    position:absolute;
+    right:-3px;
+    bottom:-2px;
+    width:15px;
+    height:15px;
+    border:3px solid var(--card);
+    border-radius:50%;
+    background:var(--green);
+}
+
+.worker-info{
+    min-width:0;
+}
+
+.wcard-name{
+    margin:0;
+    color:#fff;
+    font-size:18px;
+    font-weight:800;
+    line-height:1.25;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.wcard-sub{
+    margin-top:5px;
+    color:#7f9cbb;
+    font-size:11px;
+    line-height:1.45;
+}
+
+.wcard-sub b{
+    color:var(--orange);
+}
+
+.wcard-verified{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    margin-top:8px;
+    padding:4px 8px;
+    border:1px solid #12543f;
+    border-radius:999px;
+    background:var(--green-bg);
+    color:var(--green);
+    font-size:9px;
+    font-weight:700;
+}
+
+/* =========================
+   DETAILS
+========================= */
+.wcard-details{
+    margin-top:18px;
+    padding-top:11px;
+    border-top:1px solid #1b324a;
+}
+
+.wcard-details table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.wcard-details tr{
+    border-bottom:1px solid #172c42;
+}
+
+.wcard-details tr:last-child{
+    border-bottom:0;
+}
+
+.wcard-details td{
+    padding:9px 0;
+    font-size:11px;
+    vertical-align:top;
+}
+
+.wcard-details td:first-child{
+    width:43%;
+    color:#6383a4;
+    font-weight:500;
+}
+
+.wcard-details td:first-child i{
+    width:17px;
+    margin-right:3px;
+    color:#7293b4;
+}
+
+.wcard-details td:last-child{
+    color:#e7eff8;
+    text-align:right;
+    font-weight:600;
+    overflow-wrap:anywhere;
+}
+
+/* =========================
+   WAGE / HIRE
+========================= */
+.wcard-wage{
+    padding:16px 25px 19px;
+    border-top:1px solid #1b344c;
+    background:#0a1726;
+}
+
+.wage-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:12px;
+}
+
+.wcard-wage-label{
+    color:#6d8dab;
+    font-size:10px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.wcard-wage-amount{
+    margin:0;
+    color:var(--green);
+    font-size:18px;
+    font-weight:800;
+}
+
+.wcard-contact-btn{
+    width:100%;
+    min-height:40px;
+    border:0;
+    border-radius:9px;
+    background:linear-gradient(135deg,var(--orange),var(--orange-light));
+    color:#fff;
+    font-family:"Poppins",sans-serif;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.25s ease;
+}
+
+.wcard-contact-btn:hover{
+    transform:translateY(-1px);
+    box-shadow:0 8px 18px rgba(255,113,0,.2);
+}
+
+.hired-btn{
+    background:linear-gradient(135deg,#0a8e5d,#00b976)!important;
+    box-shadow:none!important;
+    cursor:not-allowed!important;
+}
+
+.blur{
+    opacity:.50;
+    filter:blur(1px) grayscale(.18);
+    pointer-events:none;
+}
+
+.blur:hover{
+    transform:none;
+    border-color:var(--border);
+    box-shadow:0 13px 32px rgba(0,0,0,.20);
+}
+
+.footer-note{
+    margin-top:36px;
+    padding-top:20px;
+    border-top:1px solid #14283e;
+    text-align:center;
+    color:#526e8b;
+    font-size:10px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media(max-width:1050px){
+    .grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:720px){
+    .header{
+        height:88px;
+        padding:0 18px;
+    }
+
+    .logo{
+        font-size:27px;
+    }
+
+    .logo-sub{
+        margin-top:6px;
+        font-size:9px;
+        letter-spacing:2.2px;
+    }
+
+    .back-btn{
+        display:none;
+    }
+
+    .dashboard-btn{
+        height:42px;
+        padding:0 13px;
+        font-size:11px;
+    }
+
+    .wrap{
+        width:calc(100% - 24px);
+        padding-top:32px;
+    }
+
+    .page-title{
+        font-size:28px;
+    }
+
+    .page-subtitle{
+        font-size:12px;
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+        gap:17px;
+    }
+
+    .section-head{
+        align-items:flex-end;
+    }
+
+    .section-title{
+        font-size:18px;
+    }
+}
+
+@media(max-width:470px){
+    .header{
+        height:82px;
+    }
+
+    .logo{
+        font-size:24px;
+    }
+
+    .logo-sub{
+        font-size:8px;
+    }
+
+    .dashboard-btn span{
+        display:none;
+    }
+
+    .dashboard-btn{
+        width:42px;
+        padding:0;
+    }
+
+    .search-panel{
+        padding:11px;
+    }
+
+    .search{
+        height:54px;
+    }
+
+    .search-icon{
+        margin-left:13px;
+        font-size:15px;
+    }
+
+    .search input{
+        font-size:12px;
+    }
+
+    .search button{
+        padding:0 13px;
+        font-size:11px;
+    }
+
+    .search button i{
+        display:none;
+    }
+
+    .available{
+        padding:7px 10px;
+        font-size:9px;
+    }
+
+    .wcard-main{
+        padding:21px 18px 16px;
+    }
+
+    .wcard-wage{
+        padding:15px 18px 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <a class="brand" href="#">
+        <div class="logo">निर्माण पोर्टल</div>
+        <div class="logo-sub">WORKER JOB PORTAL</div>
+    </a>
+
+    <div class="top-right">
+        <a href="/" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back
+        </a>
+
+        <a href="/owner_profiledash" class="dashboard-btn">
+            <i class="fa-solid fa-user"></i>
+            <span>Worker Profile</span>
+        </a>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <section class="page-head">
+        <h1 class="page-title">
+            Available <span class="accent">Workers</span>
+        </h1>
+        <p class="page-subtitle">
+            अपनी skill और location के अनुसार verified workers खोजें और hire करें
+        </p>
+    </section>
+
+    <section class="search-panel">
+        <div class="search">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search Workers By Skill or Location"
+            >
+
+            <button type="button" class="search-btn">
+                <i class="fa-solid fa-search"></i>
+                Search
+            </button>
+        </div>
+    </section>
+
+    <div class="section-head">
+        <h2 class="section-title">Verified <span>Workers</span></h2>
+
+        <div class="available">
+            <span class="available-dot"></span>
+            Available Workers
+        </div>
+    </div>
+
+    <p class="no-results" id="noResults">
+        <i class="fa-solid fa-user-slash"></i>
+        <br><br>
+        No worker available
+    </p>
+
+    <div class="grid">
+
+        {% for n in workerlist %}
+
+        <div class="wcard {% if n[14] == 1 %}blur{% endif %}" data-worker="{{ n[13] }}">
+
+            <div class="wcard-main">
+
+                <div class="wcard-top">
+
+                    <div class="photo-wrap">
+                        <img class="wcard-photo" src="/{{ n[0] }}" alt="Worker">
+                        <span class="online-dot"></span>
+                    </div>
+
+                    <div class="worker-info">
+
+                        <p class="wcard-name">{{ n[9] }}</p>
+
+                        <p class="wcard-sub">
+                            <b>{{ n[1] }}</b> • {{ n[4] }}, {{ n[5] }} Years
+                        </p>
+
+                        <div class="wcard-verified">
+                            <i class="fa-solid fa-circle-check"></i>
+                            Aadhaar Verified
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="wcard-details">
+
+                    <table>
+
+                        <tr>
+                            <td>
+                                <i class="fa-solid fa-phone"></i>
+                                Mobile
+                            </td>
+                            <td>{{ n[2] }}</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <i class="fa-solid fa-envelope"></i>
+                                Email
+                            </td>
+                            <td>{{ n[3] }}</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <i class="fa-solid fa-map"></i>
+                                State
+                            </td>
+                            <td>{{ n[6] }}</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <i class="fa-solid fa-location-dot"></i>
+                                District
+                            </td>
+                            <td>{{ n[7] }}</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <i class="fa-solid fa-city"></i>
+                                City
+                            </td>
+                            <td>{{ n[8] }}</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <i class="fa-solid fa-briefcase"></i>
+                                Experience
+                            </td>
+                            <td>{{ n[10] }}</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <div class="wcard-wage">
+
+                <div class="wage-row">
+                    <p class="wcard-wage-label">Daily Wage</p>
+                    <p class="wcard-wage-amount">₹{{ n[11] }} / Day</p>
+                </div>
+
+                {% if n[14] == 1 %}
+
+                <button class="wcard-contact-btn hired-btn" disabled>
+                    <i class="fa-solid fa-circle-check"></i>
+                    &nbsp; Worker Hired
+                </button>
+
+                {% else %}
+
+                <form action="/worker_hire_successful" method="POST">
+
+                    <input
+                        type="hidden"
+                        name="worker_id"
+                        value="{{ n[13] }}"
+                    >
+
+                    <button type="submit" class="wcard-contact-btn">
+                        <i class="fa-solid fa-user-check"></i>
+                        &nbsp; Hire Now
+                    </button>
+
+                </form>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="footer-note">
+        © Nirman Portal • Verified Workforce & Construction Job Platform
+    </div>
+
+</main>
+
+<script>
+
+/* =========================
+   EXISTING LIVE HIRE STATUS
+   FUNCTIONALITY UNCHANGED
+========================= */
+
+setInterval(function(){
+
+    fetch("/check_worker_status")
+    .then(response => response.json())
+    .then(data => {
+
+        data.workers.forEach(function(worker){
+
+            let workerId = worker[0];
+            let hired = worker[1];
+
+            let card = document.querySelector(
+                '[data-worker="' + workerId + '"]'
+            );
+
+            if(card){
+
+                if(hired == 1){
+                    card.classList.add("blur");
+                }else{
+                    card.classList.remove("blur");
+                }
+
+            }
+
+        });
+
+    });
+
+},5000);
+
+
+/* =========================
+   EXISTING SEARCH
+   FUNCTIONALITY UNCHANGED
+========================= */
+
+function searchJobs() {
+
+    let input =
+        document.getElementById("searchInput")
+        .value
+        .toLowerCase()
+        .trim();
+
+    let cards = document.querySelectorAll(".wcard");
+
+    let visibleCount = 0;
+
+    cards.forEach(function(card){
+
+        let text = card.innerText.toLowerCase();
+
+        if(text.includes(input)){
+
+            card.style.display = "flex";
+            visibleCount++;
+
+        }else{
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+    document.getElementById("noResults").style.display =
+        visibleCount === 0 ? "block" : "none";
+
+}
+
+
+document
+    .querySelector(".search-btn")
+    .addEventListener("click", searchJobs);
+
+
+document
+    .getElementById("searchInput")
+    .addEventListener("input", searchJobs);
+
+
+document
+    .getElementById("searchInput")
+    .addEventListener("keydown", function(e){
+
+        if(e.key === "Enter"){
+
+            e.preventDefault();
+            searchJobs();
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

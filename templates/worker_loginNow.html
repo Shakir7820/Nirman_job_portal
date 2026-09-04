@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nirman Portal | Available Jobs</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+:root{
+    --orange:#ff6b00;
+    --orange-light:#ff8c32;
+    --dark:#050b14;
+    --dark2:#07111f;
+    --card:#0d1929;
+    --card2:#101f32;
+    --border:#20344e;
+    --text:#ffffff;
+    --muted:#9ba8b8;
+}
+
+body{
+    background:var(--dark);
+    color:var(--text);
+    min-height:100vh;
+}
+
+
+/* ================= HEADER ================= */
+
+.header{
+    width:100%;
+    background:#07111f;
+    border-bottom:1px solid var(--border);
+    padding:18px 35px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    color:var(--orange);
+    font-size:28px;
+    font-weight:800;
+}
+
+.logo small{
+    display:block;
+    color:#8f9aaa;
+    font-size:10px;
+    letter-spacing:2px;
+    font-weight:500;
+}
+
+
+/* ================= HEADER RIGHT ================= */
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+
+/* ================= BUTTONS ================= */
+
+.back-btn,
+.profile-btn{
+    text-decoration:none;
+    padding:10px 18px;
+    border-radius:10px;
+    font-size:13px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.back-btn{
+    color:white;
+    border:1px solid var(--border);
+    background:#0d1b2c;
+}
+
+.back-btn:hover{
+    border-color:var(--orange);
+    color:var(--orange);
+}
+
+.profile-btn{
+    background:var(--orange);
+    color:white;
+}
+
+.profile-btn:hover{
+    background:#e85f00;
+    transform:translateY(-2px);
+}
+
+
+/* ================= MAIN ================= */
+
+.main{
+    width:100%;
+    max-width:1250px;
+    margin:auto;
+    padding:35px 25px 50px;
+}
+
+
+/* ================= PAGE TITLE ================= */
+
+.page-heading{
+    margin-bottom:25px;
+}
+
+.page-heading h1{
+    font-size:30px;
+    font-weight:700;
+}
+
+.page-heading h1 span{
+    color:var(--orange);
+}
+
+.page-heading p{
+    color:var(--muted);
+    margin-top:5px;
+    font-size:13px;
+}
+
+
+/* ================= SEARCH ================= */
+
+.search-wrapper{
+    background:var(--card);
+    border:1px solid var(--border);
+    padding:15px;
+    border-radius:15px;
+    margin-bottom:30px;
+}
+
+.search-box{
+    position:relative;
+}
+
+.search-icon{
+    position:absolute;
+    left:17px;
+    top:50%;
+    transform:translateY(-50%);
+    color:var(--orange);
+    font-size:18px;
+}
+
+.search-box input{
+    width:100%;
+    height:52px;
+    background:#071321;
+    border:1px solid var(--border);
+    outline:none;
+    border-radius:11px;
+    padding:0 20px 0 48px;
+    color:white;
+    font-size:14px;
+    transition:.3s;
+}
+
+.search-box input::placeholder{
+    color:#68778a;
+}
+
+.search-box input:focus{
+    border-color:var(--orange);
+    box-shadow:0 0 0 3px rgba(255,107,0,.08);
+}
+
+
+/* ================= JOB HEADER ================= */
+
+.jobs-heading{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:18px;
+}
+
+.jobs-heading h2{
+    font-size:20px;
+}
+
+.jobs-heading h2 span{
+    color:var(--orange);
+}
+
+.available{
+    color:#00d889;
+    background:#09251b;
+    border:1px solid #174d3b;
+    padding:7px 14px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+
+/* ================= JOB GRID ================= */
+
+.job-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(330px,1fr));
+    gap:22px;
+}
+
+
+/* ================= JOB CARD ================= */
+
+.job-card{
+    background:linear-gradient(
+        145deg,
+        #101e30,
+        #0a1523
+    );
+
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:23px;
+
+    position:relative;
+
+    transition:.35s;
+
+    animation:cardUp .6s ease;
+}
+
+.job-card:hover{
+    transform:translateY(-7px);
+    border-color:rgba(255,107,0,.55);
+    box-shadow:0 15px 40px rgba(0,0,0,.35);
+}
+
+
+/* orange top line */
+
+.job-card::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    height:3px;
+    background:var(--orange);
+    border-radius:18px 18px 0 0;
+}
+
+
+/* ================= JOB TITLE ================= */
+
+.job-title{
+    margin-bottom:15px;
+}
+
+.job-title h2{
+    color:white;
+    font-size:21px;
+    font-weight:700;
+}
+
+.job-title h2::first-letter{
+    color:var(--orange);
+}
+
+
+/* ================= JOB INFO ================= */
+
+.job-info{
+    margin-top:15px;
+}
+
+.info-row{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    padding:9px 0;
+    border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+.info-row:last-child{
+    border-bottom:none;
+}
+
+.info-icon{
+    width:30px;
+    height:30px;
+    border-radius:8px;
+    background:#18283b;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    font-size:14px;
+}
+
+.info-content{
+    flex:1;
+}
+
+.info-label{
+    display:block;
+    color:#758397;
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+}
+
+.info-value{
+    color:#e6ebf2;
+    font-size:13px;
+    line-height:1.5;
+}
+
+
+/* ================= SALARY ================= */
+
+.salary{
+    color:#00d889 !important;
+    font-weight:700;
+}
+
+
+/* ================= APPLY ================= */
+
+.apply-area{
+    margin-top:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.job-status{
+    color:#00d889;
+    font-size:11px;
+    background:#08271d;
+    border:1px solid #164d3b;
+    padding:7px 10px;
+    border-radius:20px;
+}
+
+.apply-form{
+    margin:0;
+}
+
+.apply-btn{
+    background:var(--orange);
+    color:white;
+    border:none;
+    padding:11px 22px;
+    border-radius:9px;
+    cursor:pointer;
+    font-weight:600;
+    font-size:13px;
+    transition:.3s;
+}
+
+.apply-btn:hover{
+    background:#e85f00;
+    transform:translateY(-2px);
+    box-shadow:0 7px 20px rgba(255,107,0,.25);
+}
+
+
+/* ================= NO RESULT ================= */
+
+.no-result{
+    display:none;
+    text-align:center;
+    padding:50px 20px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:15px;
+    color:var(--muted);
+}
+
+.no-result h3{
+    color:white;
+    margin-bottom:7px;
+}
+
+
+/* ================= ANIMATION ================= */
+
+@keyframes cardUp{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+
+/* ================= FOOTER ================= */
+
+footer{
+    margin-top:50px;
+    text-align:center;
+    color:#566477;
+    font-size:11px;
+    padding:20px;
+    border-top:1px solid var(--border);
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:700px){
+
+    .header{
+        padding:15px;
+        flex-direction:column;
+        gap:15px;
+        align-items:flex-start;
+    }
+
+    .header-right{
+        width:100%;
+    }
+
+    .back-btn,
+    .profile-btn{
+        flex:1;
+        text-align:center;
+    }
+
+    .main{
+        padding:25px 15px;
+    }
+
+    .page-heading h1{
+        font-size:24px;
+    }
+
+    .jobs-heading{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:10px;
+    }
+
+    .job-container{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+
+    <div class="logo">
+
+        निर्माण पोर्टल
+
+        <small>
+            WORKER JOB PORTAL
+        </small>
+
+    </div>
+
+
+    <div class="header-right">
+
+        <!-- SAME BACK FUNCTIONALITY -->
+
+        <a href="/" class="back-btn">
+            ← Back
+        </a>
+
+
+        <!-- SAME PROFILE FUNCTIONALITY -->
+
+        <a
+            href="/worker_profilebtnopen"
+            class="profile-btn">
+
+            👤 Worker Profile
+
+        </a>
+
+    </div>
+
+</header>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="main">
+
+
+    <!-- PAGE TITLE -->
+
+    <div class="page-heading">
+
+        <h1>
+            Available <span>Job Vacancies</span>
+        </h1>
+
+        <p>
+            अपनी skill और location के अनुसार काम खोजें और apply करें।
+        </p>
+
+    </div>
+
+
+
+    <!-- ================= SEARCH ================= -->
+
+    <div class="search-wrapper">
+
+        <div class="search-box">
+
+            <span class="search-icon">
+                🔍
+            </span>
+
+            <!-- SAME SEARCH FUNCTIONALITY -->
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search Jobs By Skill or Location"
+                onkeyup="searchJobs()">
+
+        </div>
+
+    </div>
+
+
+
+    <!-- JOB HEADING -->
+
+    <div class="jobs-heading">
+
+        <h2>
+            Latest <span>Jobs</span>
+        </h2>
+
+        <div class="available">
+            ● Available Jobs
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= JOBS ================= -->
+
+    <div class="job-container">
+
+
+        {% for n in job %}
+
+
+        <div class="job-card">
+
+
+            <!-- JOB TITLE -->
+
+            <div class="job-title">
+
+                <h2>
+                    {{ n[1] }} Required
+                </h2>
+
+            </div>
+
+
+            <hr
+                style="
+                border:0;
+                border-top:1px solid #20344e;
+                margin-bottom:10px;
+                ">
+
+
+            <!-- JOB INFORMATION -->
+
+            <div class="job-info">
+
+
+                <!-- COMPANY -->
+
+                <div class="info-row">
+
+                    <div class="info-icon">
+                        🏢
+                    </div>
+
+                    <div class="info-content">
+
+                        <span class="info-label">
+                            Owner / Company
+                        </span>
+
+                        <span class="info-value">
+                            {{ n[5] }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LOCATION -->
+
+                <div class="info-row">
+
+                    <div class="info-icon">
+                        📍
+                    </div>
+
+                    <div class="info-content">
+
+                        <span class="info-label">
+                            Work Location
+                        </span>
+
+                        <span class="info-value">
+                            {{ n[2] }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SALARY -->
+
+                <div class="info-row">
+
+                    <div class="info-icon">
+                        💰
+                    </div>
+
+                    <div class="info-content">
+
+                        <span class="info-label">
+                            Daily Wage
+                        </span>
+
+                        <span class="info-value salary">
+                            ₹{{ n[4] }} / Day
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- POST DATE -->
+
+                <div class="info-row">
+
+                    <div class="info-icon">
+                        🕒
+                    </div>
+
+                    <div class="info-content">
+
+                        <span class="info-label">
+                            Posted Date & Time
+                        </span>
+
+                        <span class="info-value">
+                            {{ n[7] }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="info-row">
+
+                    <div class="info-icon">
+                        📋
+                    </div>
+
+                    <div class="info-content">
+
+                        <span class="info-label">
+                            Job Description
+                        </span>
+
+                        <span class="info-value">
+                            {{ n[6] }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ================= APPLY ================= -->
+
+            <div class="apply-area">
+
+
+                <div class="job-status">
+                    ● Open
+                </div>
+
+
+                <!-- IMPORTANT:
+                     SAME ROUTE
+                     SAME GET METHOD
+                     SAME job_id
+                -->
+
+                <form
+                    action="{{ url_for('worker_applay') }}"
+                    method="GET"
+                    class="apply-form">
+
+
+                    <input
+                        type="hidden"
+                        name="job_id"
+                        value="{{ n[0] }}">
+
+
+                    <button
+                        type="submit"
+                        class="apply-btn">
+
+                        Apply Now →
+
+                    </button>
+
+
+                </form>
+
+
+            </div>
+
+
+        </div>
+
+
+        {% endfor %}
+
+
+    </div>
+
+
+    <!-- NO RESULT -->
+
+    <div
+        class="no-result"
+        id="noResult">
+
+        <h3>
+            No Jobs Found
+        </h3>
+
+        <p>
+            Skill या location बदलकर दोबारा search करें।
+        </p>
+
+    </div>
+
+
+</main>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    निर्माण पोर्टल © 2026
+    <br>
+    Worker Job Portal
+
+</footer>
+
+
+
+<script>
+
+
+/* =================================================
+   SEARCH FUNCTIONALITY
+   SAME FUNCTIONALITY AS YOUR OLD CODE
+================================================= */
+
+function searchJobs(){
+
+    let input =
+        document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase()
+        .trim();
+
+
+    let cards =
+        document.querySelectorAll(".job-card");
+
+
+    let found = 0;
+
+
+    cards.forEach(function(card){
+
+        let text =
+            card.innerText.toLowerCase();
+
+
+        if(text.includes(input)){
+
+            card.style.display = "block";
+
+            found++;
+
+        }
+        else{
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+
+    /* No result message */
+
+    let noResult =
+        document.getElementById("noResult");
+
+
+    if(found === 0){
+
+        noResult.style.display = "block";
+
+    }
+    else{
+
+        noResult.style.display = "none";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+</html>

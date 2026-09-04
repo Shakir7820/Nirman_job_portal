@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Edit Worker Profile | Nirman Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* =========================
+   BODY
+========================= */
+
+body{
+    min-height:100vh;
+    padding:35px 20px;
+    color:#fff;
+
+    background:
+        radial-gradient(circle at 10% 10%, rgba(255,107,0,.12), transparent 28%),
+        radial-gradient(circle at 90% 90%, rgba(255,152,0,.08), transparent 30%),
+        #050b16;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container{
+    width:100%;
+    max-width:1100px;
+    margin:auto;
+}
+
+/* =========================
+   TOP BRAND
+========================= */
+
+.top-brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:30px;
+}
+
+.brand-logo{
+    width:52px;
+    height:52px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:15px;
+
+    background:linear-gradient(
+        135deg,
+        #ff9800,
+        #ff5722
+    );
+
+    box-shadow:
+        0 10px 30px rgba(255,107,0,.28);
+
+    font-size:25px;
+}
+
+.brand-name{
+    font-size:21px;
+    font-weight:700;
+}
+
+.brand-sub{
+    display:block;
+    color:#7f8b9b;
+    font-size:10px;
+    letter-spacing:1.5px;
+    margin-top:2px;
+}
+
+/* =========================
+   PAGE HEADER
+========================= */
+
+.page-header{
+    margin-bottom:28px;
+}
+
+.title{
+    font-size:32px;
+    font-weight:700;
+    color:#fff;
+}
+
+.title span{
+    color:#ff9800;
+}
+
+.subtitle{
+    color:#8f9aaa;
+    margin-top:7px;
+    font-size:13px;
+}
+
+/* =========================
+   FORM BOX
+========================= */
+
+.form-box{
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(12,25,42,.96),
+            rgba(7,18,31,.96)
+        );
+
+    border:1px solid #1b2b43;
+
+    border-radius:24px;
+
+    padding:35px;
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.42);
+
+    position:relative;
+    overflow:hidden;
+}
+
+/* Orange glow */
+
+.form-box::before{
+    content:"";
+
+    position:absolute;
+
+    width:230px;
+    height:230px;
+
+    right:-120px;
+    top:-120px;
+
+    background:#ff6b00;
+
+    filter:blur(110px);
+
+    opacity:.09;
+
+    pointer-events:none;
+}
+
+/* =========================
+   SECTION TITLE
+========================= */
+
+.section-title{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    color:#fff;
+
+    font-size:19px;
+    font-weight:600;
+
+    margin-bottom:28px;
+}
+
+.section-title::before{
+    content:"";
+
+    width:5px;
+    height:24px;
+
+    border-radius:10px;
+
+    background:
+        linear-gradient(
+            #ff9800,
+            #ff5722
+        );
+}
+
+/* =========================
+   PROFILE PHOTO
+========================= */
+
+.profile-photo{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.photo-wrapper{
+    position:relative;
+
+    width:145px;
+    height:145px;
+
+    margin:auto;
+}
+
+.profile-photo img{
+
+    width:145px;
+    height:145px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:4px solid #ff9800;
+
+    padding:4px;
+
+    background:#091423;
+
+    box-shadow:
+        0 0 0 7px rgba(255,152,0,.08),
+        0 15px 35px rgba(0,0,0,.35);
+
+    transition:.35s;
+}
+
+.photo-wrapper:hover img{
+    transform:scale(1.04);
+
+    box-shadow:
+        0 0 0 9px rgba(255,152,0,.12),
+        0 18px 45px rgba(255,107,0,.18);
+}
+
+.photo-label{
+
+    display:inline-block;
+
+    margin-top:18px;
+
+    padding:9px 18px;
+
+    border-radius:10px;
+
+    background:#111f32;
+
+    border:1px solid #243752;
+
+    color:#ffab4a;
+
+    font-size:12px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.photo-label:hover{
+    background:#ff6b00;
+    color:#fff;
+    border-color:#ff6b00;
+}
+
+/* =========================
+   GRID
+========================= */
+
+.grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:20px;
+}
+
+/* =========================
+   INPUT BOX
+========================= */
+
+.input-box{
+    display:flex;
+    flex-direction:column;
+}
+
+.input-box label{
+    color:#cdd5df;
+
+    margin-bottom:8px;
+
+    font-size:12px;
+
+    font-weight:500;
+}
+
+.input-box input,
+.input-box select{
+
+    width:100%;
+
+    height:50px;
+
+    padding:12px 14px;
+
+    border:1px solid #20324a;
+
+    outline:none;
+
+    border-radius:11px;
+
+    background:#0c1929;
+
+    color:#fff;
+
+    font-size:13px;
+
+    transition:.3s;
+}
+
+.input-box input::placeholder{
+    color:#667487;
+}
+
+.input-box input:focus,
+.input-box select:focus{
+
+    border-color:#ff9800;
+
+    background:#0e1d30;
+
+    box-shadow:
+        0 0 0 3px rgba(255,152,0,.08);
+}
+
+.input-box select{
+    cursor:pointer;
+}
+
+.input-box select option{
+    background:#0c1929;
+    color:#fff;
+}
+
+/* Email */
+
+.email{
+
+    background:#111f32 !important;
+
+    color:#8995a5 !important;
+
+    border-color:#1d2d43 !important;
+
+    cursor:not-allowed;
+}
+
+/* =========================
+   DOCUMENT SECTION
+========================= */
+
+.upload{
+
+    margin-top:30px;
+
+    padding:22px;
+
+    border-radius:15px;
+
+    background:#0a1727;
+
+    border:1px solid #1b2b43;
+}
+
+.upload-title{
+
+    display:flex;
+    align-items:center;
+
+    gap:10px;
+
+    color:#fff;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    margin-bottom:14px;
+}
+
+.upload-icon{
+
+    width:34px;
+    height:34px;
+
+    border-radius:9px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:rgba(255,152,0,.12);
+
+    color:#ff9800;
+
+    font-size:16px;
+}
+
+.upload input{
+
+    width:100%;
+
+    padding:11px;
+
+    border-radius:10px;
+
+    border:1px dashed #33475f;
+
+    background:#0d1a2b;
+
+    color:#aab5c3;
+
+    font-size:12px;
+
+    cursor:pointer;
+}
+
+.upload input:hover{
+    border-color:#ff9800;
+}
+
+/* =========================
+   VERIFICATION STATUS
+========================= */
+
+.status-box{
+
+    margin-top:15px;
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    font-size:12px;
+
+    color:#aeb8c5;
+}
+
+.verified{
+
+    color:#22c55e;
+
+    font-weight:600;
+}
+
+.not-uploaded{
+
+    color:#ef4444;
+
+    font-weight:600;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.buttons{
+
+    margin-top:32px;
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    gap:12px;
+
+    padding-top:25px;
+
+    border-top:1px solid #1b2b43;
+}
+
+.save,
+.cancel{
+
+    min-width:170px;
+
+    padding:13px 25px;
+
+    border:none;
+
+    border-radius:11px;
+
+    cursor:pointer;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+/* Save */
+
+.save{
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff9800,
+            #ff5722
+        );
+
+    color:#fff;
+
+    box-shadow:
+        0 8px 22px rgba(255,107,0,.22);
+}
+
+.save:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 12px 30px rgba(255,107,0,.35);
+}
+
+/* Cancel */
+
+.cancel{
+
+    background:#101f32;
+
+    color:#b9c2ce;
+
+    border:1px solid #263951;
+}
+
+.cancel:hover{
+
+    background:#182a41;
+
+    color:#fff;
+
+    border-color:#3a4e69;
+
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:800px){
+
+    body{
+        padding:25px 15px;
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .form-box{
+        padding:25px 20px;
+    }
+
+    .title{
+        font-size:27px;
+    }
+
+    .buttons{
+        flex-direction:column;
+    }
+
+    .save,
+    .cancel{
+        width:100%;
+    }
+}
+
+@media(max-width:500px){
+
+    .top-brand{
+        margin-bottom:22px;
+    }
+
+    .brand-logo{
+        width:45px;
+        height:45px;
+        font-size:21px;
+    }
+
+    .brand-name{
+        font-size:18px;
+    }
+
+    .title{
+        font-size:24px;
+    }
+
+    .profile-photo img,
+    .photo-wrapper{
+        width:125px;
+        height:125px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- =========================
+         BRAND
+    ========================= -->
+
+    <div class="top-brand">
+
+        <div class="brand-logo">
+            🏗️
+        </div>
+
+        <div>
+            <div class="brand-name">
+                Nirman Portal
+            </div>
+
+            <span class="brand-sub">
+                CONSTRUCTION WORKFORCE PLATFORM
+            </span>
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         PAGE HEADER
+    ========================= -->
+
+    <div class="page-header">
+
+        <h1 class="title">
+            Edit <span>Worker Profile</span>
+        </h1>
+
+        <p class="subtitle">
+            Update your personal information and professional details
+        </p>
+
+    </div>
+
+
+    <!-- =========================
+         FORM
+    ========================= -->
+
+    <form action="/worker_update_profile"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <div class="form-box">
+
+            <h2 class="section-title">
+                Personal Information
+            </h2>
+
+
+            <!-- =========================
+                 PROFILE PHOTO
+            ========================= -->
+
+            <div class="profile-photo">
+
+                <div class="photo-wrapper">
+
+                    <img
+                        src="/{{ worker[1] }}"
+                        id="previewPhoto"
+                        alt="Worker Photo"
+                    >
+
+                </div>
+
+                <br>
+
+                <input
+                    type="file"
+                    name="worker_photo"
+                    accept="image/*"
+                    onchange="previewImage(event)"
+                    id="workerPhoto"
+                    hidden
+                >
+
+                <label
+                    for="workerPhoto"
+                    class="photo-label"
+                >
+                    📷 Change Profile Photo
+                </label>
+
+            </div>
+
+
+            <!-- =========================
+                 PERSONAL DETAILS
+            ========================= -->
+
+            <div class="grid">
+
+                <div class="input-box">
+
+                    <label>Full Name</label>
+
+                    <input
+                        type="text"
+                        name="full_name"
+                        value="{{ worker[2] }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-box">
+
+                    <label>Mobile Number</label>
+
+                    <input
+                        type="tel"
+                        name="mobile"
+                        value="{{ worker[3] }}"
+                        maxlength="10"
+                        pattern="[0-9]{10}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-box">
+
+                    <label>Email</label>
+
+                    <input
+                        type="email"
+                        class="email"
+                        value="{{ worker[4] }}"
+                        readonly
+                    >
+
+                </div>
+
+
+                <div class="input-box">
+
+                    <label>Gender</label>
+
+                    <select name="gender" required>
+
+                        <option value="Male"
+                            {% if worker[5]=="Male" %}selected{% endif %}>
+                            Male
+                        </option>
+
+                        <option value="Female"
+                            {% if worker[5]=="Female" %}selected{% endif %}>
+                            Female
+                        </option>
+
+                        <option value="Other"
+                            {% if worker[5]=="Other" %}selected{% endif %}>
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="input-box">
+
+                    <label>Age</label>
+
+                    <input
+                        type="number"
+                        name="age"
+                        value="{{ worker[6] }}"
+                        min="18"
+                        max="80"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-box">
+
+                    <label>State</label>
+
+                    <input
+                        type="text"
+                        name="state"
+                        value="{{ worker[7] }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-box">
+
+                    <label>District</label>
+
+                    <input
+                        type="text"
+                        name="district"
+                        value="{{ worker[8] }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-box">
+
+                    <label>City</label>
+
+                    <input
+                        type="text"
+                        name="city"
+                        value="{{ worker[9] }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-box">
+
+                    <label>Skill</label>
+
+                    <input
+                        type="text"
+                        name="skill"
+                        value="{{ worker[10] }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-box">
+
+                    <label>Experience</label>
+
+                    <input
+                        type="text"
+                        name="experience"
+                        value="{{ worker[11] }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-box">
+
+                    <label>Expected Daily Wage</label>
+
+                    <input
+                        type="number"
+                        name="expected_daily_wage"
+                        value="{{ worker[12] }}"
+                        min="100"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 AADHAAR
+            ========================= -->
+
+            <div class="upload">
+
+                <div class="upload-title">
+
+                    <div class="upload-icon">
+                        📄
+                    </div>
+
+                    Update Aadhaar Card
+
+                </div>
+
+
+                <input
+                    type="file"
+                    name="aadhaar_photo"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                >
+
+
+                <div class="status-box">
+
+                    Current Status :
+
+                    {% if worker[13] %}
+
+                        <span class="verified">
+                            ✓ Verified
+                        </span>
+
+                    {% else %}
+
+                        <span class="not-uploaded">
+                            ✗ Not Uploaded
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 BUTTONS
+            ========================= -->
+
+            <div class="buttons">
+
+                <button
+                    type="button"
+                    class="cancel"
+                    onclick="location.href='/worker_profilebtnopen'"
+                >
+                    ← Cancel
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="save"
+                >
+                    💾 Save Changes
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<!-- =========================
+     IMAGE PREVIEW
+========================= -->
+
+<script>
+
+function previewImage(event){
+
+    const reader = new FileReader();
+
+    reader.onload=function(){
+
+        document.getElementById("previewPhoto").src =
+        reader.result;
+
+    }
+
+    reader.readAsDataURL(event.target.files[0]);
+
+}
+
+</script>
+
+</body>
+</html>

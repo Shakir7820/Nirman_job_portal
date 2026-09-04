@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Owner Email Verification | Nirman Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+    /* =========================
+    RESET
+    ========================= */
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:'Poppins',sans-serif;
+    }
+
+    /* =========================
+    BODY
+    ========================= */
+
+    body{
+        min-height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        overflow:hidden;
+        background:#050b16;
+        color:white;
+    }
+
+    /* =========================
+    BACKGROUND SLIDER
+    ========================= */
+
+    .slider{
+        position:fixed;
+        inset:0;
+        width:100%;
+        height:100%;
+        z-index:-3;
+        overflow:hidden;
+    }
+
+    .slider img{
+        position:absolute;
+        inset:0;
+        width:100%;
+        height:100%;
+        object-fit:cover;
+
+        opacity:0;
+
+        animation:backgroundSlide 20s infinite;
+
+        transition:
+            transform 1.5s ease,
+            filter .8s ease;
+    }
+
+    /* Photo timing */
+
+    .slider img:nth-child(1){
+        animation-delay:0s;
+    }
+
+    .slider img:nth-child(2){
+        animation-delay:5s;
+    }
+
+    .slider img:nth-child(3){
+        animation-delay:10s;
+    }
+
+    .slider img:nth-child(4){
+        animation-delay:15s;
+    }
+
+    /* Background animation */
+
+    @keyframes backgroundSlide{
+
+        0%{
+            opacity:0;
+            transform:scale(1);
+        }
+
+        5%{
+            opacity:1;
+        }
+
+        25%{
+            opacity:1;
+            transform:scale(1.08);
+        }
+
+        30%{
+            opacity:0;
+        }
+
+        100%{
+            opacity:0;
+        }
+    }
+
+    /* Hover photo */
+
+    body:hover .slider img{
+        filter:brightness(.85);
+    }
+
+    .slider:hover img{
+        transform:scale(1.12);
+        filter:brightness(1) saturate(1.08);
+    }
+
+    /* =========================
+    DARK OVERLAY
+    ========================= */
+
+    .overlay{
+        position:fixed;
+        inset:0;
+
+        background:
+            linear-gradient(
+                90deg,
+                rgba(3,9,18,.92) 0%,
+                rgba(3,9,18,.72) 45%,
+                rgba(3,9,18,.55) 100%
+            );
+
+        z-index:-2;
+    }
+
+    /* =========================
+    MAIN CARD
+    ========================= */
+
+    .container{
+        width:440px;
+        max-width:92%;
+
+        padding:38px;
+
+        background:
+            linear-gradient(
+                145deg,
+                rgba(9,20,35,.88),
+                rgba(5,12,23,.82)
+            );
+
+        border:1px solid rgba(255,255,255,.12);
+
+        border-radius:25px;
+
+        backdrop-filter:blur(20px);
+
+        box-shadow:
+            0 25px 70px rgba(0,0,0,.65),
+            0 0 40px rgba(255,107,0,.08);
+
+        position:relative;
+
+        overflow:hidden;
+
+        animation:cardEnter .7s ease;
+    }
+
+    /* Orange top line */
+
+    .container::before{
+        content:"";
+
+        position:absolute;
+
+        top:0;
+        left:0;
+
+        width:100%;
+        height:4px;
+
+        background:
+            linear-gradient(
+                90deg,
+                #ff6b00,
+                #ff9a3d,
+                #ff6b00
+            );
+    }
+
+    /* Glow */
+
+    .container::after{
+        content:"";
+
+        position:absolute;
+
+        width:180px;
+        height:180px;
+
+        background:#ff6b00;
+
+        filter:blur(100px);
+
+        opacity:.08;
+
+        right:-80px;
+        bottom:-80px;
+
+        pointer-events:none;
+    }
+
+    @keyframes cardEnter{
+
+        from{
+            opacity:0;
+            transform:translateY(25px) scale(.97);
+        }
+
+        to{
+            opacity:1;
+            transform:translateY(0) scale(1);
+        }
+    }
+
+    /* =========================
+    LOGO
+    ========================= */
+
+    .logo-area{
+        text-align:center;
+        margin-bottom:24px;
+    }
+
+    .logo-icon{
+        width:62px;
+        height:62px;
+
+        margin:auto;
+
+        display:flex;
+        align-items:center;
+        justify-content:center;
+
+        border-radius:18px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #ff6b00,
+                #ff963d
+            );
+
+        box-shadow:
+            0 10px 30px rgba(255,107,0,.28);
+
+        font-size:29px;
+
+        margin-bottom:12px;
+    }
+
+    .logo-name{
+        font-size:24px;
+        font-weight:800;
+        letter-spacing:.3px;
+    }
+
+    .logo-name span{
+        color:#ff7200;
+    }
+
+    .logo-subtitle{
+        margin-top:5px;
+
+        color:#8494a8;
+
+        font-size:9px;
+
+        letter-spacing:2px;
+
+        font-weight:600;
+    }
+
+    /* =========================
+    HEADING
+    ========================= */
+
+    h2{
+        text-align:center;
+
+        font-size:22px;
+
+        margin-top:12px;
+        margin-bottom:7px;
+
+        color:#fff;
+    }
+
+    .subtitle{
+        text-align:center;
+
+        color:#9ca9b8;
+
+        margin-bottom:27px;
+
+        font-size:12px;
+
+        line-height:1.7;
+    }
+
+    /* =========================
+    INPUT
+    ========================= */
+
+    .input-group{
+        position:relative;
+
+        margin-bottom:18px;
+    }
+
+    .input-icon{
+        position:absolute;
+
+        left:15px;
+        top:50%;
+
+        transform:translateY(-50%);
+
+        color:#ff7200;
+
+        font-size:16px;
+
+        z-index:2;
+    }
+
+    .input-group input{
+
+        width:100%;
+
+        padding:15px 15px 15px 45px;
+
+        border:1px solid #26364b;
+
+        outline:none;
+
+        border-radius:12px;
+
+        background:#0b1727;
+
+        color:white;
+
+        font-size:13px;
+
+        transition:.3s;
+    }
+
+    .input-group input::placeholder{
+        color:#718094;
+    }
+
+    .input-group input:focus{
+
+        border-color:#ff7200;
+
+        box-shadow:
+            0 0 0 3px rgba(255,114,0,.10);
+
+        background:#0d1b2d;
+    }
+
+    /* =========================
+    SEND BUTTON
+    ========================= */
+
+    .send-btn{
+
+        width:100%;
+
+        padding:15px;
+
+        border:none;
+
+        border-radius:12px;
+
+        font-size:14px;
+
+        font-weight:700;
+
+        cursor:pointer;
+
+        color:white;
+
+        background:
+            linear-gradient(
+                135deg,
+                #ff6b00,
+                #ff8c32
+            );
+
+        box-shadow:
+            0 10px 25px rgba(255,107,0,.20);
+
+        transition:.3s;
+    }
+
+    .send-btn:hover{
+
+        transform:translateY(-2px);
+
+        background:
+            linear-gradient(
+                135deg,
+                #ff7b16,
+                #ff9b4a
+            );
+
+        box-shadow:
+            0 14px 30px rgba(255,107,0,.30);
+    }
+
+    .send-btn:active{
+        transform:scale(.98);
+    }
+
+    /* =========================
+    REGISTER
+    ========================= */
+
+    .register-link{
+
+        text-align:center;
+
+        margin-top:22px;
+
+        padding-top:20px;
+
+        border-top:1px solid #1c2b40;
+
+        color:#8290a2;
+
+        font-size:12px;
+    }
+
+    .register-link a{
+
+        color:#ff7200;
+
+        text-decoration:none;
+
+        font-weight:700;
+
+        margin-left:4px;
+
+        transition:.3s;
+    }
+
+    .register-link a:hover{
+        color:#ff9a3d;
+        text-decoration:underline;
+    }
+
+    /* =========================
+    SECURITY TEXT
+    ========================= */
+
+    .security{
+
+        text-align:center;
+
+        margin-top:18px;
+
+        color:#65758a;
+
+        font-size:10px;
+    }
+
+    .security span{
+        color:#27c981;
+    }
+
+    /* =========================
+    RESPONSIVE
+    ========================= */
+
+    @media(max-width:600px){
+
+        .container{
+            padding:30px 24px;
+        }
+
+        .logo-name{
+            font-size:21px;
+        }
+
+        h2{
+            font-size:20px;
+        }
+    }
+
+    @media(max-width:400px){
+
+        .container{
+            padding:27px 20px;
+        }
+
+        .logo-icon{
+            width:55px;
+            height:55px;
+            font-size:25px;
+        }
+
+        h2{
+            font-size:18px;
+        }
+    }
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     BACKGROUND PHOTOS
+========================= -->
+
+<div class="slider">
+
+    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=85">
+
+    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1800&q=85">
+
+    <img src="https://images.unsplash.com/photo-1581092919535-7146ff1a5901?auto=format&fit=crop&w=1800&q=85">
+
+    <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1800&q=85">
+
+</div>
+
+<div class="overlay"></div>
+
+
+<!-- =========================
+     LOGIN / EMAIL CARD
+========================= -->
+
+<div class="container">
+
+    <!-- Logo -->
+
+    <div class="logo-area">
+
+        <div class="logo-icon">
+            🏗️
+        </div>
+
+        <div class="logo-name">
+            निर्माण <span>पोर्टल</span>
+        </div>
+
+        <div class="logo-subtitle">
+            WORKER & OWNER MANAGEMENT PORTAL
+        </div>
+
+    </div>
+
+
+    <!-- Heading -->
+
+    <h2>Owner Email Verification</h2>
+
+    <p class="subtitle">
+        Enter your registered email address to receive
+        password verification.
+    </p>
+
+
+    <!-- IMPORTANT:
+         FUNCTIONALITY SAME
+    -->
+
+    <form action='/owner_email_send_successfully' method="POST">
+
+        <div class="input-group">
+
+            <span class="input-icon">✉</span>
+
+            <input
+                type="email"
+                name="owner_email"
+                placeholder="Enter Registered Email"
+                required
+            >
+
+        </div>
+
+
+        <button type="submit" class="send-btn">
+            📧 &nbsp; Send Password
+        </button>
+
+    </form>
+
+
+    <!-- Register -->
+
+    <div class="register-link">
+
+        Don't have an account?
+
+        <a href="/owner_Register">
+            Register Here
+        </a>
+
+    </div>
+
+
+    <!-- Security -->
+
+    <div class="security">
+        🔒 <span>Secure</span> email verification powered by Nirman Portal
+    </div>
+
+</div>
+
+
+<!-- =========================
+     HOVER EFFECT
+========================= -->
+
+<script>
+
+const slider = document.querySelector(".slider");
+
+slider.addEventListener("mouseenter", function(){
+
+    document.querySelectorAll(".slider img").forEach(img=>{
+        img.style.filter = "brightness(1) saturate(1.1)";
+    });
+
+});
+
+slider.addEventListener("mouseleave", function(){
+
+    document.querySelectorAll(".slider img").forEach(img=>{
+        img.style.filter = "brightness(.85)";
+    });
+
+});
+
+</script>
+
+</body>
+</html>

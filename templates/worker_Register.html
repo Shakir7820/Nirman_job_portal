@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Worker Registration | Nirman Portal</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root{
+    --orange:#ff7900;
+    --orange2:#ff951f;
+    --navy:#071625;
+    --navy2:#091c2e;
+    --border:#24415c;
+    --muted:#6f8ca8;
+    --white:#f7fbff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    color:var(--white);
+    background:#030b13;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:35px 20px;
+    position:relative;
+}
+
+/* =========================================================
+   NIRMAN PORTAL BACKGROUND
+   Slow photo movement + mouse parallax
+   ========================================================= */
+
+.bg{
+    position:fixed;
+    inset:-35px;
+    z-index:-3;
+    overflow:hidden;
+    transform:translate3d(0,0,0) scale(1.03);
+    transition:transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+.bg-image{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    opacity:0;
+    filter:brightness(.55) saturate(.85);
+    transform:scale(1.06);
+    transition:opacity 1.4s ease-in-out;
+}
+
+.bg-image.active{
+    opacity:1;
+    animation:bgZoom 7s ease-in-out infinite alternate;
+}
+
+@keyframes bgZoom{
+    0%{transform:scale(1.04);}
+    100%{transform:scale(1.13);}
+}
+
+.bg-overlay{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    background:
+        linear-gradient(90deg,rgba(2,9,16,.82),rgba(3,13,23,.62),rgba(2,9,16,.82)),
+        linear-gradient(180deg,rgba(3,11,20,.30),rgba(3,11,20,.82));
+    pointer-events:none;
+}
+
+.bg-glow{
+    position:fixed;
+    width:480px;
+    height:480px;
+    border-radius:50%;
+    background:rgba(255,121,0,.09);
+    filter:blur(90px);
+    top:-180px;
+    right:-100px;
+    z-index:-1;
+    pointer-events:none;
+}
+
+/* =========================================================
+   MAIN CARD
+   ========================================================= */
+
+.container{
+    width:100%;
+    max-width:1000px;
+    background:rgba(6,22,37,.94);
+    border:1px solid var(--border);
+    border-radius:24px;
+    padding:32px 38px 28px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.58),
+        0 0 0 1px rgba(255,255,255,.02);
+    backdrop-filter:blur(12px);
+}
+
+.container::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:7%;
+    right:7%;
+    height:3px;
+    background:linear-gradient(90deg,transparent,var(--orange),transparent);
+    box-shadow:0 0 18px rgba(255,121,0,.55);
+}
+
+/* Header */
+
+.portal-icon{
+    width:54px;
+    height:54px;
+    margin:2px auto 13px;
+    border:1px solid #6b421e;
+    border-radius:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#0d263d;
+    color:var(--orange);
+    font-size:22px;
+    box-shadow:inset 0 0 18px rgba(255,121,0,.04);
+}
+
+h2{
+    text-align:center;
+    font-size:29px;
+    line-height:1.2;
+    font-weight:800;
+    letter-spacing:-.5px;
+}
+
+h2 span{
+    color:var(--orange);
+}
+
+.subtitle{
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+    margin-top:9px;
+    margin-bottom:25px;
+}
+
+/* Worker photo */
+
+.photo-box{
+    text-align:center;
+    margin-bottom:27px;
+}
+
+.photo-wrap{
+    width:122px;
+    height:122px;
+    margin:auto;
+    position:relative;
+}
+
+.photo-box img{
+    width:122px;
+    height:122px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid var(--orange);
+    outline:4px solid rgba(255,121,0,.10);
+    background:#d9ecff;
+    cursor:pointer;
+    transition:.35s ease;
+}
+
+.photo-wrap:hover img{
+    transform:scale(1.06);
+    box-shadow:0 0 25px rgba(255,121,0,.28);
+}
+
+.camera{
+    position:absolute;
+    right:-1px;
+    bottom:0;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:var(--orange);
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border:3px solid var(--navy);
+    font-size:13px;
+    pointer-events:none;
+}
+
+.photo-box label{
+    display:block;
+    margin-top:11px;
+    color:var(--orange);
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.photo-box label:hover{
+    color:#ffad55;
+}
+
+/* Form */
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:28px 20px;
+}
+
+.section-title{
+    color:#e9f2fa;
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:12px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.section-title i{
+    color:var(--orange);
+    font-size:12px;
+}
+
+.input-group{
+    margin-bottom:13px;
+    position:relative;
+}
+
+.input-group i{
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#52738f;
+    font-size:13px;
+    pointer-events:none;
+}
+
+.input-group input,
+.input-group select{
+    width:100%;
+    height:49px;
+    padding:0 15px 0 40px;
+    border:1px solid var(--border);
+    outline:none;
+    border-radius:10px;
+    background:#061626;
+    color:#eaf3fa;
+    font-size:12px;
+    transition:.25s;
+}
+
+.input-group input::placeholder{
+    color:#58748e;
+}
+
+.input-group select{
+    appearance:none;
+    cursor:pointer;
+}
+
+.input-group select option{
+    background:#071625;
+    color:#fff;
+}
+
+.input-group input:focus,
+.input-group select:focus{
+    border-color:var(--orange);
+    box-shadow:0 0 0 3px rgba(255,121,0,.08);
+}
+
+.input-group:focus-within i{
+    color:var(--orange);
+}
+
+/* Aadhaar */
+
+.aadhaar-section{
+    margin-top:5px;
+}
+
+.upload-label{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:#dce9f3;
+    margin-bottom:10px;
+    font-size:13px;
+    font-weight:700;
+}
+
+.upload-label i{
+    color:var(--orange);
+}
+
+.file-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    border:1px dashed #31516d;
+    border-radius:10px;
+    padding:8px 10px;
+    background:#061626;
+}
+
+.file-row input[type="file"]{
+    width:100%;
+    color:#7d97ad;
+    font-size:11px;
+}
+
+.file-row input[type="file"]::file-selector-button{
+    border:1px solid #385570;
+    background:#0c2338;
+    color:#dce8f1;
+    border-radius:7px;
+    padding:8px 12px;
+    margin-right:10px;
+    cursor:pointer;
+}
+
+#fileName{
+    color:#7591a8;
+    font-size:11px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    max-width:280px;
+}
+
+/* Button */
+
+.register-btn{
+    width:100%;
+    height:54px;
+    margin-top:23px;
+    border:0;
+    border-radius:11px;
+    background:linear-gradient(135deg,var(--orange),var(--orange2));
+    color:#fff;
+    font-size:14px;
+    font-weight:800;
+    cursor:pointer;
+    transition:.25s ease;
+    box-shadow:0 10px 25px rgba(255,121,0,.20);
+}
+
+.register-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 14px 30px rgba(255,121,0,.32);
+}
+
+.register-btn:active{
+    transform:translateY(0) scale(.99);
+}
+
+.security-note{
+    text-align:center;
+    color:#48677f;
+    font-size:10px;
+    margin-top:10px;
+}
+
+.security-note i{
+    color:var(--orange);
+    margin-right:4px;
+}
+
+/* Responsive */
+
+@media(max-width:760px){
+    body{
+        padding:20px 12px;
+        align-items:flex-start;
+    }
+
+    .container{
+        margin:15px 0;
+        padding:28px 20px 23px;
+        border-radius:20px;
+    }
+
+    h2{
+        font-size:24px;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+        gap:5px;
+    }
+
+    .file-row{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    #fileName{
+        max-width:100%;
+    }
+}
+
+@media(max-width:430px){
+    .container{
+        padding:25px 15px 20px;
+    }
+
+    .photo-box img,
+    .photo-wrap{
+        width:108px;
+        height:108px;
+    }
+
+    .portal-icon{
+        width:48px;
+        height:48px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background construction photo -->
+<div class="bg" id="background">
+    <img class="bg-image active"
+         src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=2000&q=85"
+         alt="Construction Background 1">
+
+    <img class="bg-image"
+         src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=2000&q=85"
+         alt="Construction Background 2">
+
+    <img class="bg-image"
+         src="https://images.unsplash.com/photo-1581092919535-7146ff1a5901?auto=format&fit=crop&w=2000&q=85"
+         alt="Construction Background 3">
+
+    <img class="bg-image"
+         src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=2000&q=85"
+         alt="Construction Background 4">
+</div>
+
+<div class="bg-overlay"></div>
+<div class="bg-glow"></div>
+
+<!-- Worker Registration -->
+<div class="container">
+
+    <div class="portal-icon">
+        <i class="fa-solid fa-helmet-safety"></i>
+    </div>
+
+    <h2>Worker <span>Registration</span></h2>
+
+    <p class="subtitle">
+        Join Nirman Portal and connect with construction job opportunities
+    </p>
+
+    <form action="/worker_Register" method="POST" enctype="multipart/form-data">
+
+        <!-- Worker Photo -->
+        <div class="photo-box">
+
+            <div class="photo-wrap">
+                <img id="preview"
+                     src="https://cdn-icons-png.flaticon.com/512/2202/2202112.png"
+                     alt="Worker Photo">
+
+                <div class="camera">
+                    <i class="fa-solid fa-camera"></i>
+                </div>
+            </div>
+
+            <input type="file"
+                   id="photo"
+                   name="worker_photo"
+                   accept="image/*"
+                   onchange="previewImage(event)"
+                   hidden>
+
+            <label for="photo">
+                <i class="fa-solid fa-camera"></i>
+                Upload Worker Photo
+            </label>
+
+        </div>
+
+        <div class="form-grid">
+
+            <!-- Personal Information -->
+            <div>
+
+                <div class="section-title">
+                    <i class="fa-solid fa-user"></i>
+                    Personal Information
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text"
+                           name="full_name"
+                           placeholder="Enter full name"
+                           required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="tel"
+                           name="mobile"
+                           placeholder="Enter mobile number"
+                           required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email"
+                           name="email"
+                           placeholder="Enter email address">
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-venus-mars"></i>
+                    <select name="gender">
+                        <option value="">Select Gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-calendar"></i>
+                    <input type="number"
+                           name="age"
+                           placeholder="Enter age">
+                </div>
+
+            </div>
+
+            <!-- Work Information -->
+            <div>
+
+                <div class="section-title">
+                    <i class="fa-solid fa-location-dot"></i>
+                    Work Information
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-map"></i>
+                    <input type="text"
+                           name="state"
+                           placeholder="Enter state">
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <input type="text"
+                           name="district"
+                           placeholder="Enter district">
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-city"></i>
+                    <input type="text"
+                           name="city"
+                           placeholder="Enter city / village">
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                    <select name="skill">
+                        <option value="">Select Skill</option>
+                        <option>Mason</option>
+                        <option>Helper</option>
+                        <option>Painter</option>
+                        <option>Electrician</option>
+                        <option>Plumber</option>
+                        <option>Carpenter</option>
+                        <option>Tiles Worker</option>
+                        <option>Welder</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <select name="experience">
+                        <option value="">Select Experience</option>
+                        <option>Fresher</option>
+                        <option>1 Year</option>
+                        <option>2 Years</option>
+                        <option>3 Years</option>
+                        <option>5+ Years</option>
+                        <option>10+ Years</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                    <input type="number"
+                           name="expected_daily_wage"
+                           placeholder="Expected Daily Wage ₹">
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Aadhaar Upload -->
+        <div class="aadhaar-section">
+
+            <label class="upload-label">
+                <i class="fa-solid fa-id-card"></i>
+                Aadhaar Card Upload
+            </label>
+
+            <div class="file-row">
+
+                <input type="file"
+                       id="aadhaar"
+                       name="aadhaar_photo"
+                       onchange="showFileName()">
+
+                <span id="fileName">
+                    No file selected
+                </span>
+
+            </div>
+
+        </div>
+
+        <button type="submit" class="register-btn">
+            <i class="fa-solid fa-user-plus"></i>
+            &nbsp; Register Worker
+        </button>
+
+        <div class="security-note">
+            <i class="fa-solid fa-shield-halved"></i>
+            Your registration information is securely submitted to Nirman Portal.
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+
+/* Worker photo preview — functionality unchanged */
+function previewImage(event){
+
+    const file = event.target.files[0];
+
+    if(file){
+        document.getElementById("preview").src =
+        URL.createObjectURL(file);
+    }
+}
+
+/* Aadhaar file name — functionality unchanged */
+function showFileName(){
+
+    const fileInput =
+    document.getElementById("aadhaar");
+
+    const fileName =
+    document.getElementById("fileName");
+
+    if(fileInput.files.length > 0){
+
+        fileName.innerHTML =
+        fileInput.files[0].name;
+
+    }else{
+
+        fileName.innerHTML =
+        "No file selected";
+    }
+}
+
+/* Subtle mouse-hover/parallax effect on background photo */
+const background = document.getElementById("background");
+const bgImages = document.querySelectorAll(".bg-image");
+
+let currentImage = 0;
+
+/* Background images automatically change every 5 seconds */
+setInterval(function(){
+
+    bgImages[currentImage].classList.remove("active");
+
+    currentImage = (currentImage + 1) % bgImages.length;
+
+    bgImages[currentImage].classList.add("active");
+
+}, 5000);
+
+/* Mouse hover/parallax effect */
+document.addEventListener("mousemove", function(e){
+
+    const x = (e.clientX / window.innerWidth - 0.5) * 14;
+    const y = (e.clientY / window.innerHeight - 0.5) * 10;
+
+    background.style.transform =
+        `translate3d(${x}px, ${y}px, 0) scale(1.03)`;
+});
+
+document.addEventListener("mouseleave", function(){
+
+    background.style.transform =
+        "translate3d(0,0,0) scale(1.03)";
+});
+
+</script>
+
+</body>
+</html>

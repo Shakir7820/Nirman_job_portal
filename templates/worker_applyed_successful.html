@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Application Submitted | Nirman Portal</title>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:25px;
+
+    background:
+    linear-gradient(
+        rgba(3,9,20,.93),
+        rgba(3,9,20,.95)
+    ),
+    url('https://images.unsplash.com/photo-1504307651254-35680f356dfd');
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-attachment:fixed;
+
+    color:white;
+}
+
+
+/* =========================
+   SUCCESS CONTAINER
+========================= */
+
+.success-box{
+
+    width:100%;
+
+    max-width:600px;
+
+    padding:45px 40px;
+
+    text-align:center;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(15,23,42,.94),
+            rgba(7,15,28,.94)
+        );
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:24px;
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.55);
+
+    animation:showBox .6s ease;
+}
+
+
+/* =========================
+   SUCCESS ICON
+========================= */
+
+.success-icon{
+    width:90px;
+    height:90px;
+    margin:0 auto 25px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:50%;
+
+    background:rgba(0,230,118,.08);
+    border:1px solid rgba(0,230,118,.25);
+
+    color:#00e676;   /* GREEN CHECK */
+
+    font-size:48px;
+    font-weight:700;
+
+    box-shadow:
+        0 0 35px rgba(0,230,118,.08);
+}
+
+/* =========================
+   BRAND
+========================= */
+
+.brand{
+
+    color:#ff7b00;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    margin-bottom:10px;
+}
+
+
+/* =========================
+   HEADING
+========================= */
+
+h2{
+
+    color:white;
+
+    font-size:27px;
+
+    font-weight:700;
+
+    margin-bottom:14px;
+
+    line-height:1.3;
+}
+
+h2 span{
+
+    color:#ff7b00;
+}
+
+
+/* =========================
+   DESCRIPTION
+========================= */
+
+p{
+
+    color:#9aa6b7;
+
+    font-size:14px;
+
+    line-height:1.8;
+
+    margin-bottom:25px;
+}
+
+p b{
+
+    color:#ff7b00;
+}
+
+
+/* =========================
+   APPLICATION STATUS
+========================= */
+
+.status-card{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:13px;
+
+    text-align:left;
+
+    padding:15px 17px;
+
+    margin-bottom:28px;
+
+    border-radius:13px;
+
+    background:rgba(0,230,118,.05);
+
+    border:1px solid rgba(0,230,118,.15);
+}
+
+.status-dot{
+
+    width:10px;
+
+    height:10px;
+
+    min-width:10px;
+
+    border-radius:50%;
+
+    background:#00e676;
+
+    box-shadow:
+        0 0 12px rgba(0,230,118,.6);
+}
+
+.status-card strong{
+
+    display:block;
+
+    color:#e7edf5;
+
+    font-size:13px;
+
+    margin-bottom:2px;
+}
+
+.status-card small{
+
+    color:#718096;
+
+    font-size:11px;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.buttons{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+}
+
+.btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    min-width:150px;
+
+    padding:13px 22px;
+
+    text-decoration:none;
+
+    border-radius:11px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+
+/* HOME */
+
+.home{
+
+    color:#fff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff7b00,
+            #ff941a
+        );
+
+    box-shadow:
+        0 8px 22px rgba(255,123,0,.18);
+}
+
+.home:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 12px 28px rgba(255,123,0,.30);
+}
+
+
+/* MORE JOBS */
+
+.jobs{
+
+    color:#ff7b00;
+
+    background:rgba(255,123,0,.06);
+
+    border:1px solid rgba(255,123,0,.35);
+}
+
+.jobs:hover{
+
+    background:#ff7b00;
+
+    color:white;
+
+    transform:translateY(-2px);
+}
+
+
+/* =========================
+   FOOTER NOTE
+========================= */
+
+.note{
+
+    margin-top:25px;
+
+    color:#536074;
+
+    font-size:10px;
+}
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes showBox{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px) scale(.98);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0) scale(1);
+    }
+}
+
+@keyframes pop{
+
+    0%{
+
+        opacity:0;
+
+        transform:scale(.5);
+    }
+
+    70%{
+
+        transform:scale(1.08);
+    }
+
+    100%{
+
+        opacity:1;
+
+        transform:scale(1);
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:600px){
+
+    body{
+
+        padding:15px;
+    }
+
+    .success-box{
+
+        padding:35px 22px;
+
+        border-radius:20px;
+    }
+
+    .success-icon{
+
+        width:75px;
+
+        height:75px;
+
+        font-size:36px;
+    }
+
+    h2{
+
+        font-size:22px;
+    }
+
+    p{
+
+        font-size:13px;
+    }
+
+    .buttons{
+
+        flex-direction:column;
+    }
+
+    .btn{
+
+        width:100%;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="success-box">
+
+
+    <!-- SUCCESS ICON -->
+
+    <div class="success-icon">
+        ✓
+    </div>
+
+
+    <!-- BRAND -->
+
+    <div class="brand">
+        NIRMAN PORTAL
+    </div>
+
+
+    <!-- HEADING -->
+
+    <h2>
+        Application Submitted
+        <span>Successfully!</span>
+    </h2>
+
+
+    <!-- MESSAGE -->
+
+    <p>
+
+        Thank you for applying through
+        <b>Nirman Portal</b>.
+
+        <br>
+
+        Your application has been submitted successfully.
+        Employers will review your profile and contact you
+        if your skills match their requirements.
+
+    </p>
+
+
+    <!-- STATUS -->
+
+    <div class="status-card">
+
+        <div class="status-dot"></div>
+
+        <div>
+
+            <strong>
+                Application Received
+            </strong>
+
+            <small>
+                Your application has been successfully recorded.
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <!-- BUTTONS -->
+
+    <div class="buttons">
+
+
+        <a
+            href="/"
+            class="btn home">
+
+            ← Home
+
+        </a>
+
+
+        <a
+            href="/worker_loginNow"
+            class="btn jobs">
+
+            Find More Jobs →
+
+        </a>
+
+
+    </div>
+
+
+    <!-- SECURITY NOTE -->
+
+    <div class="note">
+
+        🔒 Your application information is securely stored by Nirman Portal.
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Apply For Job | Nirman Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    padding:40px 25px;
+
+    background:
+    linear-gradient(
+        rgba(3,9,20,.92),
+        rgba(3,9,20,.94)
+    ),
+    url('https://images.unsplash.com/photo-1504307651254-35680f356dfd');
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+    color:white;
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.form-container{
+
+    width:100%;
+    max-width:1250px;
+
+    margin:auto;
+
+    background:rgba(15,23,42,.88);
+
+    backdrop-filter:blur(14px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:24px;
+
+    padding:32px;
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.55);
+}
+
+
+/* =========================
+   BACK BUTTON
+========================= */
+
+.back-btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    text-decoration:none;
+
+    color:#ff7b00;
+
+    border:1px solid rgba(255,123,0,.45);
+
+    padding:9px 18px;
+
+    border-radius:10px;
+
+    margin-bottom:25px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.back-btn:hover{
+
+    background:#ff7b00;
+
+    color:white;
+
+    transform:translateX(-3px);
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header{
+
+    margin-bottom:30px;
+
+    padding-bottom:22px;
+
+    border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+.header h1{
+
+    color:white;
+
+    font-size:36px;
+
+    font-weight:700;
+
+    margin-bottom:6px;
+}
+
+.header h1 span{
+
+    color:#ff7b00;
+}
+
+.header p{
+
+    color:#8995a8;
+
+    font-size:14px;
+}
+
+
+/* =========================
+   TWO COLUMN LAYOUT
+========================= */
+
+.application-layout{
+
+    display:grid;
+
+    grid-template-columns:
+        380px
+        1fr;
+
+    gap:28px;
+
+    align-items:start;
+}
+
+
+/* =========================
+   LEFT JOB PANEL
+========================= */
+
+.job-panel{
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30,41,59,.8),
+            rgba(10,18,32,.9)
+        );
+
+    border:1px solid rgba(255,123,0,.22);
+
+    border-radius:20px;
+
+    padding:25px;
+
+    position:sticky;
+
+    top:25px;
+}
+
+
+/* job panel heading */
+
+.panel-title{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:22px;
+
+    padding-bottom:18px;
+
+    border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+.panel-title h2{
+
+    font-size:12px;
+
+    letter-spacing:1.5px;
+
+    color:#ff7b00;
+
+    font-weight:700;
+}
+
+.status{
+
+    color:#00e676;
+
+    background:rgba(0,230,118,.08);
+
+    border:1px solid rgba(0,230,118,.22);
+
+    padding:5px 10px;
+
+    border-radius:20px;
+
+    font-size:10px;
+
+    font-weight:600;
+}
+
+
+/* Job title */
+
+.job-title{
+
+    font-size:27px;
+
+    color:white;
+
+    text-transform:capitalize;
+
+    margin-bottom:22px;
+
+    line-height:1.2;
+}
+
+
+/* =========================
+   JOB INFORMATION
+========================= */
+
+.job-info{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+}
+
+.job-item{
+
+    display:flex;
+
+    gap:13px;
+
+    padding:13px;
+
+    background:rgba(15,23,42,.7);
+
+    border:1px solid rgba(255,255,255,.05);
+
+    border-radius:12px;
+
+    transition:.3s;
+}
+
+.job-item:hover{
+
+    border-color:rgba(255,123,0,.25);
+
+    transform:translateX(3px);
+}
+
+.job-icon{
+
+    width:40px;
+
+    height:40px;
+
+    min-width:40px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:rgba(255,123,0,.08);
+
+    border-radius:10px;
+
+    font-size:17px;
+}
+
+.job-item small{
+
+    display:block;
+
+    color:#718198;
+
+    font-size:9px;
+
+    letter-spacing:1px;
+
+    margin-bottom:3px;
+
+    font-weight:600;
+}
+
+.job-item strong{
+
+    color:#e5e7eb;
+
+    font-size:13px;
+
+    font-weight:500;
+
+    word-break:break-word;
+}
+
+.job-item .salary{
+
+    color:#00e676;
+
+    font-weight:700;
+}
+
+
+/* Description */
+
+.description-box{
+
+    margin-top:15px;
+
+    padding:15px;
+
+    background:rgba(255,123,0,.045);
+
+    border:1px solid rgba(255,123,0,.13);
+
+    border-radius:12px;
+}
+
+.description-box small{
+
+    color:#ff7b00;
+
+    font-size:9px;
+
+    letter-spacing:1px;
+
+    font-weight:700;
+}
+
+.description-box p{
+
+    color:#aab4c3;
+
+    font-size:12px;
+
+    line-height:1.6;
+
+    margin-top:7px;
+}
+
+
+/* =========================
+   RIGHT FORM PANEL
+========================= */
+
+.form-panel{
+
+    background:rgba(15,23,42,.45);
+
+    border:1px solid rgba(255,255,255,.07);
+
+    border-radius:20px;
+
+    padding:25px;
+}
+
+
+/* Form heading */
+
+.form-heading{
+
+    margin-bottom:23px;
+}
+
+.form-heading h2{
+
+    color:white;
+
+    font-size:21px;
+
+    margin-bottom:5px;
+}
+
+.form-heading h2 span{
+
+    color:#ff7b00;
+}
+
+.form-heading p{
+
+    color:#718198;
+
+    font-size:12px;
+}
+
+
+/* =========================
+   FORM GRID
+========================= */
+
+.form-grid{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:18px;
+}
+
+.input-group{
+
+    display:flex;
+
+    flex-direction:column;
+}
+
+.input-group label{
+
+    color:#e8edf4;
+
+    margin-bottom:8px;
+
+    font-size:13px;
+
+    font-weight:600;
+}
+
+.input-group input,
+.input-group textarea{
+
+    width:100%;
+
+    padding:13px 14px;
+
+    border-radius:11px;
+
+    border:1px solid rgba(255,255,255,.09);
+
+    background:#080f1f;
+
+    color:white;
+
+    outline:none;
+
+    font-size:13px;
+
+    transition:.3s;
+}
+
+.input-group input::placeholder,
+.input-group textarea::placeholder{
+
+    color:#596579;
+}
+
+.input-group input:focus,
+.input-group textarea:focus{
+
+    border-color:#ff7b00;
+
+    box-shadow:
+        0 0 0 3px rgba(255,123,0,.08);
+}
+
+
+/* readonly fields */
+
+.input-group input[readonly],
+.input-group textarea[readonly]{
+
+    color:#aeb9c8;
+
+    background:#0b1324;
+
+    cursor:not-allowed;
+}
+
+
+/* textarea */
+
+.input-group textarea{
+
+    height:115px;
+
+    resize:none;
+}
+
+
+/* full width */
+
+.full-width{
+
+    grid-column:1 / -1;
+}
+
+
+/* =========================
+   SUBMIT BUTTON
+========================= */
+
+.apply-btn{
+
+    width:100%;
+
+    border:none;
+
+    padding:15px;
+
+    margin-top:7px;
+
+    border-radius:11px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff7b00,
+            #ff941a
+        );
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:
+        0 8px 25px rgba(255,123,0,.20);
+}
+
+.apply-btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 12px 30px rgba(255,123,0,.32);
+}
+
+.apply-btn:active{
+
+    transform:scale(.98);
+}
+
+
+/* =========================
+   SECURITY NOTE
+========================= */
+
+.note{
+
+    text-align:center;
+
+    color:#667286;
+
+    margin-top:18px;
+
+    font-size:11px;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:950px){
+
+    .application-layout{
+
+        grid-template-columns:1fr;
+    }
+
+    .job-panel{
+
+        position:relative;
+
+        top:0;
+    }
+
+}
+
+
+@media(max-width:650px){
+
+    body{
+
+        padding:15px;
+    }
+
+    .form-container{
+
+        padding:18px;
+
+        border-radius:18px;
+    }
+
+    .header h1{
+
+        font-size:27px;
+    }
+
+    .form-panel,
+    .job-panel{
+
+        padding:18px;
+    }
+
+    .form-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .full-width{
+
+        grid-column:1;
+    }
+
+    .job-title{
+
+        font-size:23px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="form-container">
+
+
+    <!-- BACK -->
+
+    <a href="/worker_loginNow" class="back-btn">
+        ← Back
+    </a>
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>
+            Apply For <span>This Job</span>
+        </h1>
+
+        <p>
+            Review the job information and submit your application.
+        </p>
+
+    </div>
+
+
+
+    <!-- =========================
+         TWO SIDE LAYOUT
+    ========================== -->
+
+    <div class="application-layout">
+
+
+        <!-- =================================
+             LEFT SIDE : JOB INFORMATION
+        ================================== -->
+
+        <div class="job-panel">
+
+
+            <div class="panel-title">
+
+                <h2>
+                    SELECTED JOB
+                </h2>
+
+                <span class="status">
+                    ● Available
+                </span>
+
+            </div>
+
+
+            <!-- JOB TITLE -->
+
+            <h2 class="job-title">
+                {{ job[1] }}
+            </h2>
+
+
+            <div class="job-info">
+
+
+                <!-- COMPANY -->
+
+                <div class="job-item">
+
+                    <div class="job-icon">
+                        🏢
+                    </div>
+
+                    <div>
+
+                        <small>
+                            OWNER / COMPANY
+                        </small>
+
+                        <strong>
+                            {{ job[5] }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LOCATION -->
+
+                <div class="job-item">
+
+                    <div class="job-icon">
+                        📍
+                    </div>
+
+                    <div>
+
+                        <small>
+                            WORK LOCATION
+                        </small>
+
+                        <strong>
+                            {{ job[2] }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- WAGE -->
+
+                <div class="job-item">
+
+                    <div class="job-icon">
+                        💰
+                    </div>
+
+                    <div>
+
+                        <small>
+                            DAILY WAGE
+                        </small>
+
+                        <strong class="salary">
+                            ₹{{ job[4] }} / Day
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OWNER MOBILE -->
+
+                <div class="job-item">
+
+                    <div class="job-icon">
+                        📱
+                    </div>
+
+                    <div>
+
+                        <small>
+                            OWNER MOBILE
+                        </small>
+
+                        <strong>
+                            {{ job[3] }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OWNER EMAIL -->
+
+                <div class="job-item">
+
+                    <div class="job-icon">
+                        ✉️
+                    </div>
+
+                    <div>
+
+                        <small>
+                            OWNER EMAIL
+                        </small>
+
+                        <strong>
+                            {{ job[7] }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="description-box">
+
+                <small>
+                    JOB DESCRIPTION
+                </small>
+
+                <p>
+                    {{ job[6] }}
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================
+             RIGHT SIDE : APPLICATION FORM
+        ================================== -->
+
+        <div class="form-panel">
+
+
+            <div class="form-heading">
+
+                <h2>
+                    Your <span>Application</span>
+                </h2>
+
+                <p>
+                    Enter your details to apply for this job.
+                </p>
+
+            </div>
+
+
+            <form
+                action="/worker_applaybtn"
+                method="POST"
+                autocomplete="off">
+
+
+                <!-- JOB ID -->
+
+                <input
+                    type="hidden"
+                    name="job_id"
+                    value="{{ job[0] }}">
+
+
+                <div class="form-grid">
+
+
+                    <!-- FULL NAME -->
+
+                    <div class="input-group">
+
+                        <label>
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            name="full_name"
+                            placeholder="Enter your name"
+                            required>
+
+                    </div>
+
+
+                    <!-- MOBILE -->
+
+                    <div class="input-group">
+
+                        <label>
+                            Mobile Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            name="mobile_number"
+                            placeholder="Enter mobile number"
+                            required>
+
+                    </div>
+
+
+                    <!-- WORK CATEGORY -->
+
+                    <div class="input-group">
+
+                        <label>
+                            Work Category
+                        </label>
+
+                        <input
+                            type="text"
+                            name="work_category"
+                            placeholder="Plumber, Electrician, Mason..."
+                            required>
+
+                    </div>
+
+
+                    <!-- EXPERIENCE -->
+
+                    <div class="input-group">
+
+                        <label>
+                            Experience (Years)
+                        </label>
+
+                        <input
+                            type="number"
+                            name="experience"
+                            placeholder="Enter experience"
+                            min="0"
+                            required>
+
+                    </div>
+
+
+                    <!-- EXPECTED WAGE -->
+
+                    <div class="input-group">
+
+                        <label>
+                            Expected Wage (₹/Day)
+                        </label>
+
+                        <input
+                            type="number"
+                            name="expected_wage"
+                            placeholder="Enter expected wage"
+                            min="0"
+                            required>
+
+                    </div>
+
+
+                    <!-- CURRENT LOCATION -->
+
+                    <div class="input-group">
+
+                        <label>
+                            Current Location
+                        </label>
+
+                        <input
+                            type="text"
+                            name="current_location"
+                            placeholder="Enter current location"
+                            required>
+
+                    </div>
+
+
+                    <!-- MESSAGE -->
+
+                    <div class="input-group full-width">
+
+                        <label>
+                            Message
+                        </label>
+
+                        <textarea
+                            name="message"
+                            placeholder="Write a short message about your skills and experience..."></textarea>
+
+                    </div>
+
+
+                    <!-- SUBMIT -->
+
+                    <div class="full-width">
+
+                        <button
+                            type="submit"
+                            class="apply-btn">
+
+                            Apply Now →
+
+                        </button>
+
+                    </div>
+
+
+                </div>
+
+            </form>
+
+
+            <div class="note">
+
+                🔒 Your information is secure and will only be shared with the property owner.
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+</body>
+</html>

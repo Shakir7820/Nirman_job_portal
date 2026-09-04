@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Applied Jobs</title>
+
+    <style>
+
+        
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #030b15;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        /* ================= HEADER ================= */
+
+        .header {
+            height: 105px;
+            background: #071525;
+            border-bottom: 1px solid #203449;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 40px;
+        }
+
+        .logo {
+            font-size: 42px;
+            font-weight: 800;
+            color: #ff6b00;
+        }
+
+        .subtitle {
+            color: #6da4d9;
+            font-size: 9px;
+            letter-spacing: 4px;
+            margin-top: 5px;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 330px;
+        }
+
+        .header-btn {
+            background: #071525;
+            color: white;
+            border: 1px solid #23405b;
+            border-radius: 9px;
+
+            padding: 12px 18px;
+
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .header-btn:hover {
+            border-color: #ff6b00;
+            color: #ff6b00;
+        }
+
+        /* ================= MAIN ================= */
+
+        .container {
+            width: 90%;
+            margin: 45px auto;
+        }
+
+        .page-title {
+            font-size: 34px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .page-title span {
+            color: #ff6b00;
+        }
+
+        .description {
+            color: #6da4d9;
+            font-size: 14px;
+        }
+
+        /* ================= SECTION ================= */
+
+        .section-header {
+            margin-top: 45px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .section-title span {
+            color: #ff6b00;
+        }
+
+        .count-badge {
+            background: #003d35;
+            border: 1px solid #008c73;
+
+            color: #00e6b8;
+
+            padding: 10px 20px;
+
+            border-radius: 30px;
+
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* ================= TABLE ================= */
+
+        .table-container {
+            margin-top: 18px;
+
+            width: 100%;
+
+            overflow-x: auto;
+
+            border: 1px solid #23405b;
+            border-top: 2px solid #ff6b00;
+
+            border-radius: 15px;
+
+            background: #071725;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1450px;
+
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #081a2b;
+        }
+
+        th {
+            padding: 17px 14px;
+
+            text-align: left;
+
+            color: #6da4d9;
+
+            font-size: 10px;
+
+            letter-spacing: 1.2px;
+
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 18px 14px;
+
+            border-top: 1px solid #203449;
+
+            color: #e7f1fb;
+
+            font-size: 12px;
+
+            white-space: nowrap;
+        }
+
+        tbody tr:hover {
+            background: #0b2033;
+        }
+
+        /* ================= ID ================= */
+
+        .id {
+            color: #71b3f5;
+            font-weight: 600;
+        }
+
+        /* ================= NAME ================= */
+
+        .name {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* ================= MOBILE ================= */
+
+        .mobile {
+            color: #71b3f5;
+        }
+
+        /* ================= CATEGORY ================= */
+
+        .category {
+            color: #ff9a45;
+            font-weight: 600;
+        }
+
+        /* ================= WAGE ================= */
+
+        .wage {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        /* ================= MESSAGE ================= */
+
+        .message {
+            max-width: 180px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* ================= STATUS ================= */
+
+        .status {
+            display: inline-block;
+
+            padding: 8px 16px;
+
+            border-radius: 20px;
+
+            font-size: 11px;
+
+            font-weight: bold;
+        }
+
+        .status {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.pending {
+    color: #ffb74d;
+    background: #3d2b0a;
+    border: 1px solid #8a6100;
+}
+
+.accepted {
+    color: #00e6a0;
+    background: #063c2e;
+    border: 1px solid #008c70;
+}
+
+.rejected {
+    color: #ff6666;
+    background: #3d1010;
+    border: 1px solid #9b3030;
+}
+
+        /* ================= ACTION ================= */
+
+        .view-btn {
+            background: transparent;
+
+            color: #62aef0;
+
+            border: 1px solid #285070;
+
+            padding: 8px 14px;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+        }
+
+        .view-btn:hover {
+            background: #0b2b45;
+            color: white;
+        }
+
+        /* ================= EMPTY ================= */
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+
+            color: #6d8ba5;
+        }
+
+        .delete-btn{
+
+    border:none;
+
+    color:#ff6464;
+
+    background:#32151a;
+
+    border:1px solid #743039;
+
+    padding:9px 14px;
+
+    border-radius:7px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    font-family:'Poppins',sans-serif;
+
+    font-size:10px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.delete-btn:hover{
+
+    background:#552027;
+
+    border-color:#ff6464;
+
+}
+
+.delete-btn{
+
+    color:#ff6464;
+
+    background:#32151a;
+
+    border:1px solid #743039;
+
+}
+
+.delete-btn:hover{
+
+    background:#552027;
+
+}
+
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <div class="header">
+
+        <div>
+            <div class="logo">
+                निर्माण पोर्टल
+            </div>
+
+            <div class="subtitle">
+                WORKER MANAGEMENT PORTAL
+            </div>
+        </div>
+
+
+        <div class="header-buttons">
+
+            <button class="header-btn"
+                    onclick="window.location.href='/'">
+                ← &nbsp; Home
+            </button>
+
+            <button class="header-btn"
+                    onclick="history.back()">
+                ← &nbsp; Dashboard
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <div class="container">
+
+        <div class="page-title">
+            Worker <span>Applied Jobs</span>
+        </div>
+
+        <div class="description">
+            Manage all job applications submitted by registered workers
+        </div>
+
+
+        <!-- ================= SECTION ================= -->
+
+        <div class="section-header">
+
+            <div class="section-title">
+                Applications <span>List</span>
+            </div>
+
+            <div class="count-badge">
+                ● {{ AppliedJobs|length }} Applications
+            </div>
+
+        </div>
+
+
+        <!-- ================= TABLE ================= -->
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>APPLY ID</th>
+
+                        <th>WORKER ID</th>
+
+                        <th>JOB ID</th>
+
+                        <th>FULL NAME</th>
+
+                        <th>MOBILE</th>
+
+                        <th>WORK CATEGORY</th>
+
+                        <th>EXPERIENCE</th>
+
+                        <th>EXPECTED WAGE</th>
+
+                        <th>LOCATION</th>
+
+                        <th>MESSAGE</th>
+
+                        <th>APPLIED AT</th>
+
+                        <th>STATUS</th>
+
+                        <th>ACTION</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for job in AppliedJobs %}
+
+                    <tr>
+
+                        <!-- APPLY ID -->
+
+                        <td class="id">
+                            #{{ job[0] }}
+                        </td>
+
+
+                        <!-- WORKER ID -->
+
+                        <td class="id">
+                            #{{ job[1] }}
+                        </td>
+
+
+                        <!-- JOB ID -->
+
+                        <td class="id">
+                            #{{ job[2] }}
+                        </td>
+
+
+                        <!-- FULL NAME -->
+
+                        <td class="name">
+                            {{ job[3] }}
+                        </td>
+
+
+                        <!-- MOBILE -->
+
+                        <td class="mobile">
+                            ☎ {{ job[4] }}
+                        </td>
+
+
+                        <!-- CATEGORY -->
+
+                        <td class="category">
+                            {{ job[5] }}
+                        </td>
+
+
+                        <!-- EXPERIENCE -->
+
+                        <td>
+                            {{ job[6] }}
+                        </td>
+
+
+                        <!-- EXPECTED WAGE -->
+
+                        <td class="wage">
+                            ₹{{ job[7] }}
+                        </td>
+
+
+                        <!-- LOCATION -->
+
+                        <td>
+                            📍 {{ job[8] }}
+                        </td>
+
+
+                        <!-- MESSAGE -->
+
+                        <td class="message"
+                            title="{{ job[9] or '' }}">
+
+                            {{ job[9] or 'No message' }}
+
+                        </td>
+
+
+                        <!-- APPLIED AT -->
+
+                        <td>
+                            {{ job[10] }}
+                        </td>
+
+
+                        <!-- STATUS -->
+
+                        <td>
+
+                            {% if job[11] == 'Pending' %}
+
+                                <span class="status pending">
+                                    ● Pending
+                                </span>
+
+                            {% elif job[11] == 'Accepted' %}
+
+                                <span class="status accepted">
+                                    ● Accepted
+                                </span>
+
+                            {% elif job[11] == 'Rejected' %}
+
+                                <span class="status rejected">
+                                    ● Rejected
+                                </span>
+
+                            {% else %}
+
+                                <span class="status">
+                                    ● {{ job[11] }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- ACTION -->
+
+                        <td>
+                            <form method="POST"
+                                action="{{ url_for(
+                                    'Admin_hiredelete.admin_hiredelete',
+                                    apply_id=job[0]
+                                ) }}">
+
+                                <button type="submit"
+                                        class="delete-btn"
+                                        title="Delete"
+                                        onclick="return confirm('Are you sure you want to delete this row?');">
+
+                                    <i class="fas fa-trash"></i>
+                                    Delete
+
+                                </button>
+
+                            </form>
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+
+                        <td colspan="13" class="empty">
+                            No job applications found.
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

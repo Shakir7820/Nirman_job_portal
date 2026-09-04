@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Worker Dashboard | Nirman Portal</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+:root{
+    --orange:#ff6b00;
+    --orange2:#ff8c32;
+    --dark:#07111f;
+    --dark2:#0b1728;
+    --card:#101d2e;
+    --border:#20334c;
+    --text:#ffffff;
+    --muted:#9ba8b8;
+    --green:#00c875;
+    --red:#ff4d5a;
+}
+
+body{
+    background:#050b14;
+    color:white;
+    min-height:100vh;
+}
+
+.req-avatar {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #ff7a00;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    font-weight: 700;
+}
+
+.owner-request-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:250px;
+    height:100vh;
+    background:#07111f;
+    border-right:1px solid var(--border);
+    padding:25px 18px;
+    z-index:100;
+}
+
+.logo{
+    color:var(--orange);
+    font-size:28px;
+    font-weight:800;
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.logo span{
+    display:block;
+    color:white;
+    font-size:12px;
+    font-weight:400;
+    letter-spacing:2px;
+    margin-top:3px;
+}
+
+.menu{
+    list-style:none;
+}
+
+.menu li{
+    margin-bottom:10px;
+}
+
+.menu a{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:14px 16px;
+    color:#dce4ee;
+    text-decoration:none;
+    border-radius:12px;
+    transition:.3s;
+}
+
+.menu a:hover,
+.menu a.active{
+    background:var(--orange);
+    color:white;
+}
+
+.menu-icon{
+    width:25px;
+    text-align:center;
+}
+
+/* ================= MAIN ================= */
+
+.main{
+    margin-left:250px;
+    min-height:100vh;
+}
+
+/* ================= TOPBAR ================= */
+
+.topbar{
+    height:75px;
+    background:#081421;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 35px;
+}
+
+.top-title{
+    font-size:20px;
+    font-weight:600;
+}
+
+.status{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:#0d241c;
+    border:1px solid #164c39;
+    color:#00df89;
+    padding:8px 15px;
+    border-radius:30px;
+    font-size:13px;
+}
+
+.status-dot{
+    width:8px;
+    height:8px;
+    background:#00df89;
+    border-radius:50%;
+}
+
+/* ================= CONTENT ================= */
+
+.content{
+    padding:35px;
+}
+
+.welcome{
+    margin-bottom:25px;
+}
+
+.welcome h1{
+    font-size:28px;
+}
+
+.welcome h1 span{
+    color:var(--orange);
+}
+
+.welcome p{
+    color:var(--muted);
+    margin-top:5px;
+}
+
+/* ================= PROFILE ================= */
+
+.profile-card{
+    background:linear-gradient(135deg,#101d2e,#0b1727);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:25px;
+    display:flex;
+    align-items:center;
+    gap:25px;
+    position:relative;
+    overflow:hidden;
+}
+
+.profile-card::before{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    background:var(--orange);
+    opacity:.08;
+    border-radius:50%;
+    right:-50px;
+    top:-80px;
+}
+
+.avatar{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    overflow:hidden;
+    border:3px solid var(--orange);
+    position:relative;
+    flex-shrink:0;
+}
+
+.avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.avatar-edit{
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    background:rgba(0,0,0,.75);
+    text-align:center;
+    font-size:11px;
+    padding:4px;
+    cursor:pointer;
+}
+
+#photoInput{
+    display:none;
+}
+
+.p-name{
+    font-size:25px;
+    font-weight:700;
+}
+
+.p-skill-row{
+    display:flex;
+    gap:8px;
+    margin:8px 0;
+}
+
+.skill-tag{
+    background:#182a40;
+    color:#ff9a54;
+    border:1px solid #29415e;
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+.p-meta{
+    color:var(--muted);
+    font-size:13px;
+}
+
+.wage-box{
+    margin-left:auto;
+    background:#0a1524;
+    border:1px solid var(--border);
+    padding:18px 25px;
+    border-radius:15px;
+    min-width:180px;
+}
+
+.wage-label{
+    color:var(--muted);
+    font-size:12px;
+}
+
+.wage-num{
+    color:var(--orange);
+    font-size:25px;
+    font-weight:700;
+}
+
+.wage-num span{
+    color:#aaa;
+    font-size:12px;
+}
+
+/* ================= STATS ================= */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-top:20px;
+}
+
+.stat{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:20px;
+}
+
+.stat-label{
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:7px;
+}
+
+.stat-val{
+    font-size:15px;
+    font-weight:600;
+}
+
+.mail{
+    word-break:break-all;
+}
+
+.verified{
+    color:#00df89;
+}
+
+.edit-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--orange);
+    color:white;
+    text-decoration:none;
+    border-radius:12px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.edit-btn:hover{
+    background:#e85f00;
+}
+
+/* ================= SECTION ================= */
+
+.section{
+    margin-top:35px;
+}
+
+.section-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:18px;
+}
+
+.section-title{
+    font-size:21px;
+    font-weight:700;
+}
+
+.section-title span{
+    color:var(--orange);
+}
+
+.section-sub{
+    color:var(--muted);
+    font-size:13px;
+    margin-top:3px;
+}
+
+.pending{
+    background:#281d0c;
+    border:1px solid #5c3c12;
+    color:#ffb24c;
+    padding:8px 15px;
+    border-radius:20px;
+    font-size:13px;
+}
+
+/* ================= REQUESTS ================= */
+
+.requests{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.req-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:20px;
+    display:grid;
+    grid-template-columns:55px 1fr auto;
+    gap:18px;
+    align-items:center;
+    transition:.3s;
+}
+
+.req-card:hover{
+    border-color:#334c6a;
+    transform:translateY(-2px);
+}
+
+.req-avatar{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--orange),#ff9b55);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+}
+
+.req-name{
+    font-size:16px;
+    font-weight:700;
+}
+
+.req-work{
+    color:#c4cfdb;
+    font-size:13px;
+    margin:4px 0;
+}
+
+.req-meta{
+    color:var(--muted);
+    font-size:12px;
+}
+
+.req-actions{
+    display:flex;
+    gap:8px;
+}
+
+.btn-accept,
+.btn-reject{
+    border:none;
+    padding:10px 18px;
+    border-radius:9px;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn-accept{
+    background:var(--green);
+}
+
+.btn-accept:hover{
+    background:#00a965;
+}
+
+.btn-reject{
+    background:var(--red);
+}
+
+.btn-reject:hover{
+    background:#dc3545;
+}
+/* Delete button */
+
+.delete-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    min-height:36px;
+    padding:0 13px;
+    border:1px solid #69262d;
+    border-radius:8px;
+    background:var(--red-bg);
+    color:#ff858c;
+    text-decoration:none;
+    font-size:10px;
+    font-weight:700;
+    transition:.23s ease;
+}
+
+.delete-btn:hover{
+    color:#fff;
+    background:#b4232d;
+    border-color:#b4232d;
+    transform:translateY(-2px);
+    box-shadow:0 8px 18px rgba(180,35,45,.18);
+}
+
+.delete-btn:active{
+    transform:scale(.97);
+}
+/*accepted button green color*/
+
+.delete-btn1 {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    min-height: 36px;
+
+    padding: 0 13px;
+
+    border: 1px solid #166534;
+
+    border-radius: 8px;
+
+    background: #14532d;
+
+    color: #86efac;
+
+    text-decoration: none;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    transition: .23s ease;
+}
+
+
+.delete-btn1:hover {
+
+    color: #fff;
+
+    background: #16a34a;
+
+    border-color: #16a34a;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 18px rgba(22, 163, 74, .18);
+}
+
+
+.delete-btn1:active {
+
+    transform: scale(.97);
+
+}
+
+/*rejected button*/
+
+.delete-btn2 {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    min-height: 36px;
+
+    padding: 0 13px;
+
+    border: 1px solid #69262d;
+
+    border-radius: 8px;
+
+    background: #69262d;
+
+    color: #ff858c;
+
+    text-decoration: none;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    transition: .23s ease;
+}
+
+
+.delete-btn2:hover {
+
+    color: #fff;
+
+    background: #b4232d;
+
+    border-color: #b4232d;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 18px rgba(180,35,45,.18);
+
+}
+
+
+.delete-btn2:active {
+
+    transform: scale(.97);
+
+}
+
+/* Result */
+
+.req-result{
+    display:none;
+    padding:9px 15px;
+    border-radius:8px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.req-result.accepted{
+    background:#063d2a;
+    color:#00e894;
+}
+
+.req-result.rejected{
+    background:#42171b;
+    color:#ff6973;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    text-align:center;
+    color:#667487;
+    font-size:12px;
+    padding:35px 0 20px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1000px){
+
+    .sidebar{
+        width:75px;
+        padding:20px 10px;
+    }
+
+    .logo{
+        font-size:20px;
+    }
+
+    .logo span,
+    .menu-text{
+        display:none;
+    }
+
+    .menu a{
+        justify-content:center;
+    }
+
+    .main{
+        margin-left:75px;
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:700px){
+
+    .topbar{
+        padding:0 15px;
+    }
+
+    .content{
+        padding:20px 15px;
+    }
+
+    .profile-card{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .p-skill-row{
+        justify-content:center;
+    }
+
+    .wage-box{
+        margin:auto;
+        width:100%;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .req-card{
+        grid-template-columns:50px 1fr;
+    }
+
+    .req-actions{
+        grid-column:1/-1;
+        width:100%;
+    }
+
+    .btn-accept,
+    .btn-reject{
+        flex:1;
+    }
+
+    .top-title{
+        font-size:16px;
+    }
+
+}
+
+.hiring-action-btn:disabled {
+    opacity: 0.35;
+    filter: blur(1px);
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        निर्माण पोर्टल
+
+        <span>
+            WORKER PANEL
+        </span>
+
+    </div>
+
+
+    <ul class="menu">
+
+        <li>
+
+            <a href="/" class="active">
+
+                <span class="menu-icon">🏠</span>
+
+                <span class="menu-text">
+                    Home
+                </span>
+
+            </a>
+
+        </li>
+
+
+        <li>
+
+            <a href="/worker_loginNow">
+
+                <span class="menu-icon">💼</span>
+
+                <span class="menu-text">
+                    Available Jobs
+                </span>
+
+            </a>
+
+        </li>
+
+
+        <li>
+
+            <a href="/worker_profilebtnopen">
+
+                <span class="menu-icon">👤</span>
+
+                <span class="menu-text">
+                    My Profile
+                </span>
+
+            </a>
+
+        </li>
+
+
+        <li>
+
+            <a href="/worker_edit_profile">
+
+                <span class="menu-icon">✏️</span>
+
+                <span class="menu-text">
+                    Edit Profile
+                </span>
+
+            </a>
+
+        </li>
+
+
+        <li>
+
+            <a href="/worker_applied_jobs">
+
+                <span class="menu-icon">📋</span>
+
+                <span class="menu-text">
+                    Applied Jobs
+                </span>
+
+            </a>
+
+        </li>
+
+    </ul>
+
+</div>
+
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+
+    <!-- ================= TOP BAR ================= -->
+
+    <div class="topbar">
+
+        <div class="top-title">
+            Worker Dashboard
+        </div>
+
+
+        <div class="status">
+
+            <span class="status-dot"></span>
+
+            Active — काम के लिए उपलब्ध
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= CONTENT ================= -->
+
+    <div class="content">
+
+
+        <!-- ================= WELCOME ================= -->
+
+        <div class="welcome">
+
+            <h1>
+
+                Welcome Back,
+
+                <span>
+                    {{ worker[2] }}
+                </span>
+
+            </h1>
+
+
+            <p>
+                अपना प्रोफाइल और work requests यहां manage करें।
+            </p>
+
+        </div>
+
+
+
+        <!-- ================= PROFILE ================= -->
+
+        <div class="profile-card">
+
+
+            <div
+                class="avatar"
+                onclick="document.getElementById('photoInput').click();"
+            >
+
+                <img
+                    id="profileImg"
+                    src="/{{ worker[1] }}"
+                    alt="Worker Photo"
+                >
+
+
+                <div class="avatar-edit">
+                    बदलें
+                </div>
+
+
+                <input
+                    type="file"
+                    id="photoInput"
+                    accept="image/*"
+                    onchange="previewPhoto(event)"
+                >
+
+            </div>
+
+
+
+            <div>
+
+                <div class="p-name">
+                    {{ worker[2] }}
+                </div>
+
+
+                <div class="p-skill-row">
+
+                    <span class="skill-tag">
+                        {{ worker[10] }}
+                    </span>
+
+
+                    <span class="skill-tag">
+                        1 Year अनुभव
+                    </span>
+
+                </div>
+
+
+                <div class="p-meta">
+
+                    📍
+                    {{ worker[9] }},
+                    {{ worker[8] }},
+                    {{ worker[7] }}
+
+                    &nbsp; · &nbsp;
+
+                    📞
+                    {{ worker[3] }}
+
+                    &nbsp; · &nbsp;
+
+                    Worker ID #202600{{ worker[0] }}
+
+                </div>
+
+            </div>
+
+
+
+            <div class="wage-box">
+
+                <div class="wage-label">
+                    Expected Wage
+                </div>
+
+
+                <div class="wage-num">
+
+                    ₹{{ worker[12] }}
+
+                    <span>
+                        / day
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= STATS ================= -->
+
+        <div class="stats">
+
+
+            <div class="stat">
+
+                <div class="stat-label">
+                    Gender / Age
+                </div>
+
+
+                <div class="stat-val">
+
+                    {{ worker[5] }},
+                    {{ worker[6] }}
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat">
+
+                <div class="stat-label">
+                    Aadhar Card
+                </div>
+
+
+                <div class="stat-val verified">
+
+                    {% if worker[13] %}
+
+                        ✓ Verified
+
+                    {% else %}
+
+                        ✗ Not Uploaded
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat">
+
+                <div class="stat-label">
+                    Registered On
+                </div>
+
+
+                <div class="stat-val">
+
+                    {{ worker[14] }}
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat">
+
+                <div class="stat-label">
+                    Email
+                </div>
+
+
+                <div class="stat-val mail">
+
+                    {{ worker[4] }}
+
+                </div>
+
+            </div>
+
+
+
+            <a
+                href="/worker_edit_profile"
+                class="edit-btn"
+            >
+
+                ✏️ &nbsp; Edit Profile
+
+            </a>
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- ================= REQUEST SECTION =============== -->
+        <!-- ================================================= -->
+
+        <div class="section">
+
+
+            <!-- ================= SECTION HEADER ================= -->
+
+            <div class="section-header">
+
+
+                <div>
+
+                    <div class="section-title">
+
+                        Customer
+
+                        <span>
+                            Requests
+                        </span>
+
+                    </div>
+
+
+                    <div class="section-sub">
+
+                        ग्राहकों की तरफ से आई work requests
+
+                    </div>
+
+                </div>
+
+
+
+                <div
+                    class="pending"
+                    id="pendingCount"
+                >
+
+                    Pending (0)
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ================= REQUESTS ================= -->
+
+            <div
+                class="requests"
+                id="requestsList"
+            >
+
+
+                {% if hired_owners %}
+
+
+                    {% for owner in hired_owners %}
+
+
+                        <!-- ================= OWNER REQUEST CARD ================= -->
+
+                        <div
+                            class="req-card"
+                            data-status="{{ owner[10]|default('pending', true)|lower|trim }}"
+                        >
+
+
+                            <!-- ================= OWNER PHOTO ================= -->
+
+                            <div class="req-avatar">
+
+
+                                {% if owner[3] %}
+
+
+                                    <img
+                                        src="{{ url_for(
+                                            'static',
+                                            filename=owner[3]
+                                                .replace('\\','/')
+                                                .replace('static/','')
+                                        ) }}"
+                                        alt="Owner Photo"
+                                        class="owner-request-photo"
+                                    >
+
+
+                                {% else %}
+
+
+                                    <span>
+
+                                        {{ owner[4][0:2]|upper }}
+
+                                    </span>
+
+
+                                {% endif %}
+
+
+                            </div>
+
+
+
+                            <!-- ================= OWNER INFORMATION ================= -->
+
+                            <div class="req-information">
+
+
+                                <!-- OWNER NAME -->
+
+                                <div class="req-name">
+
+                                    {{ owner[4] }}
+
+                                </div>
+
+
+                                <!-- WORK -->
+
+                                <div class="req-work">
+
+                                    Owner has hired you
+
+                                </div>
+
+
+                                <!-- OWNER DETAILS -->
+
+                                <div class="req-meta">
+
+                                    📍
+
+                                    {{ owner[6] }},
+                                    {{ owner[7] }},
+                                    {{ owner[8] }}
+
+                                    &nbsp;·&nbsp;
+
+                                    📞
+
+                                    {{ owner[5] }}
+
+                                    &nbsp;·&nbsp;
+
+                                    🕒
+
+
+                                    {% if owner[9] %}
+
+                                        {{ owner[9].strftime(
+                                            '%d-%m-%Y %I:%M %p'
+                                        ) }}
+
+                                    {% else %}
+
+                                        N/A
+
+                                    {% endif %}
+
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- ================= REQUEST STATUS / ACTION ================= -->
+
+                            {% set current_status =
+                                owner[10]|default('pending', true)|lower|trim
+                            %}
+
+
+                            <div class="live">
+
+
+                                {% if
+                                    current_status == 'pending'
+                                    or current_status == 'hired'
+                                %}
+
+
+                                    <!-- ================= ACCEPT ================= -->
+
+                                    <form
+                                        method="POST"
+                                        action="{{ url_for(
+                                            'accept_hiring',
+                                            hire_id=owner[0]
+                                        ) }}"
+                                        style="display:inline;"
+                                        onsubmit="return disableHiringButtons(this);"
+                                    >
+
+                                        <button
+                                            type="submit"
+                                            class="btn-accept hiring-action-btn"
+                                            onclick="return confirm(
+                                                'Accept this hiring request?'
+                                            );"
+                                        >
+
+                                            <i class="fa-solid fa-check"></i>
+
+                                            Accept
+
+                                        </button>
+
+                                    </form>
+
+
+
+                                    <!-- ================= REJECT ================= -->
+
+                                    <form
+                                        method="POST"
+                                        action="{{ url_for(
+                                            'reject_hiring',
+                                            hire_id=owner[0]
+                                        ) }}"
+                                        style="display:inline;"
+                                        onsubmit="return disableHiringButtons(this);"
+                                    >
+
+                                        <button
+                                            type="submit"
+                                            class="btn-reject hiring-action-btn"
+                                            onclick="return confirm(
+                                                'Reject this hiring request?'
+                                            );"
+                                        >
+
+                                            <i class="fa-solid fa-xmark"></i>
+
+                                            Reject
+
+                                        </button>
+
+                                    </form>
+
+
+                                {% elif current_status == 'accepted' %}
+
+
+                                    <!-- ================= ACCEPTED ================= -->
+
+                                    <div class="delete-btn1 accepted">
+
+                                        <i class="fa-solid fa-circle-check"></i>
+
+                                        Accepted
+
+                                    </div>
+
+
+                                {% elif current_status == 'rejected' %}
+
+
+                                    <!-- ================= REJECTED ================= -->
+
+                                    <div class="delete-btn2 rejected">
+
+                                        <i class="fa-solid fa-circle-xmark"></i>
+
+                                        Rejected
+
+                                    </div>
+
+
+                                {% else %}
+
+
+                                    <!-- ================= OTHER STATUS ================= -->
+
+                                    <div class="req-result">
+
+                                        {{ current_status|capitalize }}
+
+                                    </div>
+
+
+                                {% endif %}
+
+
+
+                                <!-- ================================================= -->
+                                <!-- ================= DELETE ========================= -->
+                                <!-- ================================================= -->
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for(
+                                        'delete_hiring',
+                                        hire_id=owner[0]
+                                    ) }}"
+                                    style="display:inline;"
+                                    onsubmit="return confirm(
+                                        'Are you sure you want to permanently delete this request?'
+                                    );"
+                                >
+
+                                    <button
+                                        type="submit"
+                                        class="delete-btn"
+                                    >
+
+                                        <i class="fa-solid fa-trash"></i>
+
+                                        Delete
+
+                                    </button>
+
+                                </form>
+
+
+                            </div>
+
+
+                        </div>
+                        <!-- ================= END OWNER REQUEST CARD ================= -->
+
+
+                    {% endfor %}
+
+
+                {% else %}
+
+
+                    <!-- ================= NO OWNER ================= -->
+
+                    <div class="req-card">
+
+
+                        <div class="req-avatar">
+
+                            —
+
+                        </div>
+
+
+
+                        <div class="req-information">
+
+
+                            <div class="req-name">
+
+                                No Hired Owner
+
+                            </div>
+
+
+                            <div class="req-work">
+
+                                No owner has hired you yet.
+
+                            </div>
+
+
+                            <div class="req-meta">
+
+                                Your hiring requests will appear here.
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                {% endif %}
+
+
+            </div>
+            <!-- ================= END REQUESTS ================= -->
+
+
+        </div>
+        <!-- ================= END REQUEST SECTION ================= -->
+
+
+    </div>
+    <!-- ================= END CONTENT ================= -->
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        निर्माण पोर्टल — Worker Dashboard
+
+    </footer>
+
+
+</div>
+<!-- ================= END MAIN ================= -->
+
+
+</body>
+<script>
+
+/* ================= DISABLE ACCEPT / REJECT BUTTONS ================= */
+
+function disableHiringButtons(form) {
+
+    const liveBox = form.closest('.live');
+
+    if (liveBox) {
+
+        const buttons = liveBox.querySelectorAll(
+            '.hiring-action-btn'
+        );
+
+        buttons.forEach(function(button) {
+
+            button.disabled = true;
+
+            button.style.opacity = "0.35";
+
+            button.style.filter = "blur(1px)";
+
+            button.style.cursor = "not-allowed";
+
+        });
+
+    }
+
+    return true;
+}
+
+
+/* ================= PHOTO PREVIEW ================= */
+
+function previewPhoto(event) {
+
+    const file = event.target.files[0];
+
+    if (!file) {
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+
+        const img =
+            document.getElementById('profileImg');
+
+        if (img) {
+
+            img.src = e.target.result;
+
+            img.style.display = 'block';
+
+        }
+
+    };
+
+    reader.readAsDataURL(file);
+
+}
+
+
+/* ================= PENDING COUNT ================= */
+
+function updatePendingCount() {
+
+    const cards =
+        document.querySelectorAll('.req-card');
+
+    let remaining = 0;
+
+    cards.forEach(function(card) {
+
+        const status =
+            (card.getAttribute('data-status') || '')
+                .toLowerCase()
+                .trim();
+
+        /*
+         * pending aur hired dono ko
+         * action-pending maana ja raha hai
+         */
+
+        if (
+            status === 'pending' ||
+            status === 'hired'
+        ) {
+
+            remaining++;
+
+        }
+
+    });
+
+
+    const pendingCount =
+        document.getElementById('pendingCount');
+
+
+    if (pendingCount) {
+
+        pendingCount.textContent =
+            'Pending (' + remaining + ')';
+
+    }
+
+}
+
+
+/* ================= PAGE LOAD ================= */
+
+document.addEventListener(
+    'DOMContentLoaded',
+    function() {
+
+        updatePendingCount();
+
+    }
+);
+
+</script>
+</html>

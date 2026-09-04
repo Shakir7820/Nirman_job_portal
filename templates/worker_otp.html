@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nirman Portal | Worker Password Verification</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* =========================
+   BODY
+========================= */
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#07111f;
+    position:relative;
+}
+
+/* =========================
+   BACKGROUND SLIDER
+========================= */
+
+.slider{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:-3;
+    overflow:hidden;
+}
+
+.slider img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+
+    opacity:0;
+
+    animation:
+        backgroundSlide 20s infinite,
+        backgroundZoom 20s infinite;
+
+    transform:scale(1);
+}
+
+.slider img:nth-child(1){
+    animation-delay:0s;
+}
+
+.slider img:nth-child(2){
+    animation-delay:5s;
+}
+
+.slider img:nth-child(3){
+    animation-delay:10s;
+}
+
+.slider img:nth-child(4){
+    animation-delay:15s;
+}
+
+/* Image Fade + Hover/Zoom Effect */
+
+@keyframes backgroundSlide{
+
+    0%{
+        opacity:0;
+    }
+
+    5%{
+        opacity:1;
+    }
+
+    25%{
+        opacity:1;
+    }
+
+    30%{
+        opacity:0;
+    }
+
+    100%{
+        opacity:0;
+    }
+}
+
+@keyframes backgroundZoom{
+
+    0%{
+        transform:scale(1);
+    }
+
+    25%{
+        transform:scale(1.10);
+    }
+
+    30%{
+        transform:scale(1.12);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+}
+
+/* =========================
+   DARK OVERLAY
+========================= */
+
+.overlay{
+    position:fixed;
+    inset:0;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(3,10,20,.88),
+            rgba(5,15,28,.68),
+            rgba(0,0,0,.82)
+        );
+
+    z-index:-2;
+}
+
+/* =========================
+   TOP BRAND
+========================= */
+
+.brand{
+    position:fixed;
+    top:28px;
+    left:35px;
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    color:white;
+    z-index:5;
+}
+
+.brand-icon{
+    width:46px;
+    height:46px;
+
+    border-radius:13px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:linear-gradient(
+        135deg,
+        #ff9800,
+        #ff5722
+    );
+
+    box-shadow:
+        0 8px 25px rgba(255,107,0,.35);
+
+    font-size:24px;
+}
+
+.brand-text{
+    line-height:1.1;
+}
+
+.brand-text strong{
+    display:block;
+    font-size:20px;
+    font-weight:700;
+}
+
+.brand-text span{
+    display:block;
+    font-size:10px;
+    color:#b8c1cc;
+    letter-spacing:1.5px;
+}
+
+/* =========================
+   MAIN CARD
+========================= */
+
+.container{
+
+    width:440px;
+    max-width:92%;
+
+    padding:42px 40px;
+
+    border-radius:28px;
+
+    background:
+        rgba(7,17,31,.76);
+
+    backdrop-filter:blur(22px);
+    -webkit-backdrop-filter:blur(22px);
+
+    border:1px solid rgba(255,255,255,.14);
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.55),
+        inset 0 1px 0 rgba(255,255,255,.08);
+
+    color:white;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+/* Orange Glow */
+
+.container::before{
+    content:"";
+
+    position:absolute;
+
+    width:180px;
+    height:180px;
+
+    background:#ff6b00;
+
+    filter:blur(100px);
+
+    opacity:.14;
+
+    top:-90px;
+    right:-80px;
+}
+
+/* Bottom Glow */
+
+.container::after{
+    content:"";
+
+    position:absolute;
+
+    width:160px;
+    height:160px;
+
+    background:#ff9800;
+
+    filter:blur(110px);
+
+    opacity:.10;
+
+    bottom:-100px;
+    left:-70px;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.logo-box{
+    width:70px;
+    height:70px;
+
+    margin:0 auto 18px;
+
+    border-radius:20px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff9800,
+            #ff5722
+        );
+
+    box-shadow:
+        0 12px 30px rgba(255,107,0,.30);
+
+    font-size:35px;
+
+    position:relative;
+    z-index:2;
+}
+
+/* =========================
+   HEADING
+========================= */
+
+h2{
+    text-align:center;
+
+    font-size:28px;
+    font-weight:700;
+
+    margin-bottom:8px;
+
+    position:relative;
+    z-index:2;
+}
+
+.highlight{
+    color:#ff9800;
+}
+
+.subtitle{
+
+    text-align:center;
+
+    color:#aeb8c5;
+
+    font-size:13px;
+
+    line-height:1.7;
+
+    margin-bottom:30px;
+
+    position:relative;
+    z-index:2;
+}
+
+/* =========================
+   VERIFICATION BOX
+========================= */
+
+.verify-badge{
+
+    width:max-content;
+
+    margin:0 auto 22px;
+
+    padding:7px 14px;
+
+    border-radius:30px;
+
+    background:rgba(255,152,0,.10);
+
+    border:1px solid rgba(255,152,0,.25);
+
+    color:#ffb347;
+
+    font-size:11px;
+
+    font-weight:600;
+
+    letter-spacing:.5px;
+
+    position:relative;
+    z-index:2;
+}
+
+/* =========================
+   INPUT
+========================= */
+
+.input-group{
+    margin-bottom:20px;
+
+    position:relative;
+    z-index:2;
+}
+
+.input-label{
+    display:block;
+
+    margin-bottom:8px;
+
+    font-size:12px;
+
+    color:#d5dbe3;
+
+    font-weight:500;
+}
+
+.input-wrapper{
+    position:relative;
+}
+
+.input-icon{
+    position:absolute;
+
+    left:15px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:#ff9800;
+
+    font-size:16px;
+
+    z-index:2;
+}
+
+.input-group input{
+
+    width:100%;
+
+    padding:15px 15px 15px 45px;
+
+    border-radius:13px;
+
+    border:1px solid rgba(255,255,255,.12);
+
+    outline:none;
+
+    background:
+        rgba(255,255,255,.07);
+
+    color:white;
+
+    font-size:14px;
+
+    transition:.3s;
+}
+
+.input-group input::placeholder{
+    color:#7f8a98;
+}
+
+.input-group input:focus{
+
+    border-color:#ff9800;
+
+    background:
+        rgba(255,152,0,.07);
+
+    box-shadow:
+        0 0 0 3px rgba(255,152,0,.08);
+}
+
+/* =========================
+   LOGIN BUTTON
+========================= */
+
+.login-btn{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:13px;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-size:15px;
+
+    font-weight:700;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff9800,
+            #ff5722
+        );
+
+    box-shadow:
+        0 10px 25px rgba(255,107,0,.25);
+
+    transition:.3s;
+
+    position:relative;
+    z-index:2;
+}
+
+.login-btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 14px 32px rgba(255,107,0,.40);
+}
+
+.login-btn:active{
+    transform:scale(.98);
+}
+
+/* =========================
+   SECURITY TEXT
+========================= */
+
+.security{
+
+    text-align:center;
+
+    margin-top:22px;
+
+    color:#7f8a98;
+
+    font-size:11px;
+
+    position:relative;
+    z-index:2;
+}
+
+.security span{
+    color:#4caf50;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer{
+
+    position:fixed;
+
+    bottom:20px;
+
+    width:100%;
+
+    text-align:center;
+
+    color:#8c96a3;
+
+    font-size:10px;
+
+    letter-spacing:.3px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:600px){
+
+    .brand{
+        top:18px;
+        left:20px;
+    }
+
+    .brand-icon{
+        width:40px;
+        height:40px;
+        font-size:20px;
+    }
+
+    .brand-text strong{
+        font-size:17px;
+    }
+
+    .container{
+        padding:35px 25px;
+        margin-top:25px;
+    }
+
+    h2{
+        font-size:24px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     BACKGROUND IMAGES
+========================= -->
+
+<div class="slider">
+
+    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd" alt="Construction">
+
+    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5" alt="Construction Worker">
+
+    <img src="https://images.unsplash.com/photo-1581092919535-7146ff1a5901" alt="Construction Site">
+
+    <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a" alt="Work">
+
+</div>
+
+<div class="overlay"></div>
+
+
+<!-- =========================
+     NIRMAN PORTAL BRAND
+========================= -->
+
+<div class="brand">
+
+    <div class="brand-icon">
+        🏗️
+    </div>
+
+    <div class="brand-text">
+        <strong>Nirman Portal</strong>
+        <span>CONSTRUCTION WORKFORCE</span>
+    </div>
+
+</div>
+
+
+<!-- =========================
+     PASSWORD VERIFICATION
+========================= -->
+
+<div class="container">
+
+    <div class="logo-box">
+        🔐
+    </div>
+
+    <h2>
+        Worker <span class="highlight">Password</span>
+    </h2>
+
+    <p class="subtitle">
+        Enter your password to securely access<br>
+        your Nirman Portal account.
+    </p>
+
+    <div class="verify-badge">
+        🔒 SECURE PASSWORD VERIFICATION
+    </div>
+
+
+    <!-- FUNCTIONALITY SAME -->
+    <form action='/worker_otp' method="POST">
+
+        <div class="input-group">
+
+            <label class="input-label">
+                Enter Your Password
+            </label>
+
+            <div class="input-wrapper">
+
+                <span class="input-icon">🔑</span>
+
+                <!-- SAME NAME -->
+                <input
+                    type="text"
+                    name="Enter_otp"
+                    placeholder="Enter Your Password"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- SAME FUNCTIONAL BUTTON -->
+        <button type="submit" class="login-btn">
+            Login Now &nbsp; →
+        </button>
+
+    </form>
+
+
+    <div class="security">
+        🛡️ Your verification is <span>secure & protected</span>
+    </div>
+
+</div>
+
+
+<div class="footer">
+    © 2026 Nirman Portal • Smart Construction Workforce Platform
+</div>
+
+</body>
+</html>

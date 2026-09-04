@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nirman Portal | Hired Workers</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root{
+    --bg:#050b14;
+    --header:#07111f;
+    --card:#0c1929;
+    --card-hover:#102238;
+    --border:#203951;
+    --border-soft:#192f46;
+    --orange:#ff7100;
+    --orange-light:#ff8a1f;
+    --text:#edf4fb;
+    --muted:#7895b3;
+    --green:#00d987;
+    --green-bg:#06291f;
+    --red:#ff5963;
+    --red-bg:#291419;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+body{
+    min-height:100vh;
+    color:var(--text);
+    background:
+        radial-gradient(circle at 50% -15%,rgba(255,113,0,.065),transparent 34%),
+        var(--bg);
+}
+
+/* ================= HEADER ================= */
+
+.top-header{
+    height:104px;
+    padding:0 clamp(22px,4vw,52px);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:rgba(7,17,31,.96);
+    border-bottom:1px solid var(--border);
+}
+
+.brand{
+    display:flex;
+    flex-direction:column;
+}
+
+.logo{
+    color:var(--orange);
+    font-size:31px;
+    line-height:1;
+    font-weight:800;
+    letter-spacing:-1px;
+}
+
+.logo-sub{
+    margin-top:8px;
+    color:#7895b3;
+    font-size:9px;
+    font-weight:500;
+    letter-spacing:2.8px;
+}
+
+.back-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    height:45px;
+    padding:0 18px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:#0b1b2d;
+    color:#fff;
+    text-decoration:none;
+    font-size:12px;
+    font-weight:700;
+    transition:.25s ease;
+}
+
+.back-btn:hover{
+    color:#fff;
+    background:linear-gradient(135deg,var(--orange),var(--orange-light));
+    border-color:var(--orange);
+    transform:translateY(-2px);
+}
+
+/* ================= MAIN ================= */
+
+.container{
+    width:min(1250px,calc(100% - 40px));
+    margin:auto;
+    padding:43px 0 60px;
+}
+
+.heading{
+    margin-bottom:27px;
+}
+
+.heading h1{
+    color:#fff;
+    font-size:34px;
+    line-height:1.2;
+    font-weight:800;
+    letter-spacing:-1px;
+}
+
+.heading h1 span{
+    color:var(--orange);
+}
+
+.heading p{
+    margin-top:8px;
+    color:#718eac;
+    font-size:12px;
+}
+
+/* ================= SUMMARY ================= */
+
+.summary{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    margin-bottom:18px;
+}
+
+.summary-title{
+    color:#fff;
+    font-size:18px;
+    font-weight:800;
+}
+
+.summary-title span{
+    color:var(--orange);
+}
+
+.hired-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:8px 13px;
+    border:1px solid #194f3c;
+    border-radius:999px;
+    background:var(--green-bg);
+    color:var(--green);
+    font-size:10px;
+    font-weight:700;
+}
+
+.hired-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 8px rgba(0,217,135,.7);
+}
+
+/* ================= TABLE ================= */
+
+.table-box{
+    overflow:hidden;
+    border:1px solid var(--border);
+    border-radius:16px;
+    background:linear-gradient(145deg,#0d1b2c,#091624);
+    box-shadow:0 16px 38px rgba(0,0,0,.20);
+}
+
+.table-box::before{
+    content:"";
+    display:block;
+    height:3px;
+    background:var(--orange);
+}
+
+.table-scroll{
+    width:100%;
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    min-width:900px;
+    border-collapse:collapse;
+}
+
+thead{
+    background:#0a1828;
+}
+
+th{
+    padding:16px 15px;
+    color:#6f8eac;
+    font-size:9px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.7px;
+    text-align:center;
+    white-space:nowrap;
+}
+
+td{
+    padding:15px;
+    color:#d8e5f0;
+    font-size:11px;
+    text-align:center;
+    border-top:1px solid var(--border-soft);
+    white-space:nowrap;
+}
+
+tbody tr{
+    transition:.23s ease;
+}
+
+tbody tr:hover{
+    background:#102238;
+}
+
+/* ================= WORKER PHOTO ================= */
+
+.worker-photo{
+    width:52px;
+    height:52px;
+    display:block;
+    margin:auto;
+    object-fit:cover;
+    border-radius:50%;
+    border:2px solid var(--orange);
+    background:#102238;
+    box-shadow:0 0 0 4px rgba(255,113,0,.07);
+}
+
+/* ================= STATUS ================= */
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 14px;
+    min-width: 95px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Dot */
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+
+/* ================= PENDING - YELLOW ================= */
+
+.status.pending {
+    color: #facc15;
+    background: rgba(250, 204, 21, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.35);
+}
+
+.status.pending .status-dot {
+    background: #facc15;
+}
+
+
+/* ================= ACCEPTED - GREEN ================= */
+
+.status.accepted {
+    color: #22c55e;
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+}
+
+.status.accepted .status-dot {
+    background: #22c55e;
+}
+
+
+/* ================= REJECTED - RED ================= */
+
+.status.rejected {
+    color: #ef4444;
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.status.rejected .status-dot {
+    background: #ef4444;
+}
+
+/* ================= WAGE ================= */
+
+.wage{
+    color:var(--green);
+    font-weight:700;
+}
+
+/* ================= DELETE ================= */
+
+.delete-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    min-height:36px;
+    padding:0 13px;
+    border:1px solid #69262d;
+    border-radius:8px;
+    background:var(--red-bg);
+    color:#ff858c;
+    text-decoration:none;
+    font-size:10px;
+    font-weight:700;
+    transition:.23s ease;
+}
+
+.delete-btn:hover{
+    color:#fff;
+    background:#b4232d;
+    border-color:#b4232d;
+    transform:translateY(-2px);
+    box-shadow:0 8px 18px rgba(180,35,45,.18);
+}
+
+.delete-btn:active{
+    transform:scale(.97);
+}
+
+/* ================= EMPTY ================= */
+
+.empty{
+    padding:65px 25px;
+    text-align:center;
+}
+
+.empty-icon{
+    width:58px;
+    height:58px;
+    margin:0 auto 15px;
+    display:grid;
+    place-items:center;
+    border:1px solid var(--border);
+    border-radius:15px;
+    background:#102238;
+    color:var(--orange);
+    font-size:21px;
+}
+
+.empty h2{
+    color:#dce7f2;
+    font-size:17px;
+}
+
+.empty p{
+    margin-top:7px;
+    color:#627f9e;
+    font-size:11px;
+}
+
+/* ================= FOOTER ================= */
+
+.footer{
+    margin-top:28px;
+    padding-top:18px;
+    border-top:1px solid #142a41;
+    text-align:center;
+    color:#516e8c;
+    font-size:9px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:700px){
+
+    .top-header{
+        height:88px;
+        padding:0 18px;
+    }
+
+    .logo{
+        font-size:25px;
+    }
+
+    .logo-sub{
+        font-size:8px;
+        letter-spacing:2px;
+    }
+
+    .back-btn{
+        height:40px;
+        padding:0 12px;
+        font-size:10px;
+    }
+
+    .back-btn span{
+        display:none;
+    }
+
+    .container{
+        width:calc(100% - 24px);
+        padding-top:30px;
+    }
+
+    .heading h1{
+        font-size:27px;
+    }
+
+    .summary-title{
+        font-size:16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="top-header">
+
+    <div class="brand">
+        <div class="logo">निर्माण पोर्टल</div>
+        <div class="logo-sub">OWNER MANAGEMENT PORTAL</div>
+    </div>
+
+    <a href="/" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Home</span>
+    </a>
+
+    <a href="/owner_loginNow" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Hire Workers</span>
+    </a>
+
+    <a href="/owner_profiledash" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Dashboard</span>
+    </a>
+
+</header>
+
+<!-- ================= MAIN ================= -->
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Hired <span>Workers</span></h1>
+        <p>Manage workers successfully hired for your construction jobs</p>
+    </div>
+
+    <div class="summary">
+
+        <div class="summary-title">
+            Workers <span>Hired</span>
+        </div>
+
+        <div class="hired-badge">
+            <span class="hired-dot"></span>
+            Active Hired Workers
+        </div>
+
+    </div>
+
+    <!-- ================= TABLE ================= -->
+
+    <div class="table-box">
+
+        <div class="table-scroll">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Photo</th>
+                        <th>Name</th>
+                        <th>Mobile</th>
+                        <th>Skill</th>
+                        <th>Experience</th>
+                        <th>Daily Wage</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for worker in hired_workers %}
+
+                <tr>
+
+                    <!-- Photo -->
+                    <td>
+                        <img
+                            src="/{{ worker[2] }}"
+                            class="worker-photo"
+                            alt="Worker"
+                        >
+                    </td>
+
+                    <!-- Name -->
+                    <td>
+                        <strong>{{ worker[3] }}</strong>
+                    </td>
+
+                    <!-- Mobile -->
+                    <td>
+                        <i class="fa-solid fa-phone" style="color:#718eac"></i>
+                        &nbsp;{{ worker[4] }}
+                    </td>
+
+                    <!-- Skill -->
+                    <td>
+                        <i class="fa-solid fa-screwdriver-wrench" style="color:#ff7100"></i>
+                        &nbsp;{{ worker[11] }}
+                    </td>
+
+                    <!-- Experience -->
+                    <td>
+                        {{ worker[12] }}
+                    </td>
+
+                    <!-- Daily Wage -->
+                    <td>
+                        <span class="wage">
+                            ₹{{ worker[13] }}
+                        </span>
+                    </td>
+
+                    <!-- Status -->
+<td>
+
+    {% set current_status = worker[18]|default('pending', true)|lower|trim %}
+
+    {% if current_status == 'pending' %}
+
+        <span class="status pending">
+            <span class="status-dot"></span>
+            Pending
+        </span>
+
+    {% elif current_status == 'accepted' %}
+
+        <span class="status accepted">
+            <span class="status-dot"></span>
+            Accepted
+        </span>
+
+    {% elif current_status == 'rejected' %}
+
+        <span class="status rejected">
+            <span class="status-dot"></span>
+            Rejected
+        </span>
+
+    {% else %}
+
+        <span class="status pending">
+            <span class="status-dot"></span>
+            Pending
+        </span>
+
+    {% endif %}
+
+</td>
+
+                    <!-- Action -->
+                    <td>
+
+                        <a
+                            href="{{ url_for('delete_hired_worker', workerHire_id=worker[0]) }}"
+                            class="delete-btn"
+                            onclick="return confirm('Delete this worker from hired list?')"
+                        >
+                            <i class="fa-solid fa-trash"></i>
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="8">
+
+                        <div class="empty">
+
+                            <div class="empty-icon">
+                                <i class="fa-solid fa-users-slash"></i>
+                            </div>
+
+                            <h2>No workers have been hired yet.</h2>
+
+                            <p>
+                                Workers you hire will appear here.
+                            </p>
+
+                        </div>
+
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        © Nirman Portal • Construction Workforce Management System
+    </div>
+
+</div>
+
+</body>
+</html>

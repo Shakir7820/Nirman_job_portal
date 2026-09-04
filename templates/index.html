@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>निर्माण पोर्टल | Construction Services</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    :root{
+        --orange:#ff7200;
+        --orange2:#ff9a3d;
+        --navy:#050c17;
+        --navy2:#081525;
+        --card:#0b1a2b;
+        --border:#1b3550;
+        --muted:#7790aa;
+        --white:#fff;
+        --green:#00d98b;
+        --blue:#2d8cff;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+        font-family:Poppins,sans-serif;
+        background:var(--navy);
+        color:var(--white);
+        overflow-x:hidden;
+    }
+    a{text-decoration:none;color:inherit}
+
+    /* NAVBAR */
+    .navbar{
+        position:fixed;top:0;left:0;width:100%;height:78px;z-index:1000;
+        display:flex;align-items:center;justify-content:space-between;
+        padding:0 5%;
+        background:rgba(5,12,23,.78);
+        border-bottom:1px solid rgba(255,255,255,.08);
+        backdrop-filter:blur(14px);
+        transition:.3s;
+    }
+    .navbar.scrolled{background:rgba(5,12,23,.96);box-shadow:0 10px 35px rgba(0,0,0,.3)}
+    .nav-logo{display:flex;align-items:center;gap:12px;font-weight:700}
+    .nav-logo i{font-size:28px;color:var(--orange)}
+    .nav-logo span{font-size:13px;color:#b6c5d5;letter-spacing:.6px}
+    .nav-links{display:flex;gap:8px;list-style:none}
+    .nav-link{
+        display:flex;align-items:center;gap:8px;padding:11px 16px;
+        color:#c4d0dc;border-radius:10px;font-size:14px;transition:.25s;
+    }
+    .nav-link:hover,.nav-link.active{background:rgba(255,114,0,.12);color:var(--orange)}
+    .nav-hamburger{display:none;cursor:pointer}
+    .nav-hamburger span{display:block;width:25px;height:2px;background:#fff;margin:5px}
+
+    /* HERO */
+    .hero{min-height:100vh;position:relative;padding-top:78px}
+    .slider-wrap{position:relative;min-height:calc(100vh - 78px);overflow:hidden}
+    .slide{
+        position:absolute;inset:0;background-size:cover;background-position:center;
+        opacity:0;transform:scale(1.04);transition:opacity 1s ease,transform 5s ease;
+    }
+    .slide.active{opacity:1;transform:scale(1)}
+    .slide-overlay{
+        position:absolute;inset:0;
+        background:
+        linear-gradient(90deg,rgba(3,10,18,.9) 0%,rgba(3,10,18,.62) 43%,rgba(3,10,18,.25) 100%),
+        linear-gradient(0deg,rgba(3,10,18,.7),transparent 55%);
+    }
+    .slide-tag{
+        position:absolute;left:5%;bottom:8%;
+        padding:10px 16px;border:1px solid rgba(255,114,0,.45);
+        border-radius:30px;background:rgba(5,12,23,.62);
+        color:#fff;font-size:13px;backdrop-filter:blur(10px);
+    }
+    .slide-tag i{color:var(--orange);margin-right:7px}
+
+    .hero-headline{
+        position:absolute;left:5%;top:26%;z-index:3;max-width:560px;
+    }
+    .hero-badge{
+        display:inline-block;padding:8px 15px;border-radius:30px;
+        background:rgba(255,114,0,.12);border:1px solid rgba(255,114,0,.35);
+        color:#ffb06e;font-size:13px;margin-bottom:18px;
+    }
+    .hero-headline h1{
+        font-family:Rajdhani,sans-serif;font-size:72px;line-height:.98;
+        letter-spacing:.5px;margin-bottom:18px;
+    }
+    .hero-headline h1 span{color:var(--orange)}
+    .hero-sub{color:#a9bacb;font-size:17px;letter-spacing:1px}
+
+    /* SIDE PANEL */
+    .side-panel{
+        position:absolute;z-index:10;right:5%;top:50%;transform:translateY(-50%);
+        width:390px;padding:25px;
+        background:rgba(7,20,34,.91);
+        border:1px solid #28415b;border-radius:24px;
+        box-shadow:0 25px 70px rgba(0,0,0,.45);
+        backdrop-filter:blur(18px);
+    }
+    .side-panel:before{
+        content:"";display:block;height:3px;background:linear-gradient(90deg,var(--orange),#ffb15d);
+        border-radius:10px;margin:-25px -25px 22px;
+    }
+    .panel-header{display:flex;align-items:center;gap:14px;margin-bottom:17px}
+    .panel-icon{
+        width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+        border:1px solid rgba(255,114,0,.35);background:#10243a;color:var(--orange);font-size:20px;
+    }
+    .panel-header h3{font-size:18px}
+    .panel-header p{font-size:11px;color:var(--muted);margin-top:3px}
+    .btn{
+        display:flex;align-items:center;justify-content:center;gap:9px;
+        width:100%;padding:13px 18px;border-radius:11px;font-size:14px;font-weight:700;
+        border:1px solid transparent;transition:.25s;cursor:pointer;
+    }
+    .btn-orange{background:linear-gradient(135deg,var(--orange),#ff8e22);box-shadow:0 10px 25px rgba(255,114,0,.18)}
+    .btn-orange:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(255,114,0,.3)}
+    .btn-outline-orange{border-color:#82491e;background:rgba(255,114,0,.04);color:#ff9a50}
+    .btn-outline-orange:hover{background:rgba(255,114,0,.12)}
+    .btn-blue{background:linear-gradient(135deg,#2377d8,#3195ff);box-shadow:0 10px 25px rgba(45,140,255,.15)}
+    .btn-blue:hover{transform:translateY(-2px)}
+    .btn-outline-blue{border-color:#24558a;background:rgba(45,140,255,.04);color:#6faeff}
+    .btn-outline-blue:hover{background:rgba(45,140,255,.12)}
+    .divider{text-align:center;color:#627a92;font-size:11px;margin:13px 0}
+    .panel-sep{text-align:center;color:#516a82;font-size:11px;margin:20px 0;border-top:1px solid #1a3046;position:relative}
+    .panel-sep span{position:relative;top:-9px;background:#0b1a2b;padding:0 12px}
+
+    /* SECTIONS */
+    .page-section{padding:100px 5%;background:#06101c}
+    .dark-sec{background:#071421;border-top:1px solid #12263a;border-bottom:1px solid #12263a}
+    .sec-wrap{max-width:1200px;margin:auto}
+    .sec-eye{text-transform:uppercase;color:var(--orange);font-size:12px;font-weight:700;letter-spacing:2px;margin-bottom:8px}
+    .sec-title{font-family:Rajdhani,sans-serif;font-size:48px;margin-bottom:35px}
+    .sec-title span{color:var(--orange)}
+    .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:45px;align-items:center}
+    .about-text p{color:#9db0c3;line-height:1.9;font-size:15px}
+    .stats-row{display:flex;gap:15px;margin-top:28px}
+    .stat{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:17px 22px;min-width:140px}
+    .snum{display:block;color:var(--orange);font-size:25px;font-weight:800}
+    .slbl{display:block;color:#8197ad;font-size:11px;margin-top:3px}
+    .about-badges{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .abadge{
+        min-height:100px;border:1px solid var(--border);background:var(--card);border-radius:16px;
+        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+        color:#b6c7d8;transition:.25s;
+    }
+    .abadge i{font-size:25px;color:var(--orange)}
+    .abadge:hover{transform:translateY(-5px);border-color:#36516d;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+
+    .fac-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .fac-card{padding:28px;background:var(--card);border:1px solid var(--border);border-radius:18px;transition:.25s}
+    .fac-card:hover{transform:translateY(-5px);border-color:#34526f}
+    .fac-ico{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:#10253a;color:var(--orange);font-size:20px;margin-bottom:17px}
+    .fac-card h4{font-size:17px;margin-bottom:7px}
+    .fac-card p{font-size:12px;color:#7f96ad;line-height:1.7}
+
+    .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px}
+    .contact-info{padding-top:10px}
+    .ci{display:flex;align-items:center;gap:14px;color:#a9bbcc;margin:18px 0}
+    .ci i{width:38px;height:38px;border-radius:10px;background:#10243a;color:var(--orange);display:grid;place-items:center}
+    .socials{display:flex;gap:10px;margin-top:25px}
+    .socials a{width:42px;height:42px;border:1px solid var(--border);border-radius:11px;display:grid;place-items:center;color:#9cb0c4;transition:.2s}
+    .socials a:hover{color:var(--orange);border-color:var(--orange)}
+    .cform{display:grid;gap:13px}
+    .fi{width:100%;padding:14px 15px;border:1px solid var(--border);background:#09192a;color:#fff;border-radius:11px;outline:none;font-family:inherit}
+    .fi:focus{border-color:#8a4c20;box-shadow:0 0 0 3px rgba(255,114,0,.08)}
+    .fta{min-height:120px;resize:vertical}
+    select.fi{appearance:auto}
+
+    /* FOOTER */
+    .footer{background:#040b14;padding:55px 5% 20px;border-top:1px solid #15283c}
+    .footer-inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px}
+    .footer-brand i{color:var(--orange);font-size:27px}
+    .footer-brand span{font-family:Rajdhani;font-size:25px;font-weight:700;margin-left:8px}
+    .footer-brand em{color:var(--orange);font-style:normal}
+    .footer-brand p{color:#637b91;font-size:12px;margin-top:10px}
+    .footer-links{display:flex;flex-direction:column;gap:9px}
+    .footer-links h5{color:#fff;font-size:13px;margin-bottom:7px}
+    .footer-links a{font-size:12px;color:#70879d;transition:.2s}
+    .footer-links a:hover{color:var(--orange)}
+    .footer-bottom{max-width:1200px;margin:40px auto 0;padding-top:18px;border-top:1px solid #132437;display:flex;justify-content:space-between;align-items:center}
+    .footer-bottom p{font-size:11px;color:#536a80}
+    .admin-btn{font-size:11px;color:#879caf;border:1px solid var(--border);padding:8px 12px;border-radius:8px}
+
+
+    /* NIRMAN PORTAL LOGO */
+    .brand-logo{
+        display:flex;
+        align-items:center;
+        gap:11px;
+        min-width:245px;
+        cursor:pointer;
+    }
+    .brand-mark{
+        width:45px;
+        height:45px;
+        border-radius:12px;
+        display:grid;
+        place-items:center;
+        background:linear-gradient(135deg,#ff7200,#ff9a3d);
+        color:#fff;
+        font-size:22px;
+        box-shadow:0 7px 22px rgba(255,114,0,.25);
+    }
+    .brand-text{
+        display:flex;
+        flex-direction:column;
+        line-height:1;
+    }
+    .brand-text strong{
+        font-family:Poppins,sans-serif;
+        font-size:22px;
+        font-weight:800;
+        color:#fff;
+        white-space:nowrap;
+    }
+    .brand-text strong em{
+        color:#ff7200;
+        font-style:normal;
+    }
+    .brand-text small{
+        margin-top:6px;
+        color:#8ca3b9;
+        font-size:8px;
+        font-weight:600;
+        letter-spacing:2px;
+    }
+
+    /* BACKGROUND PHOTO HOVER / ZOOM */
+    .slider-wrap{
+        cursor:default;
+    }
+    .slide{
+        transition:opacity 1s ease, transform 4.5s ease, filter .45s ease;
+        will-change:transform,opacity,filter;
+    }
+    .slider-wrap:hover .slide.active{
+        transform:scale(1.08);
+        filter:brightness(1.08) saturate(1.08);
+    }
+    .slider-wrap:hover .slide-overlay{
+        background:
+        linear-gradient(90deg,rgba(3,10,18,.78) 0%,rgba(3,10,18,.48) 43%,rgba(3,10,18,.15) 100%),
+        linear-gradient(0deg,rgba(3,10,18,.58),transparent 55%);
+    }
+    .slider-wrap:hover .slide-tag{
+        transform:translateY(-5px);
+        border-color:rgba(255,114,0,.8);
+        box-shadow:0 10px 30px rgba(255,114,0,.18);
+    }
+    .slide-tag{
+        transition:.35s ease;
+    }
+
+    /* Visible slider controls */
+    .slider-dots{
+        position:absolute;
+        z-index:20;
+        left:5%;
+        bottom:12%;
+        display:flex;
+        gap:7px;
+    }
+    .slider-dot{
+        width:24px;
+        height:4px;
+        border:0;
+        border-radius:20px;
+        background:rgba(255,255,255,.35);
+        cursor:pointer;
+        transition:.3s;
+    }
+    .slider-dot.active{
+        width:42px;
+        background:#ff7200;
+        box-shadow:0 0 12px rgba(255,114,0,.45);
+    }
+
+    @media(max-width:800px){
+        .brand-logo{min-width:auto}
+        .brand-text strong{font-size:18px}
+        .brand-text small{font-size:7px;letter-spacing:1.4px}
+        .brand-mark{width:40px;height:40px;font-size:19px}
+    }
+    @media(max-width:420px){
+        .brand-text small{display:none}
+        .brand-text strong{font-size:17px}
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:1050px){
+        .side-panel{position:relative;right:auto;top:auto;transform:none;width:min(92%,430px);margin:-60px auto 50px}
+        .slider-wrap{min-height:650px}
+        .hero-headline{top:20%;left:6%}
+        .hero-headline h1{font-size:58px}
+        .about-grid,.contact-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:800px){
+        .nav-links{
+            display:none;position:absolute;top:78px;left:0;width:100%;
+            background:#07111f;padding:15px 5%;border-bottom:1px solid var(--border);flex-direction:column
+        }
+        .nav-links.open{display:flex}
+        .nav-hamburger{display:block}
+        .nav-logo span{display:none}
+        .hero-headline{top:18%;left:6%;right:6%}
+        .hero-headline h1{font-size:48px}
+        .hero-sub{font-size:13px}
+        .slider-wrap{min-height:590px}
+        .side-panel{margin:-50px auto 45px}
+        .fac-grid{grid-template-columns:1fr 1fr}
+        .footer-inner{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:560px){
+        .navbar{padding:0 18px}
+        .page-section{padding:70px 18px}
+        .hero-headline{left:18px}
+        .hero-headline h1{font-size:42px}
+        .side-panel{width:calc(100% - 28px);padding:20px}
+        .side-panel:before{margin:-20px -20px 20px}
+        .about-badges,.fac-grid{grid-template-columns:1fr 1fr}
+        .stats-row{flex-wrap:wrap}
+        .stat{flex:1;min-width:110px}
+        .footer-inner{grid-template-columns:1fr}
+        .footer-bottom{flex-direction:column;gap:12px;align-items:flex-start}
+    }
+</style>
+</head>
+
+<body>
+
+<nav class="navbar" id="navbar">
+    <a href="/" class="brand-logo" aria-label="Nirman Portal Home">
+        <div class="brand-mark"><i class="fas fa-hard-hat"></i></div>
+        <div class="brand-text">
+            <strong>निर्माण <em>पोर्टल</em></strong>
+            <small>WORKER & OWNER PORTAL</small>
+        </div>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="/" class="nav-link active"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="#about" class="nav-link"><i class="fas fa-info-circle"></i> About Us</a></li>
+        <li><a href="#facility" class="nav-link"><i class="fas fa-tools"></i> Facility</a></li>
+        <li><a href="#contact" class="nav-link"><i class="fas fa-phone-alt"></i> Contact Us</a></li>
+    </ul>
+
+    <div class="nav-hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <div class="slider-wrap">
+
+        <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=85')">
+            <div class="slide-overlay"></div>
+            <div class="slide-tag"><i class="fas fa-hammer"></i> Construction Labour</div>
+        </div>
+
+        <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1800&q=85')">
+            <div class="slide-overlay"></div>
+            <div class="slide-tag"><i class="fas fa-bolt"></i> Electrician</div>
+        </div>
+
+        <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1800&q=85')">
+            <div class="slide-overlay"></div>
+            <div class="slide-tag"><i class="fas fa-faucet"></i> Plumber</div>
+        </div>
+
+        <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1800&q=85')">
+            <div class="slide-overlay"></div>
+            <div class="slide-tag"><i class="fas fa-drafting-compass"></i> Civil Engineer</div>
+        </div>
+
+        <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1800&q=85')">
+            <div class="slide-overlay"></div>
+            <div class="slide-tag"><i class="fas fa-building"></i> Contractor</div>
+        </div>
+
+        <div class="slider-dots" id="sliderDots" aria-label="Background photo selector"></div>
+
+        <div class="hero-headline">
+            <p class="hero-badge">🏗️ भारत का भरोसेमंद निर्माण पोर्टल</p>
+            <h1>सही कारीगर,<br><span>सही समय पर।</span></h1>
+            <p class="hero-sub">Labour · Electrician · Plumber · Engineer · Contractor</p>
+        </div>
+    </div>
+
+    <div class="side-panel">
+
+        <div class="panel-block">
+            <div class="panel-header">
+                <div class="panel-icon"><i class="fas fa-home"></i></div>
+                <div>
+                    <h3>Property Owner</h3>
+                    <p>घर के मालिक — कारीगर खोजें</p>
+                </div>
+            </div>
+
+            <a href="/owner_Register" class="btn btn-orange">
+                <i class="fas fa-user-plus"></i> Register as Owner
+            </a>
+
+            <div class="divider">पहले से सदस्य हैं?</div>
+
+            <a href="/owner_login" class="btn btn-outline-orange">
+                <i class="fas fa-sign-in-alt"></i> Owner Login
+            </a>
+        </div>
+
+        <div class="panel-sep"><span>— या —</span></div>
+
+        <div class="panel-block">
+            <div class="panel-header">
+                <div class="panel-icon"><i class="fas fa-hard-hat"></i></div>
+                <div>
+                    <h3>Worker / कारीगर</h3>
+                    <p>अपना काम चुनें और रजिस्टर करें</p>
+                </div>
+            </div>
+
+            <a href="/worker_Register" class="btn btn-blue" id="workerRegBtn">
+                <i class="fas fa-user-plus"></i> Register as Worker
+            </a>
+
+            <div class="divider">पहले से सदस्य हैं?</div>
+
+            <a href="/worker_login" class="btn btn-outline-blue">
+                <i class="fas fa-sign-in-alt"></i> Worker Login
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<section class="page-section" id="about">
+    <div class="sec-wrap">
+        <div class="sec-eye">हमारे बारे में</div>
+        <h2 class="sec-title">About <span>Us</span></h2>
+
+        <div class="about-grid">
+            <div class="about-text">
+                <p>
+                    निर्माण पोर्टल एक विश्वसनीय प्लेटफ़ॉर्म है जो घर के मालिकों को
+                    कुशल कारीगरों से जोड़ता है। हम Construction Labour, Electrician,
+                    Plumber, Civil Engineer और Contractor — सभी को एक छत के नीचे लाते हैं।
+                </p>
+
+                <div class="stats-row">
+                    <div class="stat"><span class="snum">5000+</span><span class="slbl">Verified Workers</span></div>
+                    <div class="stat"><span class="snum">1200+</span><span class="slbl">Happy Owners</span></div>
+                    <div class="stat"><span class="snum">12+</span><span class="slbl">Cities</span></div>
+                </div>
+            </div>
+
+            <div class="about-badges">
+                <div class="abadge"><i class="fas fa-hammer"></i><span>Labour</span></div>
+                <div class="abadge"><i class="fas fa-bolt"></i><span>Electrician</span></div>
+                <div class="abadge"><i class="fas fa-faucet"></i><span>Plumber</span></div>
+                <div class="abadge"><i class="fas fa-drafting-compass"></i><span>Engineer</span></div>
+                <div class="abadge"><i class="fas fa-building"></i><span>Contractor</span></div>
+                <div class="abadge"><i class="fas fa-paint-roller"></i><span>Painter</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="page-section dark-sec" id="facility">
+    <div class="sec-wrap">
+        <div class="sec-eye">सुविधाएँ</div>
+        <h2 class="sec-title">Our <span>Facility</span></h2>
+
+        <div class="fac-grid">
+            <div class="fac-card"><div class="fac-ico"><i class="fas fa-shield-alt"></i></div><h4>Verified Pros</h4><p>सभी कारीगर ID वेरिफाइड हैं।</p></div>
+            <div class="fac-card"><div class="fac-ico"><i class="fas fa-clock"></i></div><h4>24/7 Available</h4><p>आपात में भी 24 घंटे सेवा।</p></div>
+            <div class="fac-card"><div class="fac-ico"><i class="fas fa-rupee-sign"></i></div><h4>Fair Pricing</h4><p>पारदर्शी मूल्य, कोई छिपा शुल्क नहीं।</p></div>
+            <div class="fac-card"><div class="fac-ico"><i class="fas fa-star"></i></div><h4>Rating System</h4><p>हर काम पर रेटिंग — गुणवत्ता पक्की।</p></div>
+            <div class="fac-card"><div class="fac-ico"><i class="fas fa-map-marker-alt"></i></div><h4>Location Based</h4><p>नज़दीकी कारीगर तुरंत मिलें।</p></div>
+            <div class="fac-card"><div class="fac-ico"><i class="fas fa-headset"></i></div><h4>Support</h4><p>Hindi & English में सहायता।</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="page-section" id="contact">
+    <div class="sec-wrap">
+        <div class="sec-eye">संपर्क करें</div>
+        <h2 class="sec-title">Contact <span>Us</span></h2>
+
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="ci"><i class="fas fa-phone"></i><span>+91 98765 43210</span></div>
+                <div class="ci"><i class="fas fa-envelope"></i><span>info@nirmanportal.in</span></div>
+                <div class="ci"><i class="fas fa-map-marker-alt"></i><span>Pune, Maharashtra</span></div>
+
+                <div class="socials">
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <form action="/contactpage" class="cform" method="POST">
+
+                <input
+                    type="text"
+                    class="fi"
+                    placeholder="Your Name"
+                    name="name"
+                    required
+                >
+
+                <input
+                    type="tel"
+                    class="fi"
+                    placeholder="Your Mobile Number"
+                    name="number"
+                    required
+                >
+
+                <input
+                    type="text"
+                    class="fi"
+                    placeholder="Labour, Electrician, Plumber, Civil Engineer, Contractor"
+                    name="service"
+                    required
+                >
+
+                <textarea
+                    class="fi fta"
+                    placeholder="Message : Required workers, worker join our team, other message"
+                    name="message"
+                    required
+                ></textarea>
+
+                <button class="btn btn-orange" type="submit">
+                    <i class="fas fa-paper-plane"></i>
+                    Send Message
+                </button>
+
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <i class="fas fa-hard-hat"></i>
+            <span>निर्माण<em>पोर्टल</em></span>
+            <p>सही कारीगर, सही समय पर।</p>
+        </div>
+
+        <div class="footer-links">
+            <h5>Quick Links</h5>
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#facility">Facility</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <div class="footer-links">
+            <h5>Services</h5>
+            <a href="#">Labour</a>
+            <a href="#">Electrician</a>
+            <a href="#">Plumber</a>
+            <a href="#">Engineer</a>
+            <a href="#">Contractor</a>
+        </div>
+
+        <div class="footer-links">
+            <h5>Contact</h5>
+            <a href="#">+91 98765 43210</a>
+            <a href="#">info@nirmanportal.in</a>
+            <a href="#">Pune, Maharashtra</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 निर्माण पोर्टल. All rights reserved.</p>
+        <a href="/AdminCRM" class="admin-btn"><i class="fas fa-user-shield"></i> Admin</a>
+    </div>
+</footer>
+
+<script>
+let cur = 0;
+let autoTimer;
+let paused = false;
+
+const sliderWrap = document.querySelector('.slider-wrap');
+const slides = document.querySelectorAll('.slide');
+const dotsBox = document.getElementById('sliderDots');
+
+slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', 'Show photo ' + (i + 1));
+    dot.addEventListener('click', () => {
+        goSlide(i);
+        restartSlider();
+    });
+    dotsBox.appendChild(dot);
+});
+
+const dots = document.querySelectorAll('.slider-dot');
+
+function goSlide(n){
+    slides[cur].classList.remove('active');
+    dots[cur].classList.remove('active');
+
+    cur = (n + slides.length) % slides.length;
+
+    slides[cur].classList.add('active');
+    dots[cur].classList.add('active');
+}
+
+function startSlider(){
+    clearInterval(autoTimer);
+    autoTimer = setInterval(() => {
+        if(!paused) goSlide(cur + 1);
+    }, 3500);
+}
+
+function restartSlider(){
+    startSlider();
+}
+
+sliderWrap.addEventListener('mouseenter', () => {
+    paused = true;
+});
+sliderWrap.addEventListener('mouseleave', () => {
+    paused = false;
+});
+
+startSlider();
+
+window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+});
+</script>
+
+</body>
+</html>

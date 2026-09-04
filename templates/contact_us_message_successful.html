@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Message Sent Successfully | Nirman Portal</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fff8f0, #f5f7fa);
+        }
+
+        .success-container {
+            width: 90%;
+            max-width: 480px;
+            background: #ffffff;
+            padding: 45px 35px;
+            border-radius: 22px;
+            text-align: center;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.10);
+            animation: fadeIn 0.6s ease;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #f57c00;
+            margin-bottom: 25px;
+        }
+
+        .success-icon {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            background: #e8f8ee;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #16a34a;
+            font-size: 45px;
+            font-weight: 700;
+            border: 5px solid #c8efd6;
+            animation: pop 0.5s ease;
+        }
+
+        h1 {
+            font-size: 26px;
+            color: #222;
+            margin-bottom: 12px;
+        }
+
+        .message {
+            font-size: 15px;
+            color: #777;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #f57c00;
+            color: white;
+            box-shadow: 0 5px 15px rgba(245, 124, 0, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: #e66f00;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7eb;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            margin-top: 28px;
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pop {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+
+            70% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .success-container {
+                padding: 35px 22px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="success-container">
+
+        <div class="logo">
+            Nirman Portal
+        </div>
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <h1>Message Sent Successfully!</h1>
+
+        <p class="message">
+            Your message has been sent successfully.
+            The owner will receive your message and contact you soon.
+        </p>
+
+        <div class="buttons">
+            <a href="/" class="btn btn-primary">
+                Back to Home
+            </a>
+        </div>
+
+        <div class="footer">
+            © 2026 Nirman Portal • Connecting Workers & Owners
+        </div>
+
+    </div>
+
+</body>
+</html>
+

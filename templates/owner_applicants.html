@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nirman Portal | Job Applicants</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root{
+    --bg:#050b14;
+    --header:#07111f;
+    --panel:#0b1828;
+    --card:#0d1b2c;
+    --card-hover:#102238;
+    --border:#203951;
+    --border-soft:#1a3047;
+    --orange:#ff7100;
+    --orange-light:#ff8a1f;
+    --text:#edf4fb;
+    --muted:#7895b3;
+    --green:#00d987;
+    --green-bg:#06291f;
+    --red:#ff5963;
+    --red-bg:#291419;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+body{
+    min-height:100vh;
+    color:var(--text);
+    background:
+        radial-gradient(circle at 50% -15%,rgba(255,113,0,.06),transparent 32%),
+        var(--bg);
+}
+
+/* Header */
+.top-header{
+    height:104px;
+    padding:0 clamp(22px,4vw,52px);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:var(--header);
+    border-bottom:1px solid var(--border);
+}
+
+.brand{
+    display:flex;
+    flex-direction:column;
+}
+
+.logo{
+    color:var(--orange);
+    font-size:31px;
+    line-height:1;
+    font-weight:800;
+    letter-spacing:-1px;
+}
+
+.logo-sub{
+    margin-top:8px;
+    color:#7895b3;
+    font-size:9px;
+    font-weight:500;
+    letter-spacing:2.8px;
+}
+
+.dashboard-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    height:45px;
+    padding:0 18px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:#0b1b2d;
+    color:#fff;
+    text-decoration:none;
+    font-size:12px;
+    font-weight:700;
+    transition:.25s ease;
+}
+
+.dashboard-btn:hover{
+    background:linear-gradient(135deg,var(--orange),var(--orange-light));
+    border-color:var(--orange);
+    transform:translateY(-2px);
+}
+
+/* Main */
+.container{
+    width:min(1250px,calc(100% - 40px));
+    margin:auto;
+    padding:43px 0 60px;
+}
+
+.page-heading{
+    margin-bottom:27px;
+}
+
+.page-heading h1{
+    color:#fff;
+    font-size:34px;
+    line-height:1.2;
+    font-weight:800;
+    letter-spacing:-1px;
+}
+
+.page-heading h1 span{
+    color:var(--orange);
+}
+
+.page-heading p{
+    margin-top:8px;
+    color:#718eac;
+    font-size:12px;
+}
+
+/* Summary */
+.summary{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    margin-bottom:18px;
+}
+
+.summary-title{
+    color:#fff;
+    font-size:18px;
+    font-weight:800;
+}
+
+.summary-title span{
+    color:var(--orange);
+}
+
+.count-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:8px 13px;
+    border:1px solid #194f3c;
+    border-radius:999px;
+    background:var(--green-bg);
+    color:var(--green);
+    font-size:10px;
+    font-weight:700;
+}
+
+.count-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 8px rgba(0,217,135,.7);
+}
+
+/* Applicant List */
+.applicant-list{
+    overflow:hidden;
+    border:1px solid var(--border);
+    border-radius:16px;
+    background:linear-gradient(145deg,#0d1b2c,#091624);
+    box-shadow:0 16px 38px rgba(0,0,0,.20);
+}
+
+.applicant-list::before{
+    content:"";
+    display:block;
+    height:3px;
+    background:var(--orange);
+}
+
+/* Applicant */
+.applicant{
+    position:relative;
+    display:grid;
+    grid-template-columns:1.25fr 1.25fr 1.35fr 1fr auto;
+    align-items:center;
+    gap:24px;
+    padding:21px 23px;
+    border-bottom:1px solid var(--border-soft);
+    transition:.25s ease;
+}
+
+.applicant:last-child{
+    border-bottom:0;
+}
+
+.applicant:hover{
+    background:#102238;
+}
+
+/* Worker */
+.worker,
+.job,
+.details,
+.date{
+    min-width:0;
+}
+
+.worker h3{
+    color:#fff;
+    font-size:15px;
+    font-weight:800;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.worker p,
+.job p{
+    margin-top:6px;
+    color:#718eac;
+    font-size:10px;
+}
+
+.worker p i{
+    color:#7694b3;
+}
+
+.worker-label{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    margin-bottom:6px;
+    color:#6383a3;
+    font-size:8px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+/* Job */
+.job h3{
+    color:var(--orange);
+    font-size:14px;
+    font-weight:800;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.job p i{
+    color:var(--orange);
+}
+
+/* Details */
+.details{
+    padding-left:19px;
+    border-left:1px solid #1c344c;
+}
+
+.details p{
+    margin:4px 0;
+    color:#b8c9d9;
+    font-size:10px;
+}
+
+.details p i{
+    width:15px;
+    color:#7291b1;
+}
+
+.details p .expected{
+    color:var(--green);
+    font-weight:700;
+}
+
+/* Date */
+.date{
+    padding-left:19px;
+    border-left:1px solid #1c344c;
+}
+
+.date p{
+    margin-bottom:5px;
+    color:#6382a1;
+    font-size:8px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:.8px;
+}
+
+.date strong{
+    color:#bfcfdd;
+    font-size:10px;
+    font-weight:600;
+}
+
+/* Buttons */
+.actions{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.actions form{
+    margin:0;
+}
+
+.hire-btn,
+.reject-btn{
+    min-width:74px;
+    height:37px;
+    border:1px solid transparent;
+    border-radius:8px;
+    color:#fff;
+    font-family:"Poppins",sans-serif;
+    font-size:10px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.22s ease;
+}
+
+.hire-btn{
+    background:linear-gradient(135deg,#078b5d,#00b979);
+    border-color:#0a9a68;
+}
+
+.hire-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 18px rgba(0,217,135,.17);
+}
+
+.reject-btn{
+    background:var(--red-bg);
+    border-color:#69262d;
+    color:#ff858c;
+}
+
+.reject-btn:hover{
+    color:#fff;
+    background:#b4232d;
+    border-color:#b4232d;
+    transform:translateY(-2px);
+}
+
+/* Empty */
+.empty{
+    padding:65px 25px;
+    text-align:center;
+}
+
+.empty-icon{
+    width:55px;
+    height:55px;
+    margin:0 auto 15px;
+    display:grid;
+    place-items:center;
+    border:1px solid var(--border);
+    border-radius:15px;
+    background:#102238;
+    color:var(--orange);
+    font-size:21px;
+}
+
+.empty h2{
+    color:#dce7f2;
+    font-size:17px;
+}
+
+.empty p{
+    margin-top:7px;
+    color:#627f9e;
+    font-size:11px;
+}
+
+/* Footer */
+.footer{
+    margin-top:28px;
+    padding-top:18px;
+    border-top:1px solid #142a41;
+    text-align:center;
+    color:#516e8c;
+    font-size:9px;
+}
+
+/* Responsive */
+@media(max-width:1100px){
+    .applicant{
+        grid-template-columns:1fr 1fr;
+        gap:18px;
+    }
+
+    .details,
+    .date{
+        padding-left:0;
+        border-left:0;
+    }
+
+    .actions{
+        grid-column:1 / -1;
+    }
+}
+
+@media(max-width:650px){
+    .top-header{
+        height:88px;
+        padding:0 18px;
+    }
+
+    .logo{
+        font-size:25px;
+    }
+
+    .logo-sub{
+        font-size:8px;
+        letter-spacing:2px;
+    }
+
+    .dashboard-btn{
+        height:40px;
+        padding:0 12px;
+        font-size:10px;
+    }
+
+    .dashboard-btn span{
+        display:none;
+    }
+
+    .container{
+        width:calc(100% - 24px);
+        padding-top:30px;
+    }
+
+    .page-heading h1{
+        font-size:27px;
+    }
+
+    .summary{
+        align-items:flex-end;
+    }
+
+    .summary-title{
+        font-size:16px;
+    }
+
+    .applicant{
+        grid-template-columns:1fr;
+        gap:15px;
+        padding:21px 18px;
+    }
+
+    .details,
+    .date{
+        padding:13px 0 0;
+        border-left:0;
+        border-top:1px solid #1a3047;
+    }
+
+    .actions{
+        width:100%;
+        display:grid;
+        grid-template-columns:1fr 1fr;
+    }
+
+    .hire-btn,
+    .reject-btn{
+        width:100%;
+    }
+}
+
+@media(max-width:390px){
+    .count-badge{
+        padding:7px 9px;
+        font-size:8px;
+    }
+
+    .summary-title{
+        font-size:14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="top-header">
+
+    <div class="brand">
+        <div class="logo">निर्माण पोर्टल</div>
+        <div class="logo-sub">OWNER MANAGEMENT PORTAL</div>
+    </div>
+
+    <a href="/" class="dashboard-btn">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Home</span>
+    </a>
+
+    <a href="/owner_loginNow" class="dashboard-btn">
+        <i class="fa-solid fa-users"></i>
+        <span>More Workers</span>
+    </a>
+
+    <a href="/owner_profiledash" class="dashboard-btn">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Dashboard</span>
+    </a>
+
+</header>
+
+
+<div class="container">
+
+    <div class="page-heading">
+        <h1>Job <span>Applicants</span></h1>
+        <p>Manage workers who applied for your jobs</p>
+    </div>
+
+
+    <div class="summary">
+
+        <div class="summary-title">
+            Recent <span>Applications</span>
+        </div>
+
+        <div class="count-badge">
+            <span class="count-dot"></span>
+            {{ applicants|length }} Pending Applications
+        </div>
+
+    </div>
+
+
+    <!-- APPLICATION LIST -->
+
+    <div class="applicant-list" id="applicationList">
+
+        {% for applicant in applicants %}
+
+        <div class="applicant">
+
+            <!-- WORKER -->
+
+            <div class="worker">
+
+                <div class="worker-label">
+                    <i class="fa-solid fa-user"></i>
+                    Applicant
+                </div>
+
+                <h3>
+                    {{ applicant.full_name }}
+                </h3>
+
+                <p>
+                    <i class="fa-solid fa-phone"></i>
+                    &nbsp;{{ applicant.mobile_number }}
+                </p>
+
+            </div>
+
+
+            <!-- JOB -->
+
+            <div class="job">
+
+                <div class="worker-label">
+                    <i class="fa-solid fa-briefcase"></i>
+                    Job
+                </div>
+
+                <h3>
+                    {{ applicant.job_title }}
+                </h3>
+
+                <p>
+                    <i class="fa-solid fa-location-dot"></i>
+                    &nbsp;{{ applicant.job_location }}
+                </p>
+
+            </div>
+
+
+            <!-- DETAILS -->
+
+            <div class="details">
+
+                <p>
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                    {{ applicant.work_category }}
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-briefcase"></i>
+                    Experience:
+                    {{ applicant.experience }} Years
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                    Expected:
+                    <span class="expected">
+                        ₹{{ applicant.expected_wage }}/day
+                    </span>
+                </p>
+
+            </div>
+
+
+            <!-- DATE -->
+
+            <div class="date">
+
+                <p>Applied At</p>
+
+                <strong>
+                    {{ applicant.applied_at }}
+                </strong>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+
+            <div class="actions">
+
+                <!-- HIRE -->
+
+                <form
+                    action="/hire_worker"
+                    method="POST"
+                    onsubmit="startApplicationLock()"
+                >
+
+                    <input
+                        type="hidden"
+                        name="apply_id"
+                        value="{{ applicant.apply_id }}"
+                    >
+
+                    <button
+                        type="submit"
+                        class="hire-btn"
+                    >
+                        <i class="fa-solid fa-user-check"></i>
+                        &nbsp;Hire
+                    </button>
+
+                </form>
+
+
+                <!-- REJECT -->
+
+                <form
+                    action="/reject_worker"
+                    method="POST"
+                    onsubmit="startApplicationLock()"
+                >
+
+                    <input
+                        type="hidden"
+                        name="apply_id"
+                        value="{{ applicant.apply_id }}"
+                    >
+
+                    <button
+                        type="submit"
+                        class="reject-btn"
+                    >
+                        <i class="fa-solid fa-xmark"></i>
+                        &nbsp;Reject
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <!-- NO APPLICATION -->
+
+        <div class="empty">
+
+            <div class="empty-icon">
+                <i class="fa-solid fa-user-clock"></i>
+            </div>
+
+            <h2>No workers have applied yet.</h2>
+
+            <p>
+                When workers apply for your jobs,
+                they will appear here.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <div class="footer">
+        © Nirman Portal • Construction Workforce Management System
+    </div>
+
+</div>
+
+
+<!-- 2 MINUTE BLUR -->
+
+<script>
+
+function startApplicationLock() {
+
+    const lockUntil =
+        Date.now() + (2 * 60 * 1000);
+
+    localStorage.setItem(
+        "ownerApplicationLock",
+        lockUntil
+    );
+
+}
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const lockUntil =
+        localStorage.getItem("ownerApplicationLock");
+
+    if (!lockUntil) {
+        return;
+    }
+
+    const remaining =
+        parseInt(lockUntil) - Date.now();
+
+    if (remaining <= 0) {
+
+        localStorage.removeItem(
+            "ownerApplicationLock"
+        );
+
+        return;
+    }
+
+    lockApplication();
+
+});
+
+
+function lockApplication() {
+
+    const list =
+        document.getElementById("applicationList");
+
+    if (!list) {
+        return;
+    }
+
+    list.classList.add("application-locked");
+
+    let message =
+        document.getElementById("lockMessage");
+
+    if (!message) {
+
+        message =
+            document.createElement("div");
+
+        message.id = "lockMessage";
+
+        message.innerHTML = `
+            <div class="lock-box">
+
+                <div class="lock-icon">
+                    🔒
+                </div>
+
+                <h2>Application Updated</h2>
+
+                <p>
+                    This application list is temporarily locked.
+                </p>
+
+                <div id="countdown">
+                    2:00
+                </div>
+
+            </div>
+        `;
+
+        document.body.appendChild(message);
+
+    }
+
+    const timer =
+        setInterval(function () {
+
+            const lockUntil =
+                parseInt(
+                    localStorage.getItem(
+                        "ownerApplicationLock"
+                    )
+                );
+
+            const remaining =
+                lockUntil - Date.now();
+
+            if (remaining <= 0) {
+
+                clearInterval(timer);
+
+                list.classList.remove(
+                    "application-locked"
+                );
+
+                if (message) {
+                    message.remove();
+                }
+
+                localStorage.removeItem(
+                    "ownerApplicationLock"
+                );
+
+                return;
+            }
+
+            const totalSeconds =
+                Math.ceil(remaining / 1000);
+
+            const minutes =
+                Math.floor(totalSeconds / 60);
+
+            const seconds =
+                totalSeconds % 60;
+
+            const countdown =
+                document.getElementById(
+                    "countdown"
+                );
+
+            if (countdown) {
+
+                countdown.innerText =
+                    minutes +
+                    ":" +
+                    String(seconds).padStart(2, "0");
+
+            }
+
+        }, 1000);
+
+}
+
+
+</script>
+
+</body>
+</html>

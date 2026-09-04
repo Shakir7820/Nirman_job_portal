@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Application Successful</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:#0f172a;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+/* Portal Name */
+.portal-title{
+    color:#ff7b00;
+    font-size:42px;
+    font-weight:700;
+    margin-bottom:25px;
+    text-shadow:0 0 20px rgba(255,123,0,0.4);
+}
+
+/* Success Card */
+.success-card{
+    width:100%;
+    max-width:500px;
+    background:#111827;
+    border-radius:20px;
+    padding:40px 30px;
+    text-align:center;
+    border:1px solid rgba(255,255,255,0.08);
+    box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+
+/* Check Icon */
+.checkmark{
+    width:90px;
+    height:90px;
+    margin:auto;
+    background:#22c55e;
+    color:white;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:45px;
+    font-weight:bold;
+}
+
+.success-card h2{
+    color:white;
+    margin-top:20px;
+    margin-bottom:10px;
+    font-size:28px;
+}
+
+.success-card p{
+    color:#cbd5e1;
+    line-height:1.7;
+    margin-bottom:30px;
+}
+
+/* Buttons */
+.button-group{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    text-decoration:none;
+    padding:13px 24px;
+    border-radius:10px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.home-btn{
+    background:#ff7b00;
+    color:white;
+}
+
+.home-btn:hover{
+    background:#e66b00;
+}
+
+.jobs-btn{
+    border:2px solid #ff7b00;
+    color:#ff7b00;
+}
+
+.jobs-btn:hover{
+    background:#ff7b00;
+    color:white;
+}
+
+@media(max-width:600px){
+
+    .portal-title{
+        font-size:32px;
+    }
+
+    .success-card{
+        padding:30px 20px;
+    }
+
+    .button-group{
+        flex-direction:column;
+    }
+
+    .btn{
+        width:100%;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="portal-title">
+    निर्माणपोर्टल
+</div>
+
+<div class="success-card">
+
+    <div class="checkmark">✓</div>
+
+    <h2>Application Submitted Successfully!</h2>
+
+    <p>
+        Your application has been submitted successfully.
+        The property owner will review your profile and contact you soon.
+    </p>
+
+    <div class="button-group">
+
+        <a href="/" class="btn home-btn">
+            🏠 Back to Home
+        </a>
+
+        <a href="/worker_loginNow" class="btn jobs-btn">
+            💼 View More Jobs
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

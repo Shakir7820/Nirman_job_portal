@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Owner Password Verification</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" rel="stylesheet"/>
+
+<style>
+
+    /* =========================
+    RESET
+    ========================= */
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:'Poppins',sans-serif;
+    }
+
+    /* =========================
+    BODY
+    ========================= */
+
+    body{
+        min-height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        overflow:hidden;
+        background:#020914;
+        color:white;
+    }
+
+    /* =========================
+    BACKGROUND SLIDER
+    ========================= */
+
+    .slider{
+        position:fixed;
+        inset:0;
+        width:100%;
+        height:100%;
+        z-index:-3;
+        overflow:hidden;
+    }
+
+    .slider img{
+        position:absolute;
+        inset:0;
+        width:100%;
+        height:100%;
+        object-fit:cover;
+        opacity:0;
+        animation:slide 20s infinite;
+    }
+
+    .slider img:nth-child(1){
+        animation-delay:0s;
+    }
+
+    .slider img:nth-child(2){
+        animation-delay:5s;
+    }
+
+    .slider img:nth-child(3){
+        animation-delay:10s;
+    }
+
+    .slider img:nth-child(4){
+        animation-delay:15s;
+    }
+
+    @keyframes slide{
+
+        0%{
+            opacity:0;
+            transform:scale(1);
+        }
+
+        5%{
+            opacity:1;
+        }
+
+        25%{
+            opacity:1;
+            transform:scale(1.08);
+        }
+
+        30%{
+            opacity:0;
+        }
+
+        100%{
+            opacity:0;
+        }
+    }
+
+    /* =========================
+    DARK OVERLAY
+    ========================= */
+
+    .overlay{
+        position:fixed;
+        inset:0;
+        background:
+            linear-gradient(
+                135deg,
+                rgba(2,9,20,.88),
+                rgba(2,12,25,.72),
+                rgba(0,0,0,.82)
+            );
+        z-index:-2;
+    }
+
+    /* =========================
+    MAIN CARD
+    ========================= */
+
+    .container{
+
+        width:440px;
+        max-width:92%;
+
+        padding:38px 38px 32px;
+
+        background:
+            linear-gradient(
+                145deg,
+                rgba(8,27,45,.96),
+                rgba(5,17,31,.96)
+            );
+
+        border:1px solid rgba(255,255,255,.16);
+
+        border-radius:25px;
+
+        position:relative;
+
+        box-shadow:
+            0 30px 80px rgba(0,0,0,.65),
+            0 0 35px rgba(255,120,0,.08);
+
+        backdrop-filter:blur(20px);
+
+        overflow:hidden;
+
+        animation:cardAppear .7s ease;
+    }
+
+    /* Orange top line */
+
+    .container::before{
+
+        content:"";
+
+        position:absolute;
+
+        top:0;
+        left:12%;
+        right:12%;
+
+        height:3px;
+
+        background:
+            linear-gradient(
+                90deg,
+                #ff9800,
+                #ff5722
+            );
+
+        border-radius:0 0 10px 10px;
+
+        box-shadow:
+            0 0 15px rgba(255,120,0,.5);
+    }
+
+    /* Decorative glow */
+
+    .container::after{
+
+        content:"";
+
+        position:absolute;
+
+        width:180px;
+        height:180px;
+
+        top:-100px;
+        right:-90px;
+
+        background:rgba(255,152,0,.10);
+
+        border-radius:50%;
+
+        filter:blur(20px);
+
+        pointer-events:none;
+    }
+
+    @keyframes cardAppear{
+
+        from{
+            opacity:0;
+            transform:translateY(25px) scale(.97);
+        }
+
+        to{
+            opacity:1;
+            transform:translateY(0) scale(1);
+        }
+    }
+
+    /* =========================
+    LOGO
+    ========================= */
+
+    .logo-box{
+
+        width:70px;
+        height:70px;
+
+        margin:5px auto 15px;
+
+        display:flex;
+        align-items:center;
+        justify-content:center;
+
+        background:
+            linear-gradient(
+                135deg,
+                #ff9800,
+                #ff5722
+            );
+
+        border-radius:20px;
+
+        font-size:35px;
+
+        box-shadow:
+            0 10px 25px rgba(255,120,0,.30);
+
+        border:1px solid rgba(255,255,255,.18);
+    }
+
+    /* =========================
+    PORTAL BRAND
+    ========================= */
+
+    .brand{
+
+        text-align:center;
+
+        font-size:30px;
+
+        font-weight:800;
+
+        letter-spacing:.3px;
+
+        margin-bottom:3px;
+    }
+
+    .brand .orange{
+        color:#ff7800;
+    }
+
+    .portal-name{
+
+        text-align:center;
+
+        color:#7892ad;
+
+        font-size:10px;
+
+        font-weight:600;
+
+        letter-spacing:3px;
+
+        margin-bottom:30px;
+    }
+
+    /* =========================
+    HEADING
+    ========================= */
+
+    h2{
+
+        text-align:center;
+
+        font-size:26px;
+
+        font-weight:700;
+
+        margin-bottom:8px;
+
+        color:#fff;
+    }
+
+    .subtitle{
+
+        text-align:center;
+
+        color:#91a5b9;
+
+        font-size:13px;
+
+        line-height:1.7;
+
+        margin:0 auto 27px;
+
+        max-width:330px;
+    }
+
+    /* =========================
+    INPUT
+    ========================= */
+
+    .input-group{
+
+        position:relative;
+
+        margin-bottom:17px;
+    }
+
+    .input-group::before{
+
+        content:"🔐";
+
+        position:absolute;
+
+        left:16px;
+        top:50%;
+
+        transform:translateY(-50%);
+
+        font-size:15px;
+
+        z-index:2;
+
+        opacity:.9;
+    }
+
+    .input-group input{
+
+        width:100%;
+
+        height:56px;
+
+        padding:0 18px 0 48px;
+
+        border:1px solid #29445e;
+
+        outline:none;
+
+        border-radius:12px;
+
+        background:#071524;
+
+        color:#fff;
+
+        font-size:14px;
+
+        transition:.3s;
+    }
+
+    .input-group input::placeholder{
+
+        color:#66809a;
+    }
+
+    .input-group input:focus{
+
+        border-color:#ff7a00;
+
+        background:#081a2c;
+
+        box-shadow:
+            0 0 0 3px rgba(255,122,0,.10),
+            0 8px 25px rgba(0,0,0,.15);
+    }
+
+    /* =========================
+    LOGIN BUTTON
+    ========================= */
+
+    .login-btn{
+
+        width:100%;
+
+        height:58px;
+
+        border:none;
+
+        border-radius:12px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #ff9800,
+                #ff6b00,
+                #ff5722
+            );
+
+        color:white;
+
+        font-size:15px;
+
+        font-weight:700;
+
+        cursor:pointer;
+
+        transition:.3s;
+
+        box-shadow:
+            0 10px 25px rgba(255,100,0,.22);
+
+        position:relative;
+
+        overflow:hidden;
+    }
+
+    .login-btn::before{
+
+        content:"";
+
+        position:absolute;
+
+        top:0;
+        left:-100%;
+
+        width:60%;
+        height:100%;
+
+        background:
+            linear-gradient(
+                90deg,
+                transparent,
+                rgba(255,255,255,.25),
+                transparent
+            );
+
+        transform:skewX(-20deg);
+
+        transition:.5s;
+    }
+
+    .login-btn:hover::before{
+
+        left:140%;
+    }
+
+    .login-btn:hover{
+
+        transform:translateY(-2px);
+
+        box-shadow:
+            0 15px 30px rgba(255,100,0,.35);
+    }
+
+    .login-btn:active{
+
+        transform:scale(.98);
+    }
+
+    /* =========================
+    DIVIDER
+    ========================= */
+
+    .divider{
+
+        height:1px;
+
+        background:#25384b;
+
+        margin:25px 0 20px;
+    }
+
+    /* =========================
+    REGISTER
+    ========================= */
+
+    .register-link{
+
+        text-align:center;
+
+        color:#8195a9;
+
+        font-size:13px;
+
+        margin-top:0;
+    }
+
+    .register-link a{
+
+        color:#ff8500;
+
+        text-decoration:none;
+
+        font-weight:700;
+
+        margin-left:4px;
+
+        transition:.3s;
+    }
+
+    .register-link a:hover{
+
+        color:#ffad42;
+
+        text-decoration:none;
+    }
+
+    /* =========================
+    SECURITY TEXT
+    ========================= */
+
+    .security{
+
+        text-align:center;
+
+        margin-top:22px;
+
+        color:#60778d;
+
+        font-size:11px;
+    }
+
+    .security span{
+
+        color:#ff8a00;
+
+        margin-right:4px;
+    }
+
+    /* =========================
+    MAP MODAL
+    Existing functionality kept
+    ========================= */
+
+    .map-backdrop{
+
+        display:none;
+
+        position:fixed;
+
+        inset:0;
+
+        background:rgba(0,0,0,.80);
+
+        z-index:999;
+
+        justify-content:center;
+
+        align-items:center;
+    }
+
+    .map-backdrop.active{
+        display:flex;
+    }
+
+    .map-modal{
+
+        background:#071525;
+
+        border:1px solid #29445e;
+
+        border-radius:20px;
+
+        padding:20px;
+
+        width:92%;
+
+        max-width:580px;
+
+        box-shadow:0 20px 60px rgba(0,0,0,.8);
+    }
+
+    .map-modal-header{
+
+        display:flex;
+
+        justify-content:space-between;
+
+        align-items:center;
+
+        margin-bottom:14px;
+    }
+
+    .map-modal-header h3{
+
+        color:white;
+
+        font-size:15px;
+
+        font-weight:600;
+    }
+
+    .close-btn{
+
+        background:rgba(255,255,255,.10);
+
+        border:1px solid rgba(255,255,255,.10);
+
+        color:white;
+
+        width:30px;
+
+        height:30px;
+
+        border-radius:50%;
+
+        cursor:pointer;
+
+        font-size:16px;
+
+        display:flex;
+
+        align-items:center;
+
+        justify-content:center;
+    }
+
+    #map{
+
+        height:320px;
+
+        border-radius:12px;
+    }
+
+    .map-overlay{
+
+        position:absolute;
+
+        inset:0;
+
+        background:rgba(0,0,0,.60);
+
+        border-radius:12px;
+
+        display:flex;
+
+        flex-direction:column;
+
+        align-items:center;
+
+        justify-content:center;
+
+        color:white;
+
+        font-size:13px;
+
+        gap:10px;
+
+        z-index:500;
+    }
+
+    .map-overlay.hidden{
+        display:none;
+    }
+
+    .spinner{
+
+        width:22px;
+
+        height:22px;
+
+        border:2px solid rgba(255,255,255,.3);
+
+        border-top:2px solid white;
+
+        border-radius:50%;
+
+        animation:spin .8s linear infinite;
+    }
+
+    @keyframes spin{
+
+        to{
+            transform:rotate(360deg);
+        }
+    }
+
+    .map-info{
+
+        margin-top:12px;
+
+        background:rgba(255,255,255,.08);
+
+        border-radius:10px;
+
+        padding:12px 14px;
+
+        font-size:12px;
+
+        color:#ccc;
+
+        line-height:1.9;
+    }
+
+    .map-info span{
+
+        color:white;
+
+        font-weight:600;
+    }
+
+    .confirm-btn{
+
+        width:100%;
+
+        margin-top:12px;
+
+        padding:13px;
+
+        background:#4caf50;
+
+        border:none;
+
+        border-radius:10px;
+
+        color:white;
+
+        font-weight:600;
+
+        font-size:14px;
+
+        cursor:pointer;
+
+        font-family:'Poppins',sans-serif;
+    }
+
+    .confirm-btn:hover{
+        background:#43a047;
+    }
+
+    .confirm-btn:disabled{
+
+        background:#555;
+
+        cursor:not-allowed;
+    }
+
+    /* =========================
+    RESPONSIVE
+    ========================= */
+
+    @media(max-width:500px){
+
+        .container{
+
+            width:92%;
+
+            padding:32px 24px 27px;
+        }
+
+        .brand{
+            font-size:27px;
+        }
+
+        h2{
+            font-size:23px;
+        }
+
+        .logo-box{
+
+            width:62px;
+            height:62px;
+
+            font-size:30px;
+        }
+    }
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     BACKGROUND IMAGES
+========================= -->
+
+<div class="slider">
+
+    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd">
+
+    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5">
+
+    <img src="https://images.unsplash.com/photo-1581092919535-7146ff1a5901">
+
+    <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a">
+
+</div>
+
+<div class="overlay"></div>
+
+
+<!-- =========================
+     PASSWORD VERIFICATION CARD
+========================= -->
+
+<div class="container">
+
+    <!-- Logo -->
+
+    <div class="logo-box">
+        🏗️
+    </div>
+
+
+    <!-- Portal Name -->
+
+    <div class="brand">
+        निर्माण <span class="orange">पोर्टल</span>
+    </div>
+
+    <div class="portal-name">
+        WORKER & OWNER MANAGEMENT PORTAL
+    </div>
+
+
+    <!-- Heading -->
+
+    <h2>
+        Owner Password Verification
+    </h2>
+
+    <p class="subtitle">
+        Enter your password to securely verify your registered
+        owner account and continue.
+    </p>
+
+
+    <!-- IMPORTANT:
+         Form functionality unchanged
+    -->
+
+    <form action="/owner_login" method="POST">
+
+        <div class="input-group">
+
+            <input
+                type="text"
+                name="Enter_otp"
+                placeholder="Enter Your Password"
+                required
+            >
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="login-btn"
+        >
+            🔐 &nbsp; Login Now
+        </button>
+
+    </form>
+
+
+    <div class="divider"></div>
+
+
+    <div class="register-link">
+
+        Don't have an account?
+
+        <a href="/owner_Register">
+            Register Here
+        </a>
+
+    </div>
+
+
+    <div class="security">
+
+        <span>🔒</span>
+        Secure owner verification powered by Nirman Portal
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     EXISTING MAP MODAL
+========================= -->
+
+<div class="map-backdrop" id="mapBackdrop">
+
+    <div class="map-modal">
+
+        <div class="map-modal-header">
+
+            <h3>
+                📍 Your Live Location
+            </h3>
+
+            <button
+                class="close-btn"
+                onclick="closeMap()"
+            >
+                ✕
+            </button>
+
+        </div>
+
+
+        <div style="position:relative;">
+
+            <div id="map"></div>
+
+            <div
+                class="map-overlay"
+                id="mapOverlay"
+            >
+
+                <div class="spinner"></div>
+
+                <span id="overlayMsg">
+                    Browser se location permission allow karo...
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="map-info">
+
+            Lat:
+            <span id="infoLat">--</span>
+
+            &nbsp;|&nbsp;
+
+            Lng:
+            <span id="infoLng">--</span>
+
+            <br>
+
+            Address:
+            <span id="infoAddr">--</span>
+
+        </div>
+
+
+        <button
+            class="confirm-btn"
+            id="confirmBtn"
+            onclick="confirmLocation()"
+            disabled
+        >
+            ✅ Confirm & Save Location
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- Leaflet -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+<script>
+
+var map = null;
+var marker = null;
+var savedLat = null;
+var savedLng = null;
+var mapReady = false;
+
+
+/* Open Map */
+
+function getLocation(){
+
+    document
+        .getElementById('mapBackdrop')
+        .classList
+        .add('active');
+
+    if(!mapReady){
+
+        setTimeout(function(){
+
+            initMap();
+
+        },100);
+
+    }else{
+
+        askGPS();
+
+    }
+}
+
+
+/* Initialize Map */
+
+function initMap(){
+
+    map = L.map('map',{
+        zoomControl:true
+    });
+
+    L.tileLayer(
+        'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+        {
+            attribution:'© OpenStreetMap',
+            maxZoom:19
+        }
+    ).addTo(map);
+
+
+    map.setView(
+        [20.5937,78.9629],
+        5
+    );
+
+
+    map.on('click',function(e){
+
+        placePin(
+            +e.latlng.lat.toFixed(6),
+            +e.latlng.lng.toFixed(6)
+        );
+
+    });
+
+
+    mapReady = true;
+
+    askGPS();
+}
+
+
+/* GPS */
+
+function askGPS(){
+
+    setOverlay(
+        true,
+        'Aapki live location detect ho rahi hai...'
+    );
+
+    document
+        .getElementById('confirmBtn')
+        .disabled = true;
+
+
+    if(!navigator.geolocation){
+
+        setOverlay(
+            true,
+            '❌ Yeh browser geolocation support nahi karta.'
+        );
+
+        return;
+    }
+
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(pos){
+
+            var lat =
+                +pos.coords.latitude.toFixed(6);
+
+            var lng =
+                +pos.coords.longitude.toFixed(6);
+
+            setOverlay(false);
+
+            placePin(lat,lng);
+
+        },
+
+        function(err){
+
+            var msg =
+                '❌ Location access denied. Browser settings mein allow karo.';
+
+            if(err.code === err.TIMEOUT){
+
+                msg =
+                    '⏱ Timeout — dobara try karo.';
+            }
+
+            setOverlay(true,msg);
+
+        },
+
+        {
+            enableHighAccuracy:true,
+            timeout:15000,
+            maximumAge:0
+        }
+
+    );
+}
+
+
+/* Place Pin */
+
+function placePin(lat,lng){
+
+    savedLat = lat;
+    savedLng = lng;
+
+    map.setView(
+        [lat,lng],
+        17
+    );
+
+
+    var icon = L.divIcon({
+
+        html:
+        '<div style="' +
+        'width:14px;' +
+        'height:14px;' +
+        'background:#4caf50;' +
+        'border:3px solid white;' +
+        'border-radius:50%;' +
+        'box-shadow:0 0 0 5px rgba(76,175,80,.35);' +
+        '"></div>',
+
+        className:'',
+
+        iconSize:[14,14],
+
+        iconAnchor:[7,7]
+
+    });
+
+
+    if(marker){
+
+        marker.setLatLng([lat,lng]);
+
+    }else{
+
+        marker =
+            L.marker(
+                [lat,lng],
+                {
+                    icon:icon,
+                    draggable:true
+                }
+            ).addTo(map);
+
+
+        marker.on(
+            'dragend',
+            function(e){
+
+                var p =
+                    e.target.getLatLng();
+
+                placePin(
+                    +p.lat.toFixed(6),
+                    +p.lng.toFixed(6)
+                );
+
+            }
+        );
+
+    }
+
+
+    document.getElementById('infoLat')
+        .textContent = lat;
+
+    document.getElementById('infoLng')
+        .textContent = lng;
+
+    document.getElementById('infoAddr')
+        .textContent =
+        'Address fetch ho raha hai...';
+
+    document.getElementById('confirmBtn')
+        .disabled = false;
+
+
+    fetch(
+        'https://nominatim.openstreetmap.org/reverse?lat='
+        +lat+
+        '&lon='
+        +lng+
+        '&format=json'
+    )
+
+    .then(function(r){
+
+        return r.json();
+
+    })
+
+    .then(function(d){
+
+        document.getElementById('infoAddr')
+            .textContent =
+            d.display_name ||
+            lat+', '+lng;
+
+    })
+
+    .catch(function(){
+
+        document.getElementById('infoAddr')
+            .textContent =
+            lat+', '+lng;
+
+    });
+
+}
+
+
+/* Overlay */
+
+function setOverlay(show,msg){
+
+    var el =
+        document.getElementById('mapOverlay');
+
+    if(show){
+
+        el.classList.remove('hidden');
+
+        if(msg){
+
+            document.getElementById('overlayMsg')
+                .textContent = msg;
+        }
+
+    }else{
+
+        el.classList.add('hidden');
+
+    }
+
+}
+
+
+/* Confirm */
+
+function confirmLocation(){
+
+    if(savedLat === null) return;
+
+    document.getElementById('latitude')
+        .value = savedLat;
+
+    document.getElementById('longitude')
+        .value = savedLng;
+
+
+    var addr =
+        document.getElementById('infoAddr')
+        .textContent;
+
+
+    document.getElementById('location')
+        .value =
+        (addr && addr.indexOf('fetch') === -1)
+        ?
+        addr
+        :
+        'Latitude: '
+        +savedLat+
+        ' | Longitude: '
+        +savedLng;
+
+
+    closeMap();
+
+}
+
+
+/* Close */
+
+function closeMap(){
+
+    document
+        .getElementById('mapBackdrop')
+        .classList
+        .remove('active');
+
+}
+
+</script>
+
+</body>
+</html>

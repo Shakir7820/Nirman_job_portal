@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nirman Portal | Property Owner Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root{
+    --bg:#050b14;
+    --header:#07111f;
+    --sidebar:#07111f;
+    --card:#0c1929;
+    --card-hover:#102238;
+    --border:#203851;
+    --border-soft:#182d44;
+    --orange:#ff7100;
+    --orange-light:#ff8a1f;
+    --white:#ffffff;
+    --text:#edf4fb;
+    --muted:#7894b2;
+    --green:#00e38a;
+    --green-bg:#06291f;
+    --red:#ff515b;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+    min-height:100vh;
+    display:flex;
+    background:
+        radial-gradient(circle at 55% -15%,rgba(255,113,0,.055),transparent 32%),
+        var(--bg);
+    color:var(--text);
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+    width:260px;
+    min-height:100vh;
+    flex-shrink:0;
+    padding:28px 18px;
+    background:var(--sidebar);
+    border-right:1px solid var(--border);
+    position:sticky;
+    top:0;
+    height:100vh;
+}
+
+.logo{
+    padding:0 12px 30px;
+    color:var(--orange);
+    font-size:29px;
+    font-weight:800;
+    letter-spacing:-1px;
+}
+
+.logo-sub{
+    display:block;
+    margin-top:5px;
+    color:#7592af;
+    font-size:9px;
+    font-weight:500;
+    letter-spacing:2.5px;
+}
+
+.menu{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.menu a{
+    min-height:48px;
+    padding:0 15px;
+    display:flex;
+    align-items:center;
+    gap:13px;
+    color:#a8bdd2;
+    text-decoration:none;
+    border:1px solid transparent;
+    border-radius:11px;
+    font-size:13px;
+    font-weight:500;
+    transition:.25s ease;
+}
+
+.menu a i{
+    width:19px;
+    text-align:center;
+    font-size:15px;
+}
+
+.menu a:hover{
+    color:#fff;
+    background:#0d2035;
+    border-color:#1d3a55;
+    transform:translateX(2px);
+}
+
+.menu a.active{
+    color:#fff;
+    background:linear-gradient(135deg,var(--orange),var(--orange-light));
+    border-color:var(--orange);
+    box-shadow:0 9px 22px rgba(255,113,0,.17);
+}
+
+/* ================= MAIN ================= */
+
+.main{
+    flex:1;
+    min-width:0;
+}
+
+.topbar{
+    height:82px;
+    padding:0 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:rgba(7,17,31,.94);
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:50;
+    backdrop-filter:blur(12px);
+}
+
+.topbar h3{
+    color:#dfe9f4;
+    font-size:14px;
+    font-weight:600;
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:5px 9px 5px 5px;
+    border:1px solid var(--border);
+    border-radius:30px;
+    background:#0a1726;
+}
+
+.profile img{
+    width:39px;
+    height:39px;
+    object-fit:cover;
+    border-radius:50%;
+    border:2px solid #31506e;
+}
+
+.profile strong{
+    padding-right:6px;
+    color:#fff;
+    font-size:12px;
+    font-weight:600;
+}
+
+/* ================= CONTENT ================= */
+
+.content{
+    width:min(1250px,calc(100% - 50px));
+    margin:auto;
+    padding:40px 0 60px;
+}
+
+.welcome{
+    margin-bottom:28px;
+}
+
+.welcome h1{
+    color:#fff;
+    font-size:30px;
+    line-height:1.25;
+    font-weight:800;
+    letter-spacing:-.7px;
+}
+
+.welcome h1 span{
+    color:var(--orange);
+}
+
+.welcome::after{
+    content:"Manage your jobs, applicants and hired workers from one place.";
+    display:block;
+    margin-top:8px;
+    color:#6f8ba9;
+    font-size:12px;
+}
+
+/* ================= STAT CARDS ================= */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:18px;
+}
+
+.card{
+    position:relative;
+    overflow:hidden;
+    min-height:155px;
+    padding:23px;
+    background:linear-gradient(145deg,#0d1b2c,#091624);
+    border:1px solid var(--border);
+    border-radius:16px;
+    transition:.28s ease;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    height:3px;
+    background:var(--orange);
+}
+
+.card::after{
+    content:"";
+    position:absolute;
+    width:100px;
+    height:100px;
+    right:-55px;
+    bottom:-55px;
+    border-radius:50%;
+    background:rgba(255,113,0,.05);
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    background:linear-gradient(145deg,#102238,#0b1929);
+    border-color:#31516e;
+    box-shadow:0 16px 35px rgba(0,0,0,.28);
+}
+
+.card-icon{
+    width:43px;
+    height:43px;
+    display:grid;
+    place-items:center;
+    border-radius:11px;
+    background:#12263d;
+    color:var(--orange);
+}
+
+.card-icon i{
+    font-size:18px;
+}
+
+.card h2{
+    margin-top:15px;
+    color:#fff;
+    font-size:29px;
+    font-weight:800;
+}
+
+.card p{
+    margin-top:2px;
+    color:#718ca9;
+    font-size:11px;
+}
+
+/* ================= ACTIONS ================= */
+
+.actions{
+    margin-top:25px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    min-height:44px;
+    padding:0 19px;
+    border:0;
+    border-radius:10px;
+    cursor:pointer;
+    font-family:"Poppins",sans-serif;
+    font-size:12px;
+    font-weight:700;
+    transition:.25s ease;
+}
+
+.btn-orange{
+    color:#fff;
+    background:linear-gradient(135deg,var(--orange),var(--orange-light));
+    box-shadow:0 8px 20px rgba(255,113,0,.16);
+}
+
+.btn-orange:hover{
+    transform:translateY(-2px);
+    box-shadow:0 11px 25px rgba(255,113,0,.24);
+}
+
+.btn-dark{
+    color:#dce8f4;
+    background:#0b1a2b;
+    border:1px solid var(--border);
+}
+
+.btn-dark:hover{
+    color:#fff;
+    background:#102238;
+    border-color:#35536f;
+}
+
+/* ================= TABLE ================= */
+
+.table-box{
+    margin-top:30px;
+    overflow:hidden;
+    background:linear-gradient(145deg,#0c1929,#091624);
+    border:1px solid var(--border);
+    border-radius:16px;
+    box-shadow:0 14px 35px rgba(0,0,0,.18);
+}
+
+.table-header{
+    padding:19px 22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    color:#fff;
+    font-size:16px;
+    font-weight:700;
+    border-bottom:1px solid var(--border-soft);
+}
+
+.table-header::after{
+    content:"Recent Jobs";
+    color:#6786a6;
+    font-size:10px;
+    font-weight:500;
+}
+
+.table-scroll{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    min-width:700px;
+    border-collapse:collapse;
+}
+
+th{
+    background:#0b1929;
+    color:#6f8eae;
+    font-size:10px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:.6px;
+}
+
+th,td{
+    padding:15px 20px;
+    text-align:left;
+}
+
+td{
+    color:#dbe7f2;
+    font-size:11px;
+}
+
+tbody tr{
+    border-top:1px solid var(--border-soft);
+    transition:.2s ease;
+}
+
+tbody tr:hover{
+    background:#0d2034;
+}
+
+.status{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:5px 10px;
+    border:1px solid #12563f;
+    border-radius:999px;
+    background:var(--green-bg);
+    color:var(--green);
+    font-size:9px;
+    font-weight:700;
+}
+
+.status::before{
+    content:"";
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 8px rgba(0,227,138,.6);
+}
+
+.delete-btn{
+    border:1px solid #66262b;
+    border-radius:8px;
+    padding:8px 12px;
+    color:#ff858c;
+    background:#291318;
+    font-family:"Poppins",sans-serif;
+    font-size:10px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s ease;
+}
+
+.delete-btn:hover{
+    color:#fff;
+    background:#b4232d;
+    border-color:#b4232d;
+}
+
+/* ================= MODAL ================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:rgba(0,0,0,.78);
+    backdrop-filter:blur(7px);
+}
+
+.modal-content{
+    width:650px;
+    max-width:100%;
+    max-height:90vh;
+    overflow-y:auto;
+    padding:27px;
+    background:linear-gradient(145deg,#0d1b2c,#081523);
+    border:1px solid #29455f;
+    border-radius:18px;
+    box-shadow:0 25px 70px rgba(0,0,0,.55);
+}
+
+.modal-title-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:22px;
+}
+
+.modal-content h2{
+    color:#fff;
+    font-size:21px;
+    font-weight:800;
+}
+
+.close-btn{
+    width:35px;
+    height:35px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    color:#9cb2c8;
+    background:#0a1726;
+    cursor:pointer;
+}
+
+.close-btn:hover{
+    color:#fff;
+    border-color:#49657f;
+}
+
+.form-label{
+    display:block;
+    margin-bottom:7px;
+    color:#7795b4;
+    font-size:10px;
+    font-weight:600;
+}
+
+.input{
+    width:100%;
+    margin:0 0 15px;
+    padding:12px 13px;
+    outline:none;
+    color:#fff;
+    background:#071423;
+    border:1px solid #203a54;
+    border-radius:9px;
+    font-family:"Poppins",sans-serif;
+    font-size:12px;
+    transition:.2s ease;
+}
+
+.input:focus{
+    border-color:var(--orange);
+    box-shadow:0 0 0 3px rgba(255,113,0,.08);
+}
+
+.input::placeholder{
+    color:#587590;
+}
+
+textarea.input{
+    resize:vertical;
+}
+
+/* ================= FOOTER ================= */
+
+.footer{
+    margin-top:30px;
+    padding-top:18px;
+    border-top:1px solid #14283d;
+    color:#526f8d;
+    text-align:center;
+    font-size:9px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1100px){
+    .cards{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:800px){
+    body{
+        display:block;
+    }
+
+    .sidebar{
+        position:relative;
+        width:100%;
+        height:auto;
+        min-height:auto;
+        padding:16px;
+        border-right:0;
+        border-bottom:1px solid var(--border);
+    }
+
+    .logo{
+        padding:0 6px 15px;
+        margin:0;
+        font-size:25px;
+    }
+
+    .menu{
+        flex-direction:row;
+        overflow-x:auto;
+        padding-bottom:2px;
+    }
+
+    .menu li{
+        flex-shrink:0;
+    }
+
+    .menu a{
+        padding:10px 13px;
+        font-size:11px;
+    }
+
+    .menu a i{
+        font-size:13px;
+    }
+
+    .topbar{
+        height:70px;
+        padding:0 18px;
+    }
+
+    .topbar h3{
+        font-size:12px;
+    }
+
+    .content{
+        width:calc(100% - 28px);
+        padding:28px 0 45px;
+    }
+}
+
+@media(max-width:580px){
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .welcome h1{
+        font-size:25px;
+    }
+
+    .profile strong{
+        display:none;
+    }
+
+    .profile{
+        padding:4px;
+    }
+
+    .actions{
+        display:grid;
+        grid-template-columns:1fr;
+    }
+
+    .actions .btn{
+        width:100%;
+    }
+
+    .modal-content{
+        padding:20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        निर्माण पोर्टल
+        <span class="logo-sub">OWNER MANAGEMENT PORTAL</span>
+    </div>
+
+    <ul class="menu">
+
+        <li>
+            <a class="active" href="#">
+                <i class="fa fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="/owner_applicants">
+                <i class="fa-solid fa-users"></i>
+                <span>Applicants</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="/owner_loginNow">
+                <i class="fa-solid fa-users"></i>
+                <span>More Workers</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="/worker_hired_list">
+                <i class="fa fa-user-check"></i>
+                <span>Workers Hired</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="/">
+                <i class="fa fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+    <div class="topbar">
+
+        <h3>
+            <i class="fa-solid fa-chart-line"></i>
+            &nbsp; Property Owner Dashboard
+        </h3>
+
+        <div class="profile">
+
+            <img
+                src="/{{ owner[1] }}"
+                alt="Owner Photo"
+            >
+
+            <strong>{{ owner[2] }}</strong>
+
+        </div>
+
+    </div>
+
+    <div class="content">
+
+        <div class="welcome">
+
+            <h1>
+                Welcome Back, <span>{{ owner[2] }}</span>
+            </h1>
+
+        </div>
+
+        <!-- ================= STAT CARDS ================= -->
+
+        <div class="cards">
+
+            <div class="card">
+
+                <div class="card-icon">
+                    <i class="fa fa-briefcase"></i>
+                </div>
+
+                <h2>{{jobs_posted}}</h2>
+                <p>Jobs Posted</p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-icon">
+                    <i class="fa fa-list"></i>
+                </div>
+
+                <h2>{{jobs_posted}}</h2>
+                <p>Active Jobs</p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-icon">
+                    <i class="fa fa-users"></i>
+                </div>
+
+                <h2>{{ total_applicants }}</h2>
+                <p>Applicants</p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-icon">
+                    <i class="fa fa-user-check"></i>
+                </div>
+
+                <h2>{{owner_workerhire_count}}</h2>
+                <p>Workers Hired</p>
+
+            </div>
+
+        </div>
+
+        <!-- ================= ACTIONS ================= -->
+
+        <div class="actions">
+
+            <button
+                class="btn btn-orange"
+                onclick="openModal()"
+            >
+                <i class="fa-solid fa-plus"></i>
+                &nbsp; Post New Job
+            </button>
+
+            <button
+                class="btn btn-dark"
+                onclick="window.location.href='/owner_applicants'"
+            >
+                <i class="fa-solid fa-users"></i>
+                &nbsp; View Applicants
+            </button>
+
+        </div>
+
+        <!-- ================= RECENT JOBS ================= -->
+
+        <div class="table-box">
+
+            <div class="table-header">
+                Recent Jobs
+            </div>
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Job</th>
+                            <th>Location</th>
+                            <th>Salary</th>
+                            <th>Status</th>
+                            <th>Delete Post</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for job in jobs %}
+
+                    <tr>
+
+                        <td>{{ job[1] }}</td>
+
+                        <td>
+                            <i class="fa-solid fa-location-dot" style="color:#ff7100"></i>
+                            &nbsp;{{ job[2] }}
+                        </td>
+
+                        <td>
+                            <strong style="color:#00e38a">
+                                ₹{{ job[4] }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            <span class="status">Active</span>
+                        </td>
+
+                        <td>
+
+                            <form
+                                action="{{ url_for('delete_post') }}"
+                                method="POST"
+                            >
+
+                                <input
+                                    type="hidden"
+                                    name="job_id"
+                                    value="{{ job[0] }}"
+                                >
+
+                                <button
+                                    type="submit"
+                                    class="delete-btn"
+                                >
+                                    <i class="fa-solid fa-trash"></i>
+                                    &nbsp; Delete
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <div class="footer">
+            © Nirman Portal • Construction Workforce Management System
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= MODAL ================= -->
+
+<div class="modal" id="jobModal">
+
+    <div class="modal-content">
+
+        <div class="modal-title-row">
+
+            <h2>
+                <i
+                    class="fa-solid fa-briefcase"
+                    style="color:#ff7100"
+                ></i>
+                &nbsp; Post New Job
+            </h2>
+
+            <button
+                type="button"
+                class="close-btn"
+                onclick="closeModal()"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <form
+            action="/owner_profiledash_jobpost"
+            method="POST"
+        >
+
+            <label class="form-label">Job Title</label>
+
+            <input
+                class="input"
+                placeholder="Enter job title"
+                name="Job_Title"
+            >
+
+            <label class="form-label">Job Location</label>
+
+            <input
+                class="input"
+                placeholder="Enter job location"
+                name="job_Location"
+            >
+
+            <label class="form-label">Mobile Number</label>
+
+            <input
+                class="input"
+                placeholder="Enter mobile number"
+                name="mobile_number"
+            >
+
+            <label class="form-label">Salary / Daily Wage</label>
+
+            <input
+                class="input"
+                placeholder="Enter salary"
+                name="Salary"
+            >
+
+            <label class="form-label">Employer / Company Name</label>
+
+            <input
+                class="input"
+                placeholder="Enter company name"
+                name="companyName"
+            >
+
+            <label class="form-label">Job Description</label>
+
+            <textarea
+                class="input"
+                rows="5"
+                placeholder="Enter job description"
+                name="Job_Description"
+            ></textarea>
+
+            <button
+                type="submit"
+                class="btn btn-orange"
+                style="width:100%"
+            >
+                <i class="fa-solid fa-paper-plane"></i>
+                &nbsp; Post Job
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+/* ================= MODAL FUNCTIONALITY ================= */
+
+function openModal(){
+    document.getElementById("jobModal").style.display="flex";
+}
+
+function closeModal(){
+    document.getElementById("jobModal").style.display="none";
+}
+
+window.onclick=function(e){
+
+    let modal=document.getElementById("jobModal");
+
+    if(e.target===modal){
+        modal.style.display="none";
+    }
+
+}
+
+document.addEventListener("keydown",function(e){
+
+    if(e.key==="Escape"){
+        closeModal();
+    }
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Owners | Nirman Portal</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#050b13;
+    color:white;
+}
+
+
+/* ================= HEADER ================= */
+
+.header{
+
+    height:110px;
+
+    background:#071321;
+
+    border-bottom:1px solid #1c3043;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:0 50px;
+}
+
+
+/* LOGO */
+
+.logo{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.logo h1{
+
+    font-size:38px;
+
+    color:#ff7100;
+
+    font-weight:700;
+
+    line-height:1;
+}
+
+.logo p{
+
+    font-size:9px;
+
+    letter-spacing:3px;
+
+    color:#6990b2;
+
+    margin-top:8px;
+
+}
+
+
+/* HEADER BUTTONS */
+
+.header-buttons{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:350px;
+
+}
+
+.header-btn{
+
+    text-decoration:none;
+
+    color:white;
+
+    background:#0b1b2b;
+
+    border:1px solid #244159;
+
+    padding:11px 18px;
+
+    border-radius:9px;
+
+    font-size:12px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.header-btn:hover{
+
+    border-color:#ff7100;
+
+    color:#ff7100;
+
+}
+
+.header-btn i{
+
+    margin-right:7px;
+
+}
+
+
+/* ================= MAIN ================= */
+
+.container{
+
+    width:100%;
+
+    max-width:1310px;
+
+    margin:45px auto;
+
+}
+
+
+/* TITLE */
+
+.title h1{
+
+    font-size:34px;
+
+    font-weight:700;
+
+}
+
+.title h1 span{
+
+    color:#ff7100;
+
+}
+
+.title p{
+
+    margin-top:8px;
+
+    color:#6790b4;
+
+    font-size:13px;
+
+}
+
+
+/* ================= SECTION ================= */
+
+.section-top{
+
+    margin-top:35px;
+
+    margin-bottom:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+}
+
+.section-top h2{
+
+    font-size:18px;
+
+}
+
+.section-top h2 span{
+
+    color:#ff7100;
+
+}
+
+
+/* STATUS */
+
+.active-owner{
+
+    background:#06372b;
+
+    border:1px solid #0b654c;
+
+    color:#00df98;
+
+    padding:9px 17px;
+
+    border-radius:20px;
+
+    font-size:15px;
+
+    font-weight:600;
+
+}
+
+.active-owner i{
+
+    font-size:15px;
+
+    margin-right:6px;
+
+}
+
+
+/* ================= TABLE ================= */
+
+.table-box{
+
+    background:#091827;
+
+    border:1px solid #1d354b;
+
+    border-top:2px solid #ff7100;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+}
+
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+
+/* TABLE HEADER */
+
+thead{
+
+    background:#0a1928;
+
+}
+
+th{
+
+    text-align:left;
+
+    padding:16px 15px;
+
+    color:#7190ad;
+
+    font-size:9px;
+
+    letter-spacing:1px;
+
+    font-weight:600;
+
+}
+
+
+/* TABLE DATA */
+
+td{
+
+    padding:15px;
+
+    border-top:1px solid #1c3144;
+
+    font-size:11px;
+
+    color:#c6d5e1;
+
+}
+
+tbody tr{
+
+    transition:.3s;
+
+}
+
+tbody tr:hover{
+
+    background:#0d2032;
+
+}
+
+
+/* ================= PHOTO ================= */
+
+.owner-photo{
+
+    width:50px;
+
+    height:50px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:2px solid #ff7100;
+
+    background:#102336;
+
+}
+
+
+/* ================= NAME ================= */
+
+.owner-name{
+
+    color:white;
+
+    font-weight:600;
+
+    font-size:15px;
+
+}
+
+.owner-id{
+
+    color:#66829b;
+
+    font-size:9px;
+
+    margin-top:3px;
+
+}
+
+
+/* ================= MOBILE ================= */
+
+.mobile{
+
+    color:#bcd0df;
+
+}
+
+.mobile i{
+
+    color:#75a1c5;
+
+    margin-right:6px;
+
+}
+
+
+/* ================= EMAIL ================= */
+
+.email{
+
+    color:#82a9c9;
+
+    font-size:10px;
+
+}
+
+
+/* ================= LOCATION ================= */
+
+.location{
+
+    color:#c6d5e1;
+
+}
+
+.location i{
+
+    color:#ff7100;
+
+    margin-right:5px;
+
+}
+
+
+/* ================= DATE ================= */
+
+.date{
+
+    color:#8ea8bd;
+
+    white-space:nowrap;
+
+    font-size:10px;
+
+}
+
+
+/* ================= ACTION ================= */
+
+.actions{
+
+    display:flex;
+
+    gap:8px;
+
+}
+
+.actions{
+    display:flex;
+    align-items:center;
+}
+
+.delete-btn{
+
+    border:none;
+
+    color:#ff6464;
+
+    background:#32151a;
+
+    border:1px solid #743039;
+
+    padding:9px 14px;
+
+    border-radius:7px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    font-family:'Poppins',sans-serif;
+
+    font-size:10px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.delete-btn:hover{
+
+    background:#552027;
+
+    border-color:#ff6464;
+
+}
+
+
+/* EDIT */
+
+.edit-btn{
+
+    color:#4db7ff;
+
+    background:#08263b;
+
+    border:1px solid #165276;
+
+}
+
+.edit-btn:hover{
+
+    background:#0c405f;
+
+}
+
+
+/* DELETE */
+
+.delete-btn{
+
+    color:#ff6464;
+
+    background:#32151a;
+
+    border:1px solid #743039;
+
+}
+
+.delete-btn:hover{
+
+    background:#552027;
+
+}
+
+
+/* ================= EMPTY ================= */
+
+.empty{
+
+    text-align:center;
+
+    padding:70px 20px;
+
+    color:#69849d;
+
+}
+
+.empty i{
+
+    font-size:40px;
+
+    color:#ff7100;
+
+    margin-bottom:15px;
+
+}
+
+.empty h3{
+
+    color:#dce7ef;
+
+    font-size:16px;
+
+    margin-bottom:5px;
+
+}
+
+.empty p{
+
+    font-size:11px;
+
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1100px){
+
+    .header-buttons{
+
+        gap:20px;
+
+    }
+
+    .container{
+
+        padding:0 20px;
+
+    }
+
+    .table-box{
+
+        overflow-x:auto;
+
+    }
+
+    table{
+
+        min-width:1200px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+
+
+    <div class="logo">
+
+        <h1>निर्माण पोर्टल</h1>
+
+        <p>OWNER MANAGEMENT PORTAL</p>
+
+    </div>
+
+
+    <div class="header-buttons">
+
+
+        <a href="/" class="header-btn">
+
+            <i class="fas fa-arrow-left"></i>
+
+            Home
+
+        </a>
+
+        <a href="{{ url_for('AdminCRM.admincrm') }}"
+           class="header-btn">
+
+            <i class="fas fa-arrow-left"></i>
+
+            Dashboard
+
+        </a>
+
+
+    </div>
+
+</header>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="container">
+
+
+    <!-- TITLE -->
+
+    <div class="title">
+
+        <h1>
+            External <span>Works</span>
+        </h1>
+
+        <p>
+            Manage all External Works of Nirman Portal
+        </p>
+
+    </div>
+
+
+
+    <!-- SECTION -->
+
+    <div class="section-top">
+
+
+        <h2>
+            External Work <span>List</span>
+        </h2>
+
+
+        <div class="active-owner">
+
+            <i class="fas fa-circle"></i>
+
+            {{ ExternalWorkCount }} External works
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ================= TABLE ================= -->
+
+    <div class="table-box">
+
+        <table>
+
+
+            <thead>
+
+                <tr>
+
+                    <th>EXTERNAL WORK</th>
+
+                    <th>REQUIRED WORKER</th>
+
+                    <th>MOBILE NO</th>
+
+                    <th>MESSAGE OR OTHER INFORMATION</th>
+
+                    <th>DELETE</TH>
+                </tr>
+
+            </thead>
+
+
+
+            <tbody>
+
+
+            {% if ExternalWork %}
+
+
+                {% for work in ExternalWork %}
+
+
+                <tr>
+
+
+                    <!-- NAME -->
+
+                    <td>
+
+                        <div class="owner-name">
+
+                            {{ work[3] }}
+
+                        </div>
+
+
+                    </td>
+
+
+
+                    <!-- MOBILE -->
+
+                    <td>
+
+                        <div class="mobile">
+
+                            {{ work[3] }}
+
+                        </div>
+
+                    </td>
+
+
+
+                    <!-- EMAIL -->
+
+                    <td>
+
+                        <div class="email">
+
+                            {{ work[2] }}
+
+                        </div>
+
+                    </td>
+
+
+
+                    <!-- STATE -->
+
+                    <td>
+
+                        <div class="location">
+
+                            {{ work[4] }}
+
+                        </div>
+
+                    </td>
+
+                    <td>
+                    <form method="POST"
+                        action="{{ url_for('Admin_Extcount_Delete.admin_extcount_delete') }}">
+
+                        <input type="hidden" name="id" value="{{ work[0] }}">
+
+                        <button type="submit"
+                                class="delete-btn"
+                                title="Delete">
+
+                            <i class="fas fa-trash"></i>
+                            Delete
+
+                        </button>
+
+                    </form>
+                    </td>
+
+
+
+                    
+
+
+
+
+                </tr>
+
+
+                {% endfor %}
+
+
+            {% else %}
+
+
+                <tr>
+
+                    <td colspan="9">
+
+                        <div class="empty">
+
+                            <i class="fas fa-building"></i>
+
+                            <h3>
+                                No Exter work.
+                            </h3>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+
+            {% endif %}
+
+
+            </tbody>
+
+
+        </table>
+
+    </div>
+
+
+</main>
+
+
+</body>
+
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nirman Portal - Email Not Registered</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@600;700&display=swap');
+
+  :root{
+    --bg-dark:#0a0f18;
+    --card-bg:#141d2c;
+    --card-bg-2:#0e1622;
+    --orange:#ff7a1a;
+    --orange-2:#ffab5c;
+    --orange-glow:rgba(255,122,26,0.35);
+    --text-light:#f1f4f8;
+    --text-muted:#8d96a5;
+    --text-dim:#5d6779;
+    --border-col:#243347;
+    --error-red:#ff5c5c;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  body{
+    font-family:'Plus Jakarta Sans', 'Noto Sans Devanagari', Arial, sans-serif;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:
+      radial-gradient(ellipse 800px 500px at 15% -5%, rgba(255,122,26,0.10), transparent 55%),
+      radial-gradient(ellipse 600px 400px at 90% 100%, rgba(255,154,64,0.06), transparent 50%),
+      linear-gradient(180deg, #060a10, #0a0f18 40%, #0a0f18);
+    padding:24px;
+    position:relative;
+    overflow:hidden;
+  }
+
+  /* faint structural grid, evokes a site plan without competing with the card */
+  body::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(ellipse 900px 700px at 50% 40%, black, transparent 75%);
+            mask-image:radial-gradient(ellipse 900px 700px at 50% 40%, black, transparent 75%);
+    pointer-events:none;
+  }
+
+  @keyframes riseIn{
+    from{ opacity:0; transform:translateY(14px) scale(0.985); }
+    to{ opacity:1; transform:translateY(0) scale(1); }
+  }
+  @keyframes pulseRing{
+    0%,100%{ box-shadow:0 0 0 0 rgba(255,92,92,0.28); }
+    50%{ box-shadow:0 0 0 10px rgba(255,92,92,0); }
+  }
+
+  .card{
+    position:relative;
+    width:100%;
+    max-width:428px;
+    background:linear-gradient(165deg, var(--card-bg), var(--card-bg-2) 75%);
+    border:1px solid var(--border-col);
+    border-radius:22px;
+    padding:44px 34px 34px;
+    box-shadow:
+      0 30px 80px -20px rgba(0,0,0,0.65),
+      0 10px 30px -10px rgba(0,0,0,0.5),
+      inset 0 1px 0 rgba(255,255,255,0.04);
+    overflow:hidden;
+    animation:riseIn 0.55s cubic-bezier(.2,.8,.2,1) both;
+  }
+
+  .card::before{
+    content:"";
+    position:absolute;
+    top:0;left:0;right:0;
+    height:3px;
+    background:linear-gradient(90deg, transparent, var(--orange), var(--orange-2), var(--orange), transparent);
+  }
+
+  .card::after{
+    content:"";
+    position:absolute;
+    top:-120px; left:50%;
+    width:280px; height:220px;
+    background:radial-gradient(ellipse, var(--orange-glow), transparent 70%);
+    transform:translateX(-50%);
+    opacity:0.5;
+    pointer-events:none;
+  }
+
+  .logo-wrap{
+    display:flex;
+    justify-content:center;
+    margin-bottom:22px;
+    position:relative;
+  }
+
+  .logo{
+    width:60px;
+    height:60px;
+    border-radius:17px;
+    background:linear-gradient(150deg, var(--orange), #ff5216);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:
+      0 10px 26px -6px var(--orange-glow),
+      inset 0 1px 0 rgba(255,255,255,0.25),
+      inset 0 -6px 12px rgba(0,0,0,0.15);
+    position:relative;
+  }
+  .logo svg{ width:28px; height:28px; position:relative; z-index:1; }
+
+  .brand{
+    text-align:center;
+    font-family:'Noto Sans Devanagari', sans-serif;
+    font-size:25px;
+    font-weight:700;
+    letter-spacing:0.2px;
+    margin-bottom:5px;
+    color:var(--text-light);
+  }
+  .brand span{
+    background:linear-gradient(90deg, var(--orange), var(--orange-2));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  .subtitle{
+    text-align:center;
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:2px;
+    color:var(--text-dim);
+    text-transform:uppercase;
+    margin-bottom:34px;
+  }
+
+  .status-icon{
+    display:flex;
+    justify-content:center;
+    margin-bottom:22px;
+  }
+  .status-icon .circle{
+    width:72px;
+    height:72px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, rgba(255,92,92,0.18), rgba(255,92,92,0.06));
+    border:1.5px solid rgba(255,92,92,0.3);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    animation:pulseRing 2.6s ease-in-out infinite;
+  }
+  .status-icon svg{ width:32px; height:32px; }
+
+  h1{
+    text-align:center;
+    font-size:21px;
+    font-weight:700;
+    letter-spacing:-0.2px;
+    color:var(--text-light);
+    margin-bottom:11px;
+  }
+
+  .desc{
+    text-align:center;
+    font-size:13.5px;
+    line-height:1.65;
+    color:var(--text-muted);
+    padding:0 6px;
+  }
+  .desc.tight{ margin-bottom:2px; }
+  .desc.bottom{ margin-bottom:26px; }
+
+  .email-chip{
+    display:block;
+    text-align:center;
+    font-size:13px;
+    font-weight:600;
+    font-family:'Plus Jakarta Sans', monospace;
+    color:var(--orange-2);
+    background:rgba(255,122,26,0.07);
+    border:1px solid rgba(255,122,26,0.18);
+    border-radius:9px;
+    padding:8px 14px;
+    margin:10px auto 22px;
+    max-width:100%;
+    width:fit-content;
+    word-break:break-all;
+  }
+
+  .btn{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:15px 20px;
+    border-radius:13px;
+    border:none;
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-size:14.5px;
+    font-weight:700;
+    letter-spacing:0.1px;
+    cursor:pointer;
+    text-decoration:none;
+    transition:transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s ease, filter .18s ease;
+  }
+
+  .btn-primary{
+    background:linear-gradient(90deg, var(--orange), #ff9640);
+    color:#0a0f18;
+    box-shadow:0 12px 26px -8px var(--orange-glow), inset 0 1px 0 rgba(255,255,255,0.3);
+    margin-bottom:12px;
+  }
+  .btn-primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 16px 32px -8px rgba(255,122,26,0.45), inset 0 1px 0 rgba(255,255,255,0.35);
+    filter:brightness(1.03);
+  }
+  .btn-primary:active{ transform:translateY(0); }
+
+  .btn-secondary{
+    background:rgba(255,255,255,0.02);
+    color:var(--text-light);
+    border:1px solid var(--border-col);
+  }
+  .btn-secondary:hover{
+    border-color:var(--orange);
+    color:var(--orange-2);
+    background:rgba(255,122,26,0.04);
+  }
+
+  .divider{
+    border:none;
+    border-top:1px solid var(--border-col);
+    margin:26px 0 18px;
+  }
+
+  .footer-link{
+    text-align:center;
+    font-size:13.5px;
+    color:var(--text-muted);
+  }
+  .footer-link a{
+    color:var(--orange-2);
+    font-weight:700;
+    text-decoration:none;
+    position:relative;
+  }
+  .footer-link a:hover{ text-decoration:underline; }
+
+  .secure-note{
+    text-align:center;
+    font-size:10.5px;
+    color:var(--text-dim);
+    margin-top:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    letter-spacing:0.2px;
+  }
+  .secure-note .lock{ color:#3ddc84; font-size:11px; }
+
+  @media (max-width:480px){
+    .card{ padding:36px 24px 28px; border-radius:18px; }
+    h1{ font-size:19px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="logo-wrap">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 20V10L12 4L20 10V20" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M9 20V13H15V20" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="brand">निर्माण <span>पोर्टल</span></div>
+    <div class="subtitle">Worker &amp; Owner Management Portal</div>
+
+    <div class="status-icon">
+      <div class="circle">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10" stroke="#ff5c5c" stroke-width="2"/>
+          <path d="M12 8V13" stroke="#ff5c5c" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="12" cy="16" r="1" fill="#ff5c5c"/>
+        </svg>
+      </div>
+    </div>
+
+    <h1>Email Not Registered</h1>
+    <p class="desc tight">We couldn't find an owner account linked to</p>
+    <span class="email-chip">{{ owner_email1 }}</span>
+    <p class="desc bottom">Please check the email address and try again, or create a new owner account to get started.</p>
+
+    <a href="/owner_Register" class="btn btn-primary">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 5V19M5 12H19" stroke="#0a0f18" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      Register New Account
+    </a>
+
+    <a href="/owner_login" class="btn btn-secondary">Try Another Email</a>
+
+    <hr class="divider">
+
+    <div class="footer-link">
+      Need help? <a href="#">Contact Support</a>
+    </div>
+
+    <div class="secure-note">
+      <span class="lock">&#128274;</span> Secure verification powered by Nirman Portal
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration Successful | Nirman Portal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        :root {
+            --orange: #ff7900;
+            --orange2: #ff951f;
+            --navy: #071625;
+            --navy2: #091c2e;
+            --border: #24415c;
+            --muted: #6f8ca8;
+            --white: #f7fbff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 25px 15px;
+
+            background: #030b13;
+
+            color: var(--white);
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+
+        /* ===============================
+           BACKGROUND
+        =============================== */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+        }
+
+        .background img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            filter:
+                brightness(.48)
+                saturate(.85);
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(2,9,16,.84),
+                    rgba(3,13,23,.62),
+                    rgba(2,9,16,.84)
+                ),
+
+                linear-gradient(
+                    180deg,
+                    rgba(3,11,20,.30),
+                    rgba(3,11,20,.86)
+                );
+        }
+
+
+        /* ===============================
+           CARD
+        =============================== */
+
+        .success-card {
+            width: 100%;
+            max-width: 470px;
+
+            padding: 38px 40px 30px;
+
+            background: rgba(6,22,37,.95);
+
+            border: 1px solid var(--border);
+
+            border-radius: 24px;
+
+            text-align: center;
+
+            position: relative;
+
+            box-shadow:
+                0 30px 80px rgba(0,0,0,.58),
+                0 0 0 1px rgba(255,255,255,.02);
+
+            backdrop-filter: blur(12px);
+
+            overflow: hidden;
+        }
+
+
+        /* Orange top line */
+
+        .success-card::before {
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: 7%;
+            right: 7%;
+
+            height: 3px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    var(--orange),
+                    transparent
+                );
+
+            box-shadow:
+                0 0 18px rgba(255,121,0,.55);
+        }
+
+
+        /* ===============================
+           PORTAL ICON
+        =============================== */
+
+        .portal-icon {
+            width: 68px;
+            height: 68px;
+
+            margin: 3px auto 13px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 18px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--orange),
+                    #ff5c1f
+                );
+
+            color: white;
+
+            font-size: 28px;
+
+            box-shadow:
+                0 10px 25px rgba(255,121,0,.28);
+        }
+
+
+        /* ===============================
+           PORTAL NAME
+        =============================== */
+
+        .portal-name {
+            font-size: 34px;
+            font-weight: 800;
+
+            line-height: 1.2;
+
+            letter-spacing: -.5px;
+        }
+
+        .portal-name span {
+            color: var(--orange);
+        }
+
+
+        /* ===============================
+           SUBTITLE
+        =============================== */
+
+        .subtitle {
+            color: var(--muted);
+
+            font-size: 10px;
+
+            font-weight: 600;
+
+            letter-spacing: 3px;
+
+            margin-top: 8px;
+
+            margin-bottom: 32px;
+        }
+
+
+        /* ===============================
+           SUCCESS ICON
+        =============================== */
+
+        .success-icon {
+            width: 82px;
+            height: 82px;
+
+            margin: 0 auto 22px;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(47,205,126,.10);
+
+            border: 1px solid rgba(47,205,126,.32);
+
+            box-shadow:
+                0 0 30px rgba(47,205,126,.10);
+        }
+
+        .success-icon i {
+            font-size: 39px;
+            color: #42d98b;
+        }
+
+
+        /* ===============================
+           HEADING
+        =============================== */
+
+        h1 {
+            font-size: 27px;
+
+            font-weight: 700;
+
+            line-height: 1.4;
+
+            color: #ffffff;
+
+            margin-bottom: 13px;
+        }
+
+
+        /* ===============================
+           MESSAGE
+        =============================== */
+
+        .message {
+            max-width: 350px;
+
+            margin: auto;
+
+            color: #8fa4b7;
+
+            font-size: 13px;
+
+            line-height: 1.8;
+        }
+
+        .message strong {
+            color: var(--orange);
+        }
+
+
+        /* ===============================
+           SUCCESS BOX
+        =============================== */
+
+        .success-message {
+            margin-top: 24px;
+
+            padding: 14px 16px;
+
+            display: flex;
+            align-items: center;
+
+            gap: 11px;
+
+            text-align: left;
+
+            background: rgba(47,205,126,.06);
+
+            border: 1px solid rgba(47,205,126,.20);
+
+            border-radius: 11px;
+        }
+
+        .success-message i {
+            color: #42d98b;
+            font-size: 17px;
+        }
+
+        .success-message span {
+            color: #b6c7d5;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+
+        /* ===============================
+           BUTTONS
+        =============================== */
+
+        .button-row {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 11px;
+
+            margin-top: 24px;
+        }
+
+
+        /* HOME */
+
+        .home-btn {
+            height: 54px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 7px;
+
+            text-decoration: none;
+
+            border-radius: 11px;
+
+            border: 1px solid var(--border);
+
+            background: #061626;
+
+            color: #9ab0c2;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            transition: .25s ease;
+        }
+
+        .home-btn:hover {
+            color: white;
+
+            border-color: var(--orange);
+
+            background: rgba(255,121,0,.08);
+
+            transform: translateY(-2px);
+        }
+
+
+        /* LOGIN */
+
+        .login-btn {
+            height: 54px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 7px;
+
+            text-decoration: none;
+
+            border-radius: 11px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--orange),
+                    var(--orange2)
+                );
+
+            color: white;
+
+            font-size: 13px;
+
+            font-weight: 800;
+
+            box-shadow:
+                0 10px 25px rgba(255,121,0,.20);
+
+            transition: .25s ease;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 14px 30px rgba(255,121,0,.32);
+        }
+
+
+        /* ===============================
+           SECURITY
+        =============================== */
+
+        .security-note {
+            border-top: 1px solid #263d50;
+
+            margin-top: 25px;
+
+            padding-top: 18px;
+
+            color: #48677f;
+
+            font-size: 10px;
+        }
+
+        .security-note i {
+            color: var(--orange);
+
+            margin-right: 5px;
+        }
+
+
+        /* ===============================
+           MOBILE
+        =============================== */
+
+        @media(max-width: 500px) {
+
+            body {
+                padding: 20px 12px;
+            }
+
+            .success-card {
+                padding: 32px 22px 25px;
+
+                border-radius: 20px;
+            }
+
+            .portal-name {
+                font-size: 30px;
+            }
+
+            .subtitle {
+                font-size: 8px;
+                letter-spacing: 2px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .button-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- ===============================
+         BACKGROUND
+    =============================== -->
+
+    <div class="background">
+
+        <img
+            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=2000&q=85"
+            alt="Construction Background">
+
+    </div>
+
+    <div class="overlay"></div>
+
+
+    <!-- ===============================
+         SUCCESS CARD
+    =============================== -->
+
+    <div class="success-card">
+
+
+        <!-- Portal Icon -->
+
+        <div class="portal-icon">
+
+            <i class="fa-solid fa-helmet-safety"></i>
+
+        </div>
+
+
+        <!-- Portal Name -->
+
+        <div class="portal-name">
+
+            निर्माण <span>पोर्टल</span>
+
+        </div>
+
+
+        <div class="subtitle">
+
+            WORKER & OWNER MANAGEMENT PORTAL
+
+        </div>
+
+
+        <!-- Success Icon -->
+
+        <div class="success-icon">
+
+            <i class="fa-solid fa-check"></i>
+
+        </div>
+
+
+        <!-- Heading -->
+
+        <h1>
+
+            Registration Successful!
+
+        </h1>
+
+
+        <!-- Message -->
+
+        <p class="message">
+
+            Your owner account has been created
+            <strong>successfully.</strong>
+
+            Welcome to निर्माण पोर्टल.
+            You can now login and start
+            hiring workers.
+
+        </p>
+
+
+        <!-- Success Information -->
+
+        <div class="success-message">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            <span>
+                Your account is ready. Login to access
+                your owner dashboard.
+            </span>
+
+        </div>
+
+
+        <!-- ===============================
+             BUTTONS
+             LINKS SAME RAKHNA
+        =============================== -->
+
+        <div class="button-row">
+
+
+            <!-- HOME -->
+
+            <a href="/" class="home-btn">
+
+                <i class="fa-solid fa-house"></i>
+
+                Home
+
+            </a>
+
+
+            <!-- LOGIN -->
+
+            <a href="/owner_email_send_successfully"
+               class="login-btn">
+
+                <i class="fa-solid fa-right-to-bracket"></i>
+
+                Login Now
+
+            </a>
+
+
+        </div>
+
+
+        <!-- Security -->
+
+        <div class="security-note">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            Secure account management powered by Nirman Portal
+
+        </div>
+
+
+    </div>
+
+
+</body>
+</html>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Worker Hire Successful | Nirman Portal</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root{
+    --orange:#ff7900;
+    --orange2:#ff951f;
+    --green:#00d084;
+    --navy:#061524;
+    --navy2:#091c2e;
+    --border:#24415c;
+    --muted:#7893aa;
+    --text:#f7fbff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    color:var(--text);
+    background:#030b13;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:35px 20px;
+    position:relative;
+}
+
+/* ================= BACKGROUND SLIDER ================= */
+
+.bg{
+    position:fixed;
+    inset:-35px;
+    z-index:-3;
+    overflow:hidden;
+    transition:transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+.bg-image{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0;
+    filter:brightness(.48) saturate(.85);
+    transform:scale(1.06);
+    transition:opacity 1.4s ease-in-out;
+}
+
+.bg-image.active{
+    opacity:1;
+    animation:bgZoom 7s ease-in-out infinite alternate;
+}
+
+@keyframes bgZoom{
+    from{transform:scale(1.04);}
+    to{transform:scale(1.13);}
+}
+
+.bg-overlay{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    background:
+        linear-gradient(90deg,rgba(2,9,16,.84),rgba(3,13,23,.62),rgba(2,9,16,.84)),
+        linear-gradient(180deg,rgba(3,11,20,.28),rgba(3,11,20,.86));
+    pointer-events:none;
+}
+
+.bg-glow{
+    position:fixed;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    background:rgba(255,121,0,.08);
+    filter:blur(100px);
+    top:-190px;
+    right:-120px;
+    z-index:-1;
+    pointer-events:none;
+}
+
+/* ================= MAIN CARD ================= */
+
+.container{
+    width:100%;
+    max-width:1000px;
+}
+
+.success-card{
+    background:rgba(6,22,37,.95);
+    border:1px solid var(--border);
+    border-radius:24px;
+    padding:36px 38px 30px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.58),
+        0 0 0 1px rgba(255,255,255,.02);
+    backdrop-filter:blur(12px);
+}
+
+.success-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:7%;
+    right:7%;
+    height:3px;
+    background:linear-gradient(90deg,transparent,var(--orange),transparent);
+    box-shadow:0 0 18px rgba(255,121,0,.55);
+}
+
+/* ================= SUCCESS HEADER ================= */
+
+.portal-brand{
+    text-align:center;
+    margin-bottom:26px;
+}
+
+.portal-icon{
+    width:54px;
+    height:54px;
+    margin:0 auto 12px;
+    border:1px solid #6b421e;
+    border-radius:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#0d263d;
+    color:var(--orange);
+    font-size:21px;
+}
+
+.portal-brand h2{
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    color:#c7d8e6;
+}
+
+.portal-brand h2 span{
+    color:var(--orange);
+}
+
+.header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.success-icon{
+    width:92px;
+    height:92px;
+    margin:0 auto 17px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:42px;
+    background:rgba(0,208,132,.13);
+    border:2px solid var(--green);
+    box-shadow:
+        0 0 0 7px rgba(0,208,132,.07),
+        0 0 35px rgba(0,208,132,.16);
+    animation:successPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes successPulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.04);}
+}
+
+.header h1{
+    font-size:30px;
+    font-weight:800;
+    margin-bottom:8px;
+    color:#f7fbff;
+}
+
+.header h1 span{
+    color:var(--orange);
+}
+
+.header p{
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.7;
+    max-width:690px;
+    margin:auto;
+}
+
+/* ================= INFORMATION BOXES ================= */
+
+
+
+.card{
+    background:#071827;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:22px;
+    position:relative;
+    overflow:hidden;
+    transition:.3s ease;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:4px;
+    height:100%;
+    background:var(--orange);
+}
+
+.card:hover{
+    transform:translateY(-3px);
+    border-color:#355875;
+    box-shadow:0 12px 28px rgba(0,0,0,.24);
+}
+
+.card h3{
+    color:#f1f7fc;
+    font-size:14px;
+    margin-bottom:16px;
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.card h3 i{
+    color:var(--orange);
+}
+
+.info-row{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:10px 0;
+    border-top:1px solid rgba(36,65,92,.55);
+}
+
+.info-row:first-of-type{
+    border-top:none;
+}
+
+.info-row .row-icon{
+    width:32px;
+    height:32px;
+    min-width:32px;
+    border-radius:9px;
+    background:#0d263d;
+    color:#7391aa;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+}
+
+.info-row .label{
+    color:#6e8ba4;
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:.6px;
+    display:block;
+    margin-bottom:2px;
+}
+
+.info-row .value{
+    color:#e7f0f6;
+    font-size:12px;
+    font-weight:600;
+}
+
+.info-row .value.green{
+    color:var(--green);
+}
+
+.status{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:5px 10px;
+    border-radius:20px;
+    background:rgba(0,208,132,.09);
+    border:1px solid rgba(0,208,132,.22);
+    color:var(--green);
+    font-size:10px;
+    font-weight:700;
+}
+
+.status-dot{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--green);
+}
+
+/* ================= PAYMENT MESSAGE ================= */
+
+.payment-note{
+    margin-top:18px;
+    padding:13px 16px;
+    border-radius:11px;
+    border:1px solid rgba(0,208,132,.16);
+    background:rgba(0,208,132,.05);
+    color:#7fa18f;
+    text-align:center;
+    font-size:10px;
+}
+
+.payment-note i{
+    color:var(--green);
+    margin-right:5px;
+}
+
+/* ================= BUTTONS ================= */
+
+.buttons{
+    margin-top:25px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.btn{
+    height:52px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:9px;
+    text-decoration:none;
+    color:#fff;
+    border-radius:10px;
+    font-size:13px;
+    font-weight:700;
+    transition:.25s ease;
+}
+
+.dashboard{
+    background:linear-gradient(135deg,var(--orange),var(--orange2));
+    box-shadow:0 10px 24px rgba(255,121,0,.18);
+}
+
+.dashboard:hover{
+    transform:translateY(-2px);
+    box-shadow:0 14px 30px rgba(255,121,0,.30);
+}
+
+.jobs{
+    background:#0c2338;
+    border:1px solid var(--border);
+}
+
+.jobs:hover{
+    background:#102d47;
+    border-color:#3b5e79;
+    transform:translateY(-2px);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:700px){
+
+    body{
+        padding:18px 12px;
+        align-items:flex-start;
+    }
+
+    .success-card{
+        margin:15px 0;
+        padding:28px 18px 22px;
+        border-radius:19px;
+    }
+
+    .header h1{
+        font-size:24px;
+    }
+
+    
+
+    .buttons{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background photos -->
+<div class="bg" id="background">
+
+    <img class="bg-image active"
+         src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=2000&q=85"
+         alt="Construction">
+
+    <img class="bg-image"
+         src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=2000&q=85"
+         alt="Construction">
+
+    <img class="bg-image"
+         src="https://images.unsplash.com/photo-1581092919535-7146ff1a5901?auto=format&fit=crop&w=2000&q=85"
+         alt="Construction">
+
+    <img class="bg-image"
+         src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=2000&q=85"
+         alt="Construction">
+
+</div>
+
+<div class="bg-overlay"></div>
+<div class="bg-glow"></div>
+
+
+<div class="container">
+
+    <div class="success-card">
+
+        <!-- Nirman Portal Branding -->
+        <div class="portal-brand">
+
+            <div class="portal-icon">
+                <i class="fa-solid fa-helmet-safety"></i>
+            </div>
+
+            <h2>
+                NIRMAN <span>PORTAL</span>
+            </h2>
+
+        </div>
+
+
+        <!-- Success Header -->
+        <div class="header">
+
+            <div class="success-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h1>
+                Worker <span>Hired Successfully</span>
+            </h1>
+
+            <p>
+                The worker has been hired successfully. The hiring information
+                has been saved in the Nirman Portal database.
+            </p>
+
+        </div>
+
+        <div class="payment-note">
+            <i class="fa-solid fa-shield-halved"></i>
+            Hiring information has been securely saved in Nirman Portal.
+        </div>
+
+
+        <!-- Same original links/functionality -->
+        <div class="buttons">
+
+            <a href="/owner_loginNow" class="btn jobs">
+                <i class="fa-solid fa-briefcase"></i>
+                More workers
+            </a>
+
+            <a href="/owner_profiledash" class="btn dashboard">
+                <i class="fa-solid fa-gauge-high"></i>
+                Go to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* Background image slider */
+const bgImages = document.querySelectorAll(".bg-image");
+const background = document.getElementById("background");
+
+let currentImage = 0;
+
+setInterval(function(){
+
+    bgImages[currentImage].classList.remove("active");
+
+    currentImage =
+        (currentImage + 1) % bgImages.length;
+
+    bgImages[currentImage].classList.add("active");
+
+},5000);
+
+
+/* Background hover / mouse parallax */
+document.addEventListener("mousemove",function(e){
+
+    const x =
+        (e.clientX / window.innerWidth - .5) * 14;
+
+    const y =
+        (e.clientY / window.innerHeight - .5) * 10;
+
+    background.style.transform =
+        `translate3d(${x}px,${y}px,0) scale(1.03)`;
+
+});
+
+document.addEventListener("mouseleave",function(){
+
+    background.style.transform =
+        "translate3d(0,0,0) scale(1.03)";
+
+});
+
+</script>
+
+</body>
+</html>

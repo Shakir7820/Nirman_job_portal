@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Invalid Password | Nirman Portal</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background:
+                linear-gradient(
+                    rgba(3, 16, 27, 0.78),
+                    rgba(3, 16, 27, 0.78)
+                ),
+                url("construction-bg.jpg");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+
+            color: white;
+        }
+
+
+        /* =========================
+           MAIN CARD
+        ========================= */
+
+        .password-card {
+
+            width: 440px;
+            min-height: 620px;
+
+            padding: 40px 38px 30px;
+
+            background: rgba(5, 25, 40, 0.96);
+
+            border: 1px solid rgba(255, 255, 255, 0.18);
+
+            border-radius: 28px;
+
+            position: relative;
+
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, 0.55);
+
+            text-align: center;
+        }
+
+
+        /* Orange top line */
+
+        .password-card::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: 53px;
+            right: 53px;
+
+            height: 4px;
+
+            background: linear-gradient(
+                90deg,
+                #ff9800,
+                #ff5a1f
+            );
+
+            border-radius: 0 0 10px 10px;
+        }
+
+
+        /* =========================
+           LOGO
+        ========================= */
+
+        .logo-box {
+
+            width: 70px;
+            height: 70px;
+
+            margin: 2px auto 12px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: linear-gradient(
+                145deg,
+                #ff9d00,
+                #ff5b1f
+            );
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 8px 25px rgba(255, 111, 0, 0.35);
+        }
+
+        .logo-box i {
+            font-size: 31px;
+            color: white;
+        }
+
+
+        /* =========================
+           PORTAL NAME
+        ========================= */
+
+        .portal-name {
+
+            font-size: 38px;
+            font-weight: 800;
+
+            margin-bottom: 2px;
+        }
+
+        .portal-name .orange {
+            color: #ff8500;
+        }
+
+
+        .tagline {
+
+            font-size: 10px;
+            letter-spacing: 4px;
+
+            color: #718ba2;
+
+            font-weight: 600;
+
+            margin-bottom: 38px;
+        }
+
+
+        /* =========================
+           ERROR ICON
+        ========================= */
+
+        .error-icon {
+
+            width: 80px;
+            height: 80px;
+
+            margin: 0 auto 22px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: rgba(255, 76, 76, 0.12);
+
+            border: 1px solid rgba(255, 90, 90, 0.35);
+
+            box-shadow:
+                0 0 25px rgba(255, 70, 70, 0.12);
+        }
+
+        .error-icon i {
+
+            font-size: 35px;
+
+            color: #ff6464;
+        }
+
+
+        /* =========================
+           HEADING
+        ========================= */
+
+        h1 {
+
+            font-size: 27px;
+
+            font-weight: 700;
+
+            margin-bottom: 12px;
+
+            color: #ffffff;
+        }
+
+
+        .message {
+
+            color: #8fa4b7;
+
+            font-size: 13px;
+
+            line-height: 1.8;
+
+            max-width: 330px;
+
+            margin: 0 auto 28px;
+        }
+
+
+        .message strong {
+
+            color: #ff8b00;
+        }
+
+
+        /* =========================
+           ERROR BOX
+        ========================= */
+
+        .error-box {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 14px 16px;
+
+            margin-bottom: 22px;
+
+            text-align: left;
+
+            background: rgba(255, 72, 72, 0.08);
+
+            border: 1px solid rgba(255, 92, 92, 0.30);
+
+            border-radius: 12px;
+        }
+
+        .error-box i {
+
+            color: #ff6464;
+
+            font-size: 17px;
+        }
+
+        .error-box span {
+
+            font-size: 12px;
+
+            color: #c6d1db;
+
+            line-height: 1.5;
+        }
+
+
+        /* =========================
+           TRY AGAIN BUTTON
+        ========================= */
+
+        .try-again-btn {
+    width: 100%;
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-decoration: none;
+
+    border-radius: 13px;
+    border: none;
+
+    color: white;
+    font-family: "Poppins", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+
+    background: linear-gradient(
+        90deg,
+        #ff9800,
+        #ff5a1f
+    );
+
+    box-shadow: 0 8px 22px rgba(255, 107, 0, 0.25);
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.try-again-btn:hover {
+    transform: translateY(-2px);
+}
+
+
+        /* =========================
+           BACK BUTTON
+        ========================= */
+
+        .back-btn {
+
+            width: 100%;
+
+            height: 52px;
+
+            margin-top: 12px;
+
+            border-radius: 12px;
+
+            border: 1px solid #29465c;
+
+            background: transparent;
+
+            color: #91a6b8;
+
+            font-family: "Poppins", sans-serif;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.25s ease;
+        }
+
+        .back-btn i {
+
+            margin-right: 8px;
+        }
+
+        .back-btn:hover {
+
+            color: white;
+
+            border-color: #ff8500;
+
+            background: rgba(255, 133, 0, 0.07);
+        }
+
+
+        /* =========================
+           DIVIDER
+        ========================= */
+
+        .divider {
+
+            height: 1px;
+
+            background: #263d50;
+
+            margin: 25px 0 18px;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer {
+
+            color: #71889c;
+
+            font-size: 11px;
+        }
+
+        .footer i {
+
+            color: #ff9700;
+
+            margin-right: 7px;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 520px) {
+
+            body {
+                padding: 20px;
+            }
+
+            .password-card {
+
+                width: 100%;
+
+                padding: 35px 25px 25px;
+
+                min-height: auto;
+            }
+
+            .portal-name {
+                font-size: 32px;
+            }
+
+            .tagline {
+                font-size: 8px;
+                letter-spacing: 3px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <div class="password-card">
+
+
+        <!-- LOGO -->
+
+        <div class="logo-box">
+            <i class="fa-solid fa-trowel-bricks"></i>
+        </div>
+
+
+        <!-- PORTAL NAME -->
+
+        <div class="portal-name">
+            निर्माण<span class="orange"> पोर्टल</span>
+        </div>
+
+        <div class="tagline">
+            WORKER & OWNER MANAGEMENT PORTAL
+        </div>
+
+
+        <!-- ERROR ICON -->
+
+        <div class="error-icon">
+            <i class="fa-solid fa-lock"></i>
+        </div>
+
+
+        <!-- HEADING -->
+
+        <h1>
+            Invalid Password
+        </h1>
+
+
+        <p class="message">
+            The password you entered is
+            <strong>{{ Enter_otp1 }}</strong>.
+            Please check your password and try again.
+        </p>
+
+
+        <!-- ERROR MESSAGE -->
+
+        <div class="error-box">
+
+            <i class="fa-solid fa-circle-exclamation"></i>
+
+            <span>
+                Incorrect password. Please enter your
+                registered owner account password.
+            </span>
+
+        </div>
+
+
+        <!-- TRY AGAIN -->
+
+        <a href="/worker_login" class="try-again-btn">
+            <i class="fa-solid fa-rotate-left"></i>
+            Try Again
+        </a>
+
+        
+
+
+        <!-- BACK BUTTON -->
+
+        <button class="back-btn"
+                onclick="window.location.href='/'">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back 
+
+        </button>
+
+
+        <!-- DIVIDER -->
+
+        <div class="divider"></div>
+
+
+        <!-- FOOTER -->
+
+        <div class="footer">
+
+            <i class="fa-solid fa-lock"></i>
+
+            Secure owner verification powered by Nirman Portal
+
+        </div>
+
+
+    </div>
+
+
+</body>
+</html>

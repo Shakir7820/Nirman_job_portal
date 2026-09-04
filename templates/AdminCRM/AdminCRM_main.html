@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nirman Portal | Admin CRM</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#06111f;
+    color:#ffffff;
+}
+
+/* =========================================
+   LAYOUT
+========================================= */
+
+.dashboard{
+    display:flex;
+    min-height:100vh;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar{
+    width:282px;
+    min-height:100vh;
+    background:#091727;
+    border-right:1px solid #1b2a3d;
+    padding:18px 16px;
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    z-index:1000;
+}
+
+/* LOGO */
+
+.logo{
+    height:80px;
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:0 13px 18px;
+    border-bottom:1px solid #1c2b3d;
+}
+
+.logo-box{
+    width:48px;
+    height:48px;
+    background:#ff810d;
+    border-radius:13px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:22px;
+    color:#ffffff;
+    box-shadow:0 8px 20px rgba(255,129,13,.15);
+}
+
+.logo-content h2{
+    font-size:20px;
+    font-weight:700;
+    color:#ffffff;
+    white-space:nowrap;
+}
+
+.logo-content h2 span{
+    color:#ff810d;
+}
+
+.logo-content p{
+    color:#657d99;
+    font-size:8px;
+    letter-spacing:2px;
+    margin-top:2px;
+}
+
+/* MENU TITLE */
+
+.menu-title{
+    color:#68819d;
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:1.5px;
+    margin:29px 14px 11px;
+}
+
+/* MENU */
+
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:#8fa5bd;
+    height:48px;
+    border-radius:10px;
+    padding:0 18px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    font-size:13px;
+    transition:.25s;
+}
+
+.menu a i{
+    width:17px;
+    text-align:center;
+    font-size:13px;
+}
+
+.menu a:hover{
+    color:#ffffff;
+    background:#111f30;
+}
+
+.menu a.active{
+    color:#ff8a19;
+    background:rgba(255,129,13,.14);
+}
+
+.menu a.active i{
+    color:#ff8a19;
+}
+
+/* SIDEBAR FOOTER */
+
+.sidebar-bottom{
+    position:absolute;
+    left:16px;
+    right:16px;
+    bottom:18px;
+}
+
+.sidebar-bottom a{
+    text-decoration:none;
+    color:#8fa5bd;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    padding:12px 18px;
+    font-size:13px;
+}
+
+.sidebar-bottom a:hover{
+    color:#ff810d;
+}
+
+/* =========================================
+   MAIN
+========================================= */
+
+.main{
+    margin-left:282px;
+    width:calc(100% - 282px);
+    min-height:100vh;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header{
+    height:70px;
+    border-bottom:1px solid #1a293b;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 34px;
+    background:#071321;
+}
+
+.header-title h1{
+    font-size:24px;
+    font-weight:700;
+}
+
+.header-title p{
+    color:#6d86a3;
+    font-size:11px;
+    margin-top:2px;
+}
+
+.admin-profile{
+    display:flex;
+    align-items:center;
+    gap:13px;
+}
+
+.admin-avatar{
+    width:43px;
+    height:43px;
+    border-radius:50%;
+    background:#ff810d;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:16px;
+    font-weight:600;
+}
+
+.admin-info strong{
+    display:block;
+    font-size:12px;
+}
+
+.admin-info span{
+    color:#66809d;
+    font-size:10px;
+}
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.content{
+    padding:31px 34px;
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-bottom:28px;
+}
+
+.stat-card{
+    min-height:144px;
+    background:#0b1a2a;
+    border:1px solid #1c2c40;
+    border-radius:16px;
+    padding:21px;
+    position:relative;
+    overflow:hidden;
+    transition:.25s;
+}
+
+.stat-card:hover{
+    transform:translateY(-3px);
+    border-color:#2c4058;
+}
+
+.stat-card::after{
+    content:"";
+    position:absolute;
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:rgba(255,255,255,.05);
+    right:-10px;
+    bottom:-20px;
+}
+
+.stat-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.stat-title{
+    color:#7090b0;
+    font-size:11px;
+    text-transform:uppercase;
+}
+
+.stat-icon{
+    width:44px;
+    height:44px;
+    border-radius:11px;
+    background:rgba(255,129,13,.10);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:17px;
+}
+
+.worker-icon{
+    color:#ffb04d;
+}
+
+.owner-icon{
+    color:#75b9ff;
+}
+
+.job-icon{
+    color:#d68cff;
+}
+
+.hired-icon{
+    color:#ffcf52;
+}
+
+.stat-card h2{
+    font-size:29px;
+    margin-top:8px;
+    letter-spacing:.5px;
+}
+
+.growth{
+    color:#18d88a;
+    font-size:9px;
+    margin-top:5px;
+}
+
+/* =========================================
+   MAIN GRID
+========================================= */
+
+.main-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1.65fr) minmax(320px,.95fr);
+    gap:20px;
+}
+
+/* =========================================
+   PANEL
+========================================= */
+
+.panel{
+    background:#0b1a2a;
+    border:1px solid #1c2c40;
+    border-radius:16px;
+    overflow:hidden;
+}
+
+.panel-header{
+    height:87px;
+    padding:20px 22px;
+    border-bottom:1px solid #1d2c3e;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.panel-title h3{
+    font-size:14px;
+}
+
+.panel-title p{
+    color:#65809e;
+    font-size:10px;
+    margin-top:5px;
+}
+
+.view-all{
+    color:#7893af;
+    text-decoration:none;
+    font-size:10px;
+}
+
+.view-all:hover{
+    color:#ff810d;
+}
+
+/* =========================================
+   WORK REQUEST
+========================================= */
+
+.work-item{
+    margin:0 10px;
+    padding:25px 16px;
+    border-bottom:1px solid #1b2b3d;
+    position:relative;
+}
+
+.work-item:last-child{
+    border-bottom:none;
+}
+
+.work-top{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+}
+
+.company{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.company-logo{
+    width:43px;
+    height:43px;
+    border-radius:10px;
+    background:#12263c;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#ff9b28;
+    font-size:17px;
+}
+
+.company-info h4{
+    font-size:13px;
+}
+
+.company-info span{
+    display:block;
+    color:#66809c;
+    font-size:9px;
+    margin-top:4px;
+}
+
+.status{
+    padding:8px 13px;
+    border-radius:25px;
+    font-size:9px;
+    font-weight:600;
+}
+
+.pending{
+    background:#222a30;
+    color:#ffae29;
+}
+
+.shared{
+    background:#0b2945;
+    color:#45aaff;
+}
+
+.progress{
+    background:#211e43;
+    color:#b985ff;
+}
+
+.work-title{
+    font-size:14px;
+    margin-top:15px;
+}
+
+.location{
+    color:#738ba4;
+    font-size:10px;
+    margin-top:6px;
+}
+
+.location i{
+    color:#ff5578;
+    margin-right:5px;
+}
+
+.work-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:18px;
+}
+
+.wage{
+    color:#ff8c12;
+    font-size:12px;
+    font-weight:600;
+}
+
+.work-btn{
+    background:transparent;
+    border:1px solid #a55d16;
+    color:#ff941e;
+    border-radius:8px;
+    padding:8px 13px;
+    font-size:9px;
+    cursor:pointer;
+    font-family:inherit;
+    transition:.2s;
+}
+
+.work-btn:hover{
+    background:#ff810d;
+    color:#ffffff;
+}
+
+/* =========================================
+   AVAILABLE WORKERS
+========================================= */
+
+.worker-panel-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.search{
+    width:166px;
+    height:38px;
+    border-radius:8px;
+    border:1px solid #26394d;
+    background:#091727;
+    color:white;
+    outline:none;
+    padding:0 12px;
+    font-family:inherit;
+    font-size:9px;
+}
+
+.search::placeholder{
+    color:#5d748e;
+}
+
+.worker-list{
+    padding:10px 10px 0;
+}
+
+.worker-row{
+    min-height:70px;
+    border-bottom:1px solid #1b2b3d;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 12px;
+}
+
+.worker-person{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.worker-avatar{
+    width:41px;
+    height:41px;
+    border-radius:50%;
+    background:#183651;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#ffffff;
+    font-size:12px;
+    font-weight:600;
+}
+
+.worker-details h4{
+    font-size:11px;
+}
+
+.worker-details p{
+    color:#7190ac;
+    font-size:8px;
+    margin-top:4px;
+}
+
+.online{
+    color:#1cdb91;
+    font-size:7px;
+    margin-right:4px;
+}
+
+.view-btn{
+    background:#091727;
+    border:1px solid #26394d;
+    color:#86a2be;
+    padding:7px 11px;
+    border-radius:7px;
+    font-family:inherit;
+    font-size:8px;
+    cursor:pointer;
+}
+
+.view-btn:hover{
+    border-color:#ff810d;
+    color:#ff810d;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width:1200px){
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .main-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:800px){
+
+    .sidebar{
+        width:75px;
+        padding:18px 9px;
+    }
+
+    .logo{
+        padding:0 0 18px;
+        justify-content:center;
+    }
+
+    .logo-content{
+        display:none;
+    }
+
+    .menu-title{
+        display:none;
+    }
+
+    .menu a{
+        justify-content:center;
+        padding:0;
+    }
+
+    .menu a span{
+        display:none;
+    }
+
+    .sidebar-bottom span{
+        display:none;
+    }
+
+    .sidebar-bottom a{
+        justify-content:center;
+        padding:12px;
+    }
+
+    .main{
+        margin-left:75px;
+        width:calc(100% - 75px);
+    }
+
+    .header{
+        padding:0 20px;
+    }
+
+    .admin-info{
+        display:none;
+    }
+
+    .content{
+        padding:20px;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .header-title h1{
+        font-size:19px;
+    }
+
+    .panel-header{
+        height:auto;
+        min-height:80px;
+    }
+
+    .worker-panel-header{
+        gap:10px;
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .search{
+        width:100%;
+    }
+
+    .work-top{
+        gap:10px;
+    }
+
+    .status{
+        padding:6px 9px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="dashboard">
+
+<!-- =====================================================
+     SIDEBAR
+====================================================== -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-box">
+            <i class="fas fa-helmet-safety"></i>
+        </div>
+
+        <div class="logo-content">
+
+            <h2>
+                Nirman <span>Portal</span>
+            </h2>
+
+            <p>ADMIN CRM</p>
+
+        </div>
+
+    </div>
+
+
+    <div class="menu-title">
+        MAIN MENU
+    </div>
+
+
+    <nav class="menu">
+
+        <!-- Dashboard -->
+        <a href="#" class="active">
+            <i class="fas fa-table-cells"></i>
+            <span>Dashboard</span>
+        </a>
+
+
+        <!-- Workers -->
+        <a href="{{ url_for('Admin_workerlist.adminworkerlist') }}">
+            <i class="fas fa-person"></i>
+            <span>Workers</span>
+        </a>
+
+        <a href="{{ url_for('Admin_ownerlist.adminownerlist') }}">
+            <i class="fas fa-building"></i>
+            <span>Owners</span>
+        </a>
+
+
+        <!-- Jobs -->
+        <a href="/Admin_jobcountlist">
+            <i class="fas fa-briefcase"></i>
+            <span>Jobs</span>
+        </a>
+
+
+        <!-- External Work -->
+        <a href="/Admin_countExternalwork">
+            <i class="fas fa-briefcase-medical"></i>
+            <span>External Work</span>
+        </a>
+
+
+        <!-- Shared Work -->
+        <a href="/owner_login">
+            <i class="fas fa-share-nodes"></i>
+            <span>Shared Work</span>
+        </a>
+
+
+        <!-- Applications -->
+        <a href="/Admin_appliedjoblist/">
+            <i class="fas fa-file-lines"></i>
+            <span>Applications</span>
+        </a>
+
+
+        <!-- Hired Workers -->
+        <a href="/Admin_hiredworkerlist/">
+            <i class="fas fa-user-check"></i>
+            <span>Hired Workers</span>
+        </a>
+    </nav>
+
+
+    <div class="menu-title">
+        SYSTEM
+    </div>
+
+
+    <nav class="menu">
+
+        <a href="/">
+            <i class="fas fa-arrow-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+
+    </nav>
+
+
+    <div class="sidebar-bottom">
+
+        <a href="/">
+            <i class="fas fa-arrow-left"></i>
+            <span>Back to Portal</span>
+        </a>
+
+    </div>
+
+</aside>
+
+<!-- =====================================================
+     MAIN
+====================================================== -->
+
+<main class="main">
+
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="header-title">
+
+        <h1>Admin CRM Dashboard</h1>
+
+        <p>
+            Workforce & External Work Management
+        </p>
+
+    </div>
+
+
+    <div class="admin-profile">
+
+        <div class="admin-avatar">
+            A
+        </div>
+
+        <div class="admin-info">
+
+            <strong>Administrator</strong>
+
+            <span>
+                System Admin
+            </span>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- CONTENT -->
+
+<div class="content">
+
+
+<!-- =====================================================
+     STATISTICS
+====================================================== -->
+
+<section class="stats">
+
+
+    <!-- WORKERS -->
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+
+            <div>
+
+                <div class="stat-title">
+                    Total Workers
+                </div>
+
+                <h2>{{total_worker1}}</h2>
+
+                <div class="growth">
+                    ↑ 12.5% this month
+                </div>
+
+            </div>
+
+            <div class="stat-icon worker-icon">
+                👷
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- OWNERS -->
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+
+            <div>
+
+                <div class="stat-title">
+                    Total Owners
+                </div>
+
+                <h2>{{total_owner1}}</h2>
+
+                <div class="growth">
+                    ↑ 8.2% this month
+                </div>
+
+            </div>
+
+            <div class="stat-icon owner-icon">
+                🏢
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JOBS -->
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+
+            <div>
+
+                <div class="stat-title">
+                    Active Jobs
+                </div>
+
+                <h2>{{active_job1}}</h2>
+
+                <div class="growth">
+                    ↑ 6.4% this week
+                </div>
+
+            </div>
+
+            <div class="stat-icon job-icon">
+                💼
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- HIRED -->
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+
+            <div>
+
+                <div class="stat-title">
+                    Hired Workers
+                </div>
+
+                <h2>{{hired_worker1}}</h2>
+
+                <div class="growth">
+                    ↑ 15.8% this month
+                </div>
+
+            </div>
+
+            <div class="stat-icon hired-icon">
+                🤝
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+
+            <div>
+
+                <div class="stat-title">
+                    Worker Applied Job
+                </div>
+
+                <h2>{{applied_job1}}</h2>
+
+                <div class="growth">
+                    ↑ 15.8% this month
+                </div>
+
+            </div>
+
+            <div class="stat-icon hired-icon">
+                📝
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+
+            <div>
+
+                <div class="stat-title">
+                    External work
+                </div>
+
+                <h2>{{ ExternalWorkCount }}</h2>
+
+                <div class="growth">
+                    ↑ 25.8% this month
+                </div>
+
+            </div>
+
+            <div class="stat-icon hired-icon">
+                📝
+            </div>
+
+        </div>
+
+    </div>
+
+
+</section>
+
+
+
+
+</div>
+
+</div>
+
+</main>
+
+</div>
+
+</body>
+</html>
