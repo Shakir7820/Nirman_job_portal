@@ -62,7 +62,7 @@ app.config['MAIL_USE_TLS'] = True
 app.config['MAIL_USE_SSL'] = False
 
 app.config['MAIL_USERNAME'] = 'ccoshakir@gmail.com'
-app.config['MAIL_PASSWORD'] = 'vcwxbmjhpctnyhsa'
+app.config['MAIL_PASSWORD'] = ''
 
 mail = Mail(app)
 
