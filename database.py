@@ -1,3 +1,35 @@
-from flask_mysqldb import MySQL
+
+import pymysql
+from flask import current_app, g
+
+
+class MySQL:
+    def init_app(self, app):
+        app.teardown_appcontext(self.close_connection)
+
+    @property
+    def connection(self):
+        if "mysql_connection" not in g:
+            config = current_app.config
+
+            options = config.get("MYSQL_CUSTOM_OPTIONS", {}).copy()
+
+            g.mysql_connection = pymysql.connect(
+                host=config["MYSQL_HOST"],
+                port=int(config.get("MYSQL_PORT", 3306)),
+                user=config["MYSQL_USER"],
+                password=config["MYSQL_PASSWORD"],
+                database=config["MYSQL_DB"],
+                cursorclass=pymysql.cursors.Cursor,
+                **options
+            )
+
+        return g.mysql_connection
+
+    def close_connection(self, exception=None):
+        connection = g.pop("mysql_connection", None)
+        if connection is not None:
+            connection.close()
+
 
 mysql = MySQL()

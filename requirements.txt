@@ -1,4 +1,4 @@
 Flask
 Flask-Mail
-Flask-MySQLdb
 python-dotenv
+PyMySQL

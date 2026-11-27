@@ -1,14 +1,14 @@
 from flask import Flask, render_template, request, session, redirect, flash
 from flask_mail import Mail, Message
 import random
-from flask_mysqldb import MySQL
 from werkzeug.utils import secure_filename
 import os
 from flask import redirect, url_for
-import MySQLdb
+import pymysql
 from database import mysql
 from dotenv import load_dotenv
 load_dotenv()
+
 
 app = Flask(__name__)
 app.secret_key = os.getenv("SECRET_KEY")
@@ -604,7 +604,7 @@ def owner_applicants():
     if not owner_email:
         return redirect("/owner_login")
 
-    cur = mysql.connection.cursor(MySQLdb.cursors.DictCursor)
+    cur = mysql.connection.cursor(pymysql.cursors.DictCursor)
 
     cur.execute("""
         SELECT
@@ -1551,7 +1551,7 @@ def worker_applied_jobs():
     if not worker_id:
         return redirect("/worker_login")
 
-    cursor = mysql.connection.cursor(MySQLdb.cursors.DictCursor)
+    cursor = mysql.connection.cursor(pymysql.cursors.DictCursor)
 
     query = """
         SELECT
@@ -1607,7 +1607,7 @@ def reject_worker():
     if not owner_email:
         return redirect('/owner_login')
 
-    cur = mysql.connection.cursor(MySQLdb.cursors.DictCursor)
+    cur = mysql.connection.cursor(pymysql.cursors.DictCursor)
 
     try:
 
@@ -1682,7 +1682,7 @@ def hire_worker():
     if not owner_email:
         return redirect('/owner_login')
 
-    cur = mysql.connection.cursor(MySQLdb.cursors.DictCursor)
+    cur = mysql.connection.cursor(pymysql.cursors.DictCursor)
 
     try:
 
