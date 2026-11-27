@@ -1,6 +1,13 @@
 venv/
-env/
 __pycache__/
-*.pyc
 .env
-instance/
+.env.*
+ca.pem
+*.pyc
+.vercel/
+
+static/uploads_owner/
+static/uploads_worker/
+static/uploads_worker_aadhar/
+static/uploads_worker/shakirpass*
+static/uploads_worker/fees_receipt*

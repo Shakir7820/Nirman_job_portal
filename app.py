@@ -7,9 +7,11 @@ import os
 from flask import redirect, url_for
 import MySQLdb
 from database import mysql
+from dotenv import load_dotenv
+load_dotenv()
 
 app = Flask(__name__)
-app.secret_key = "nirmanportal123"
+app.secret_key = os.getenv("SECRET_KEY")
 
 #==========================================blueprints====================================================
 
@@ -42,13 +44,19 @@ app.register_blueprint(Admin_hiredelete12)
 
 
 
-# ===================================== Mysql configration =======================================================
+# ===================================== MySQL Configuration =====================================
 
-app.config['MYSQL_HOST'] = '127.0.0.1'
-app.config['MYSQL_PORT'] = 3306
-app.config['MYSQL_USER'] = 'root'
-app.config['MYSQL_PASSWORD'] = 'Shakir@7820'
-app.config['MYSQL_DB'] = 'nirman_portal_db'
+app.config['MYSQL_HOST'] = os.getenv('MYSQL_HOST')
+app.config['MYSQL_PORT'] = int(os.getenv('MYSQL_PORT', 3306))
+app.config['MYSQL_USER'] = os.getenv('MYSQL_USER')
+app.config['MYSQL_PASSWORD'] = os.getenv('MYSQL_PASSWORD')
+app.config['MYSQL_DB'] = os.getenv('MYSQL_DB')
+
+app.config['MYSQL_CUSTOM_OPTIONS'] = {
+    'ssl': {
+        'ca': os.path.join(os.path.dirname(__file__), 'ca.pem')
+    }
+}
 
 mysql.init_app(app)
 
@@ -62,7 +70,7 @@ app.config['MAIL_USE_TLS'] = True
 app.config['MAIL_USE_SSL'] = False
 
 app.config['MAIL_USERNAME'] = 'ccoshakir@gmail.com'
-app.config['MAIL_PASSWORD'] = ''
+app.config['MAIL_PASSWORD'] = 'vcwxbmjhpctnyhsa'
 
 mail = Mail(app)
 
@@ -162,10 +170,13 @@ def owner_login():
 
 #======================================== owner password send on Email successfull ====================================
 
-otp = random.randint(100000, 999999)
+import secrets
+
 @app.route('/owner_email_send_successfully', methods=['POST'])
 def send_email():
+
     owner_email = request.form.get('owner_email')
+
     if not owner_email:
         return "Email is required", 400
 
@@ -178,7 +189,12 @@ def send_email():
     cur.close()
 
     if receive_email_from_database:
-        session['otp'] = str(otp)
+
+        # Generate a new 6-digit OTP for every request
+        otp = str(secrets.randbelow(900000) + 100000)
+
+        # Store OTP and email in session
+        session['otp'] = otp
         session['owner_email'] = owner_email
 
         msg = Message(
@@ -186,16 +202,21 @@ def send_email():
             sender=app.config['MAIL_USERNAME'],
             recipients=[owner_email]
         )
-        msg.body = f"Your Nirman Portal Password is : {otp}"
+
+        msg.body = f"Your Nirman Portal OTP is: {otp}"
+
         mail.send(msg)
 
         return render_template('owner_otp.html')
-    else:
-        return render_template("owner_emailNotregister.html", owner_email1=owner_email)
 
+    else:
+        return render_template(
+            "owner_emailNotregister.html",
+            owner_email1=owner_email
+        )
 
 #======================================= woner Enter Password receied from Email ======================================
-
+otp = random.randint(100000, 999999)
 @app.route('/owner_login', methods=['POST'])
 def owner_otpR():
 
@@ -372,7 +393,7 @@ def owner_profiledash():
 
         cur.execute("""
             SELECT COUNT(*)
-            FROM owner_workerHire_by_id
+            FROM owner_workerhire_by_id
             WHERE owner_id=%s
         """, (owner_id,))
 
@@ -449,7 +470,7 @@ def worker_hired_list():
                 w.*,
                 COALESCE(wh.status, 'pending') AS hiring_status
 
-            FROM owner_workerHire_by_id h
+            FROM owner_workerhire_by_id h
 
             JOIN worker_registration w
                 ON CAST(h.worker_id AS UNSIGNED) = w.worker_id
@@ -475,7 +496,7 @@ def worker_hired_list():
 
             AND h.workerHire_id = (
                 SELECT MAX(h2.workerHire_id)
-                FROM owner_workerHire_by_id h2
+                FROM owner_workerhire_by_id h2
                 WHERE h2.owner_id = h.owner_id
                 AND h2.worker_id = h.worker_id
             )
@@ -520,7 +541,7 @@ def owner_dashboard():
     # Workers Hired Count
     cur.execute("""
         SELECT COUNT(*)
-        FROM owner_workerHire_by_id
+        FROM owner_workerhire_by_id
         WHERE owner_id=%s
     """, (owner_id,))
     owner_workerhire_count = cur.fetchone()[0]
@@ -541,7 +562,7 @@ def delete_hired_worker(workerHire_id):
     cur = mysql.connection.cursor()
 
     cur.execute(
-        "DELETE FROM owner_workerHire_by_id WHERE workerHire_id=%s",
+        "DELETE FROM owner_workerhire_by_id WHERE workerHire_id=%s",
         (workerHire_id,)
     )
 
@@ -690,11 +711,11 @@ def worker_hire_successful():
 
         # =====================================
         # OLD TABLE
-        # owner_workerHire_by_id
+        # owner_workerhire_by_id
         # =====================================
 
         cur.execute("""
-            INSERT INTO owner_workerHire_by_id
+            INSERT INTO owner_workerhire_by_id
             (
                 worker_id,
                 owner_id
