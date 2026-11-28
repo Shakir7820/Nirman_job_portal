@@ -1,10 +1,24 @@
 
+import os
+import base64
 import pymysql
 from flask import current_app, g
 
 
 class MySQL:
     def init_app(self, app):
+        ca_b64 = os.getenv("MYSQL_SSL_CA_B64")
+
+        if ca_b64:
+            ca_path = "/tmp/aiven-ca.pem"
+
+            with open(ca_path, "wb") as ca_file:
+                ca_file.write(base64.b64decode(ca_b64))
+
+            app.config["MYSQL_CUSTOM_OPTIONS"] = {
+                "ssl": {"ca": ca_path}
+            }
+
         app.teardown_appcontext(self.close_connection)
 
     @property
