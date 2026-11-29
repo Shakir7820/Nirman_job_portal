@@ -477,7 +477,7 @@ body{
     padding:0 13px;
     border:1px solid #69262d;
     border-radius:8px;
-    background:var(--red-bg);
+    background:#42171b;
     color:#ff858c;
     text-decoration:none;
     font-size:10px;
@@ -886,11 +886,19 @@ footer{
                 onclick="document.getElementById('photoInput').click();"
             >
 
-                <img
-                    id="profileImg"
-                    src="/{{ worker[1] }}"
-                    alt="Worker Photo"
-                >
+                                {% if worker[1] and worker[1].startswith('http') %}
+                    <img
+                        id="profileImg"
+                        src="{{ worker[1] }}"
+                        alt="Worker Photo"
+                    >
+                {% elif worker[1] %}
+                    <img
+                        id="profileImg"
+                        src="{{ url_for('static', filename=worker[1].replace('\\','/').replace('static/','')) }}"
+                        alt="Worker Photo"
+                    >
+                {% endif %}
 
 
                 <div class="avatar-edit">
@@ -1007,9 +1015,20 @@ footer{
 
                 <div class="stat-val verified">
 
-                    {% if worker[13] %}
+                    {% if aadhar_url %}
 
-                        ✓ Verified
+                        ✓ Uploaded
+
+                        <br>
+
+                        <a href="{{ aadhar_url }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style="color:#ff8c32; font-size:13px;">
+
+                            View Aadhaar
+
+                        </a>
 
                     {% else %}
 
@@ -1145,37 +1164,31 @@ footer{
 
                             <div class="req-avatar">
 
-
-                                {% if owner[3] %}
-
+                                {% if owner[3] and owner[3].startswith('http') %}
 
                                     <img
-                                        src="{{ url_for(
-                                            'static',
-                                            filename=owner[3]
-                                                .replace('\\','/')
-                                                .replace('static/','')
-                                        ) }}"
+                                        src="{{ owner[3] }}"
                                         alt="Owner Photo"
                                         class="owner-request-photo"
                                     >
 
+                                {% elif owner[3] %}
+
+                                    <img
+                                        src="{{ url_for('static', filename=owner[3].replace('\\','/').replace('static/','')) }}"
+                                        alt="Owner Photo"
+                                        class="owner-request-photo"
+                                    >
 
                                 {% else %}
 
-
                                     <span>
-
                                         {{ owner[4][0:2]|upper }}
-
                                     </span>
-
 
                                 {% endif %}
 
-
                             </div>
-
 
 
                             <!-- ================= OWNER INFORMATION ================= -->

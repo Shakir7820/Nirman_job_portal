@@ -9,9 +9,56 @@ from database import mysql
 from dotenv import load_dotenv
 load_dotenv()
 
+from supabase import create_client, Client
+import uuid
+
 
 app = Flask(__name__)
 app.secret_key = os.getenv("SECRET_KEY")
+
+# Supabase Configuration
+SUPABASE_URL = os.getenv("SUPABASE_URL")
+SUPABASE_KEY = os.getenv("SUPABASE_SECRET_KEY")
+
+supabase: Client = None
+
+if SUPABASE_URL and SUPABASE_KEY:
+    supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
+    
+
+def upload_to_supabase(file, bucket_name, folder_name, is_public=False):
+    if supabase is None:
+        raise Exception("Supabase configuration missing")
+
+    if not file or not file.filename:
+        raise ValueError("Please select a file")
+
+    filename = secure_filename(file.filename)
+    extension = os.path.splitext(filename)[1].lower()
+
+    # Unique filename
+    unique_filename = f"{uuid.uuid4().hex}{extension}"
+    file_path = f"{folder_name}/{unique_filename}"
+
+    # Read file
+    file_data = file.read()
+
+    # Upload to Supabase Storage
+    supabase.storage.from_(bucket_name).upload(
+        path=file_path,
+        file=file_data,
+        file_options={
+            "content-type": file.mimetype or "application/octet-stream",
+            "upsert": "false"
+        }
+    )
+
+    # Public bucket: return public URL
+    if is_public:
+        return supabase.storage.from_(bucket_name).get_public_url(file_path)
+
+    # Private bucket: return only storage path
+    return file_path
 
 #==========================================blueprints====================================================
 
@@ -119,29 +166,57 @@ def contact_success():
 
 # ======================================= Woner Registratration form ============================================================
 
-upload_photo = "static/uploads_owner"
-@app.route('/owner_Register', methods=['GET','POST'])
+@app.route('/owner_Register', methods=['GET', 'POST'])
 def owner_Register():
-    if (request.method == 'POST'):
-        
-        owner_photo1 = request.files['owner_photo']
-        filename = owner_photo1.filename
-        photos_path = upload_photo +"/"+ filename
-        owner_photo1.save(photos_path)
 
-        fullname = str(request.form['fullname'])
-        mobile = str(request.form['mobile'])
-        email = str(request.form['email'])
-        state = str(request.form['state'])
-        district = str(request.form['district'])
-        city = str(request.form['city'])
-        
-        cur = mysql.connection.cursor() 
-        cur.execute('INSERT INTO owner_registration (owner_photo, fullname, mobile, email, state, district, city)' 'values(%s, %s, %s, %s, %s, %s, %s)',(photos_path, fullname, mobile, email, state, district, city))
-        mysql.connection.commit()
-        cur.close()
-        
-        return render_template('owner_Registration_Successful.html')
+    if request.method == 'POST':
+
+        try:
+            # Owner photo Supabase Storage mein upload
+            owner_photo1 = request.files.get('owner_photo')
+
+            photos_path = upload_to_supabase(
+                file=owner_photo1,
+                bucket_name="owner-photos",
+                folder_name="owners",
+                is_public=True
+            )
+
+            # Owner details
+            fullname = str(request.form['fullname'])
+            mobile = str(request.form['mobile'])
+            email = str(request.form['email'])
+            state = str(request.form['state'])
+            district = str(request.form['district'])
+            city = str(request.form['city'])
+
+            # Save details in Aiven MySQL
+            cur = mysql.connection.cursor()
+
+            cur.execute("""
+                INSERT INTO owner_registration
+                (owner_photo, fullname, mobile, email, state, district, city)
+                VALUES (%s, %s, %s, %s, %s, %s, %s)
+            """, (
+                photos_path,
+                fullname,
+                mobile,
+                email,
+                state,
+                district,
+                city
+            ))
+
+            mysql.connection.commit()
+            cur.close()
+
+            return render_template('owner_Registration_Successful.html')
+
+        except Exception as e:
+            mysql.connection.rollback()
+            print("OWNER REGISTRATION ERROR:", e)
+            return f"Registration failed: {str(e)}", 500
+
     return render_template("owner_Register.html")
 
 
@@ -1036,65 +1111,86 @@ def owner_paymentOTP_receive():
 
 #===================================== worker Registration form filed ============================================    
     
-upload_photo_worker = "static/uploads_worker"
-upload_worker_aadhar = "static/uploads_worker_aadhar"
 
-@app.route('/worker_Register', methods=['GET','POST'])                           
+@app.route('/worker_Register', methods=['GET', 'POST'])
 def worker_Register():
-    if (request.method == 'POST'):
-        
-        worker_photo = request.files['worker_photo']
-        worker_filename = worker_photo.filename
-        photo_path = upload_photo_worker +"/"+ worker_filename
-        worker_photo.save(photo_path)
-        
-        full_name = str(request.form['full_name'])
-        mobile = str(request.form['mobile'])
-        email = str(request.form['email'])
-        gender = str(request.form['gender'])
-        age = str(request.form['age'])
-        state = str(request.form['state'])
-        district = str(request.form['district'])
-        city = str(request.form['city'])
-        skill = str(request.form['skill'])
-        experience = str(request.form['experience'])
-        expected_daily_wage = str(request.form['expected_daily_wage'])
-        
-        worker_aadhar = request.files['aadhaar_photo']
-        worker_filename1 = worker_aadhar.filename
-        workerAadhar_path = upload_worker_aadhar +"/"+ worker_filename1
-        worker_aadhar.save(workerAadhar_path)
-        
-        
-        cur = mysql.connection.cursor()
-        
-        cur.execute("""
-        INSERT INTO worker_registration
-        (worker_photo, full_name, mobile, email, gender, age, state, district, city,
-        skill, experience, expected_daily_wage, aadhar_card)
-        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
-        """,
-        (
-            photo_path,
-            full_name,
-            mobile,
-            email,
-            gender,
-            age,
-            state,
-            district,
-            city,
-            skill,
-            experience,
-            expected_daily_wage,
-            workerAadhar_path
-        ))
-        
-        mysql.connection.commit()
-        cur.close()
-        
-        return render_template('worker_Registration_Successfull.html')
+
+    if request.method == 'POST':
+
+        try:
+            # Worker photo upload to Supabase
+            worker_photo = request.files.get('worker_photo')
+
+            photo_path = upload_to_supabase(
+                file=worker_photo,
+                bucket_name="worker-photos",
+                folder_name="workers",
+                is_public=True
+            )
+
+            # Worker details
+            full_name = str(request.form['full_name'])
+            mobile = str(request.form['mobile'])
+            email = str(request.form['email'])
+            gender = str(request.form['gender'])
+            age = str(request.form['age'])
+            state = str(request.form['state'])
+            district = str(request.form['district'])
+            city = str(request.form['city'])
+            skill = str(request.form['skill'])
+            experience = str(request.form['experience'])
+            expected_daily_wage = str(request.form['expected_daily_wage'])
+
+            # Aadhaar upload to PRIVATE Supabase bucket
+            worker_aadhar = request.files.get('aadhaar_photo')
+
+            workerAadhar_path = upload_to_supabase(
+                file=worker_aadhar,
+                bucket_name="worker-aadhaar",
+                folder_name="aadhaar",
+                is_public=False
+            )
+
+            # Save details in Aiven MySQL
+            cur = mysql.connection.cursor()
+
+            cur.execute("""
+                INSERT INTO worker_registration
+                (worker_photo, full_name, mobile, email, gender, age,
+                state, district, city, skill, experience,
+                expected_daily_wage, aadhar_card)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s,
+                %s, %s, %s, %s)
+            """, (
+                photo_path,
+                full_name,
+                mobile,
+                email,
+                gender,
+                age,
+                state,
+                district,
+                city,
+                skill,
+                experience,
+                expected_daily_wage,
+                workerAadhar_path
+            ))
+
+            mysql.connection.commit()
+            cur.close()
+
+            return render_template(
+                'worker_Registration_Successfull.html'
+            )
+
+        except Exception as e:
+            mysql.connection.rollback()
+            print("WORKER REGISTRATION ERROR:", e)
+            return f"Registration failed: {str(e)}", 500
+
     return render_template('worker_Register.html')
+
 
 
 
@@ -1171,6 +1267,7 @@ def worker_loginNow():
 
 # ==================================== Worker Dashboard ===============================================================
 
+
 @app.route('/worker_profilebtnopen')
 def worker_profilebtnopen():
 
@@ -1182,11 +1279,7 @@ def worker_profilebtnopen():
     cur = mysql.connection.cursor()
 
     try:
-
-        # ==============================
         # WORKER PROFILE
-        # ==============================
-
         cur.execute("""
             SELECT
                 worker_id,
@@ -1213,11 +1306,26 @@ def worker_profilebtnopen():
         if not worker:
             return "Worker database me nahi mila."
 
+                # PRIVATE AADHAAR SIGNED URL
+        aadhar_url = None
+        aadhar_path = worker[13]
 
-        # ==============================
+        if aadhar_path and aadhar_path.startswith("aadhaar/"):
+
+            if supabase is None:
+                raise Exception("Supabase configuration missing")
+
+            result = supabase.storage.from_(
+                "worker-aadhaar"
+            ).create_signed_url(aadhar_path, 300)
+
+            aadhar_url = (
+                result.get("signedURL")
+                or result.get("signedUrl")
+                or result.get("signed_url")
+            )
+
         # HIRED OWNER DETAILS
-        # ==============================
-
         cur.execute("""
             SELECT
                 wh.hire_id,
@@ -1232,31 +1340,28 @@ def worker_profilebtnopen():
                 wh.hire_date,
                 wh.status
             FROM worker_hiring AS wh
-
             INNER JOIN owner_registration AS o
                 ON wh.owner_id = o.owner_id
-
             WHERE wh.worker_id = %s
-
             ORDER BY wh.hire_date DESC
         """, (worker_id,))
 
         hired_owners = cur.fetchall()
 
     except Exception as e:
-
-        return f"Database Error: {e}"
+        print("WORKER PROFILE ERROR:", e)
+        return "Profile loading failed", 500
 
     finally:
-
         cur.close()
-
 
     return render_template(
         "worker_profilebtnopen.html",
         worker=worker,
-        hired_owners=hired_owners
-    )    
+        hired_owners=hired_owners,
+        aadhar_url=aadhar_url
+    )
+
 
 #======================================= request delete button ==============================================
 
@@ -1345,6 +1450,7 @@ def worker_edit_profile():
 
 #=========================== worker update profile ==============================================imp
    
+
 @app.route('/worker_update_profile', methods=['POST'])
 def worker_update_profile():
 
@@ -1353,63 +1459,76 @@ def worker_update_profile():
     if worker_id is None:
         return redirect('/worker_login')
 
-    full_name = request.form['full_name']
-    mobile = request.form['mobile']
-    gender = request.form['gender']
-    age = request.form['age']
-    state = request.form['state']
-    district = request.form['district']
-    city = request.form['city']
-    skill = request.form['skill']
-    experience = request.form['experience']
-    expected_daily_wage = request.form['expected_daily_wage']
+    cur = None
 
-    
+    try:
+        full_name = request.form['full_name']
+        mobile = request.form['mobile']
+        gender = request.form['gender']
+        age = request.form['age']
+        state = request.form['state']
+        district = request.form['district']
+        city = request.form['city']
+        skill = request.form['skill']
+        experience = request.form['experience']
+        expected_daily_wage = request.form['expected_daily_wage']
 
-    cur = mysql.connection.cursor() # Old file paths
-    cur.execute("""
-        SELECT worker_photo, aadhar_card
-        FROM worker_registration
-        WHERE worker_id=%s
-    """, (worker_id,))
-    old_data = cur.fetchone()
-    worker_photo_path = old_data[0]
-    aadhar_path = old_data[1]
+        cur = mysql.connection.cursor()
 
-    # ----------------------------------------------------- Worker Photo ----------------
-    worker_photo = request.files.get("worker_photo")
-    if worker_photo and worker_photo.filename != "":
-        filename = secure_filename(worker_photo.filename)
-    save_path = os.path.join("static", "uploads_worker", filename)
-    worker_photo.save(save_path)
-    worker_photo_path = "static/uploads_worker/" + filename
-    
-    # --------------------------------------------------------- Aadhaar ----------------
-    aadhaar_photo = request.files.get("aadhaar_photo")
-    if aadhaar_photo and aadhaar_photo.filename != "":
-        filename = secure_filename(aadhaar_photo.filename)
-        save_path = os.path.join("static/uploads_worker_aadhar", filename)
-        aadhaar_photo.save(save_path)
-        aadhar_path = "/static/uploads_worker_aadhar/" + filename
+        # Get existing file paths
+        cur.execute("""
+            SELECT worker_photo, aadhar_card
+            FROM worker_registration
+            WHERE worker_id=%s
+        """, (worker_id,))
 
-    # ------------------------------------------------------- Update Database ----------------
+        old_data = cur.fetchone()
 
-    cur.execute("""
-        UPDATE worker_registration
-        SET
-            worker_photo=%s,
-            full_name=%s,
-            mobile=%s,
-            gender=%s,
-            age=%s,
-            state=%s,
-            district=%s,
-            city=%s,
-            skill=%s,
-            experience=%s,
-            expected_daily_wage=%s,
-            aadhar_card=%s
-        WHERE worker_id=%s
+        if not old_data:
+            return "Worker profile not found", 404
+
+        worker_photo_path = old_data[0]
+        aadhar_path = old_data[1]
+
+        # Worker Photo Upload
+        worker_photo = request.files.get("worker_photo")
+
+        if worker_photo and worker_photo.filename:
+            worker_photo_path = upload_to_supabase(
+                file=worker_photo,
+                bucket_name="worker-photos",
+                folder_name="workers",
+                is_public=True
+            )
+
+        # Aadhaar Upload (Private Bucket)
+        aadhaar_photo = request.files.get("aadhaar_photo")
+
+        if aadhaar_photo and aadhaar_photo.filename:
+            aadhar_path = upload_to_supabase(
+                file=aadhaar_photo,
+                bucket_name="worker-aadhaar",
+                folder_name="aadhaar",
+                is_public=False
+            )
+
+        # Update Aiven MySQL
+        cur.execute("""
+            UPDATE worker_registration
+            SET
+                worker_photo=%s,
+                full_name=%s,
+                mobile=%s,
+                gender=%s,
+                age=%s,
+                state=%s,
+                district=%s,
+                city=%s,
+                skill=%s,
+                experience=%s,
+                expected_daily_wage=%s,
+                aadhar_card=%s
+            WHERE worker_id=%s
         """, (
             worker_photo_path,
             full_name,
@@ -1424,11 +1543,21 @@ def worker_update_profile():
             expected_daily_wage,
             aadhar_path,
             worker_id
-    ))
-    mysql.connection.commit()
-    cur.close()
+        ))
 
-    return redirect('/worker_profilebtnopen')    
+        mysql.connection.commit()
+
+        return redirect('/worker_profilebtnopen')
+
+    except Exception as e:
+        mysql.connection.rollback()
+        print("WORKER PROFILE UPDATE ERROR:", e)
+        return "Profile update failed", 500
+
+    finally:
+        if cur:
+            cur.close()
+    
 
     
 
