@@ -3,6 +3,7 @@ __pycache__/
 .env
 .env.*
 ca.pem
+ca.pem.b64
 *.pyc
 .vercel/
 
