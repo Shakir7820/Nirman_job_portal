@@ -687,7 +687,7 @@ body{
                 <div class="photo-wrapper">
 
                     <img
-                        src="/{{ worker[1] }}"
+                        src="{{ worker[1] if worker[1] and worker[1].startswith('http') else url_for('static', filename=worker[1].replace('\\','/').replace('static/','')) }}"
                         id="previewPhoto"
                         alt="Worker Photo"
                     >

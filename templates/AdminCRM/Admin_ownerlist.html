@@ -714,18 +714,11 @@ tbody tr:hover{
                     <!-- PHOTO -->
 
                     <td>
-
                         <img
-                            src="{{ url_for(
-                                'static',
-                                filename=owner[1]
-                                .replace('\\','/')
-                                .replace('static/','')
-                            ) }}"
+                            src="{{ owner[1] if owner[1] and owner[1].startswith('http') else url_for('static', filename=owner[1].replace('\\','/').replace('static/','')) }}"
                             class="owner-photo"
                             alt="Owner"
                         >
-
                     </td>
 
 

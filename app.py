@@ -18,12 +18,15 @@ app.secret_key = os.getenv("SECRET_KEY")
 
 # Supabase Configuration
 SUPABASE_URL = os.getenv("SUPABASE_URL")
-SUPABASE_KEY = os.getenv("SUPABASE_SECRET_KEY")
+SUPABASE_KEY = os.getenv("SUPABASE_PUBLISHABLE_KEY")
 
 supabase: Client = None
 
 if SUPABASE_URL and SUPABASE_KEY:
     supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
+    print("Supabase Connected Successfully")
+else:
+    print("Supabase Configuration Missing")
     
 
 def upload_to_supabase(file, bucket_name, folder_name, is_public=False):
@@ -1268,6 +1271,8 @@ def worker_loginNow():
 # ==================================== Worker Dashboard ===============================================================
 
 
+
+
 @app.route('/worker_profilebtnopen')
 def worker_profilebtnopen():
 
@@ -1277,6 +1282,10 @@ def worker_profilebtnopen():
         return redirect('/worker_login')
 
     cur = mysql.connection.cursor()
+
+    worker = None
+    hired_owners = []
+    aadhar_url = None
 
     try:
         # WORKER PROFILE
@@ -1304,26 +1313,42 @@ def worker_profilebtnopen():
         worker = cur.fetchone()
 
         if not worker:
-            return "Worker database me nahi mila."
+            return "Worker database me nahi mila.", 404
 
-                # PRIVATE AADHAAR SIGNED URL
-        aadhar_url = None
+        # PRIVATE AADHAAR SIGNED URL
         aadhar_path = worker[13]
 
-        if aadhar_path and aadhar_path.startswith("aadhaar/"):
+        print("WORKER ID:", worker_id)
+        print("AADHAAR PATH FROM MYSQL:", repr(aadhar_path))
+
+        if aadhar_path:
 
             if supabase is None:
                 raise Exception("Supabase configuration missing")
 
-            result = supabase.storage.from_(
-                "worker-aadhaar"
-            ).create_signed_url(aadhar_path, 300)
+            try:
+                aadhar_path = str(aadhar_path).replace("\\", "/").lstrip("/")
 
-            aadhar_url = (
-                result.get("signedURL")
-                or result.get("signedUrl")
-                or result.get("signed_url")
-            )
+                # Remove bucket name if accidentally saved in path
+                if aadhar_path.startswith("worker-aadhaar/"):
+                    aadhar_path = aadhar_path[len("worker-aadhaar/"):]
+
+                # Generate private signed URL
+                result = supabase.storage.from_(
+                    "worker-aadhaar"
+                ).create_signed_url(aadhar_path, 300)
+
+                print("SIGNED URL RESULT:", result)
+
+                aadhar_url = (
+                    result.get("signedURL")
+                    or result.get("signedUrl")
+                    or result.get("signed_url")
+                )
+
+            except Exception as e:
+                print("AADHAAR SIGNED URL ERROR:", repr(e))
+                aadhar_url = None
 
         # HIRED OWNER DETAILS
         cur.execute("""
@@ -1349,7 +1374,7 @@ def worker_profilebtnopen():
         hired_owners = cur.fetchall()
 
     except Exception as e:
-        print("WORKER PROFILE ERROR:", e)
+        print("WORKER PROFILE ERROR:", repr(e))
         return "Profile loading failed", 500
 
     finally:
@@ -1361,6 +1386,7 @@ def worker_profilebtnopen():
         hired_owners=hired_owners,
         aadhar_url=aadhar_url
     )
+
 
 
 #======================================= request delete button ==============================================

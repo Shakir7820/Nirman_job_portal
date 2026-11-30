@@ -749,7 +749,11 @@ body{
                 <div class="wcard-top">
 
                     <div class="photo-wrap">
-                        <img class="wcard-photo" src="/{{ n[0] }}" alt="Worker">
+                        <img
+                            class="wcard-photo"
+                            src="{{ n[0] if n[0] and n[0].startswith('http') else url_for('static', filename=n[0].replace('\\','/').replace('static/','')) }}"
+                            alt="Worker"
+                        >
                         <span class="online-dot"></span>
                     </div>
 

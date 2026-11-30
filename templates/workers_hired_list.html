@@ -509,7 +509,7 @@ tbody tr:hover{
                     <!-- Photo -->
                     <td>
                         <img
-                            src="/{{ worker[2] }}"
+                            src="{{ worker[2] if worker[2] and worker[2].startswith('http') else url_for('static', filename=worker[2].replace('\\','/').replace('static/','')) }}"
                             class="worker-photo"
                             alt="Worker"
                         >
