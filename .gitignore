@@ -1,14 +1,31 @@
+
+# Python Virtual Environment
 venv/
+.venv/
+
+# Python Cache
 __pycache__/
+*.pyc
+
+# Environment Variables & Secrets
 .env
 .env.*
+!.env.example
+
+# SSL Certificates
 ca.pem
 ca.pem.b64
-*.pyc
+
+# Vercel
 .vercel/
 
+# Owner Uploads
 static/uploads_owner/
+
+# Worker Uploads
 static/uploads_worker/
 static/uploads_worker_aadhar/
+
+# Sensitive Documents
 static/uploads_worker/shakirpass*
 static/uploads_worker/fees_receipt*
